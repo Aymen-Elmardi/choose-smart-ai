@@ -54,6 +54,23 @@ What changed (owner brief checkout-com-fees-fixes.md, five changes, copied word 
 
 ## New articles
 
+### credit-card-processing-fees-small-business (prepared and merged 2026-12-02)
+
+DEPLOY credit-card-processing-fees-small-business | 2026-12-02 | PR (merge commit: see the PR)
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/credit-card-processing-fees-small-business
+https://chosepayments.com/insights/hidden-payment-processor-fees
+https://chosepayments.com/insights/crisis/effective-rate-hidden-fees-credit-card-processing
+What changed:
+- /insights/credit-card-processing-fees-small-business: new US guide (owner brief credit-card-processing-fees-small-business-instructions.md, copy word for word, author Madalsa Bhat - Growth Expert). Article + FAQPage + BreadcrumbList JSON-LD as supplied, cover image (also og:image and Twitter image) and two charts (WebP made from the supplied PNGs, PNG/JPEG fallback), in the sitemap. The layout's assessment CTA box is off (brief: no boxes); "book a free call" uses BOOKING_URL with the header's attributes (data-cta="call"), so calendar_click fires (checked locally).
+- /insights lists it under Fees & Costs (insightsArticles, path /insights/credit-card-processing-fees-small-business).
+- Part 6: one new paragraph after the first paragraph of /insights/hidden-payment-processor-fees and of /insights/crisis/effective-rate-hidden-fees-credit-card-processing. Nothing else changed on either page.
+- Owner decisions: the supplied cover is a ginger cat in sunglasses, not the golden retriever the brief's alt text describes, so the alt text describes the actual image; no cover on the /insights card (cards have no image slot).
+- Open: Rich Results Test to run on the live URL.
+Published date: 2026-12-02 (go-live). Update PUBLISHED and the byline in src/views/insights/CreditCardProcessingFeesSmallBusiness.tsx if needed.
+Next deploy not before: 2026-12-03.
+Watch for 14 days: "credit card processing fees small business", "credit card processing fees" and "credit card processing fee" queries for /insights/credit-card-processing-fees-small-business.
+
 ### what-is-a-merchant-account (prepared and merged 2026-11-25)
 
 DEPLOY what-is-a-merchant-account | 2026-11-25 | PR #48 (merge commit: see the PR)

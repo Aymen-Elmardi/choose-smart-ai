@@ -149,6 +149,14 @@ export const categoryLabels: Record<InsightCategory, string> = {
 export const allInsights: Insight[] = [
   // Fees & Costs articles
   {
+    title: "Credit Card Processing Fees for Small Business: What You Really Pay in 2026",
+    slug: "credit-card-processing-fees-small-business",
+    description: "What card fees really cost a small business in 2026, and 9 ways to pay less.",
+    category: "fees",
+    readTime: "9 min read",
+    path: "/insights/credit-card-processing-fees-small-business"
+  },
+  {
     title: "What Does Stripe Charge US Businesses? Every Fee, Explained (2026)",
     slug: "what-does-stripe-charge-us-businesses",
     description: "Stripe charges US businesses 2.9% + 30¢ per online card payment. See every other fee, what you really pay by order size, and what users say about Stripe.",
