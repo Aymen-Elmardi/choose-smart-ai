@@ -121,6 +121,10 @@ const EffectiveRateHiddenFees = () => {
           You signed up for a processor advertising a competitive rate, maybe &quot;1.5% + 10 cents&quot; or a flat 2.9%. Then your monthly statement arrives, and the total deducted is noticeably higher than you calculated. This is the hidden fee crisis, and it is quietly costing US businesses thousands of dollars a year.
         </p>
         <p>
+          Want typical 2026 rates to compare against? Read our guide to{" "}
+          <Link href="/insights/credit-card-processing-fees-small-business" className={link}>credit card processing fees for small business</Link>.
+        </p>
+        <p>
           The gap comes down to one distinction almost no processor explains upfront: the difference between your <strong className="text-foreground">headline rate</strong> and your <strong className="text-foreground">effective rate</strong>. Only one of those numbers reflects what you actually pay.
         </p>
 

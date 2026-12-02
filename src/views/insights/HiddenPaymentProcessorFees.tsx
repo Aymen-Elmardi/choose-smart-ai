@@ -65,6 +65,10 @@ const HiddenPaymentProcessorFees = () => {
       <p className="text-foreground/90 mb-4">
         Every payment processor quotes you a headline rate. Almost none of them quote you the seven or eight line items that show up on your statement three months later. That gap between the number in the sales pitch and the number on the invoice is not an accident. It is the business model.
       </p>
+      <p className="text-foreground/90 mb-4">
+        For the full picture of what small businesses pay, see our guide to{" "}
+        <Link href="/insights/credit-card-processing-fees-small-business" className="text-primary hover:underline">credit card processing fees for small business</Link>.
+      </p>
       <p className="text-foreground/90 mb-12">
         This is a line-by-line breakdown of the fees processors bury in contracts, what they actually cost, why they exist, and how to get them removed or reduced before you sign anything.
       </p>
