@@ -54,6 +54,21 @@ What changed (owner brief checkout-com-fees-fixes.md, five changes, copied word 
 
 ## New articles
 
+### high-risk-merchant-account-providers (prepared and merged 2026-12-02)
+
+DEPLOY high-risk-merchant-account-providers | 2026-12-02 | PR (merge commit: see the PR)
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/high-risk-merchant-account-providers
+https://chosepayments.com/high-risk-ecommerce-payment-processing
+What changed:
+- /insights/high-risk-merchant-account-providers: new US comparison of six high-risk providers (owner brief high-risk-merchant-account-providers-instructions.md, copy word for word, author Madalsa Bhat - Growth Expert). Article + FAQPage + BreadcrumbList JSON-LD as supplied, cover image (also og:image and Twitter image) and one chart (cover WebP made from the supplied PNG; chart WebP as supplied, PNG fallback made from it), in the sitemap. The layout's assessment CTA box is off (brief: no boxes); "book a free call" uses BOOKING_URL with the header's attributes (data-cta="call"), so calendar_click fires (checked locally).
+- /insights lists it under Provider Fit Guides, the high-risk guide's category (insightsArticles, path /insights/high-risk-merchant-account-providers).
+- Part 6: one new paragraph after the Quick answer paragraph (first paragraph of the article body) of /high-risk-ecommerce-payment-processing. Nothing else changed on that page.
+- Owner decisions (same as the credit card processing fees article): the supplied cover is a ginger cat detective, not the golden retriever the brief's alt text describes, so the alt text describes the actual image; no cover on the /insights card (cards have no image slot).
+Published date: 2026-12-02 (go-live). Update PUBLISHED and the byline in src/views/insights/HighRiskMerchantAccountProviders.tsx if needed.
+Next deploy not before: 2026-12-03. This was the third production deploy on 2026-12-02 (the brief asked for it to be published right away).
+Watch for 14 days: "high risk merchant account providers", "high risk merchant account provider" and "high risk merchant account providers in usa" queries for /insights/high-risk-merchant-account-providers.
+
 ### credit-card-processing-fees-small-business (prepared and merged 2026-12-02)
 
 DEPLOY credit-card-processing-fees-small-business | 2026-12-02 | PR (merge commit: see the PR)

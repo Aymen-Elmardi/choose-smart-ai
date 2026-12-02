@@ -762,6 +762,14 @@ export const allInsights: Insight[] = [
     readTime: "14 min read"
   },
   {
+    title: "High Risk Merchant Account Providers (2026): 6 Options Compared Honestly",
+    slug: "high-risk-merchant-account-providers",
+    description: "Six US high-risk providers compared on pricing, reserves, approval and fit.",
+    category: "provider-fit",
+    readTime: "10 min read",
+    path: "/insights/high-risk-merchant-account-providers"
+  },
+  {
     title: "Best Payment Processor for Small US Business (2026)",
     slug: "best-payment-processor-for-small-business",
     path: "/insights/best-payment-processor-for-small-business",
