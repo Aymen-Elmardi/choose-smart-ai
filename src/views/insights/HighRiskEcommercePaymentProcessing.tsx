@@ -336,6 +336,10 @@ const HighRiskEcommercePaymentProcessing = () => {
         <p>
           <strong className="text-foreground">Quick answer:</strong> A high-risk merchant account is a card processing account for businesses that banks and card networks expect to generate more chargebacks, fraud or regulatory exposure than average. In practice it means individual underwriting instead of instant approval, higher rates than a standard account, and often a rolling reserve. Approval depends on your category, chargeback history and documents, and most merchants can improve all three.
         </p>
+        <p>
+          Ready to compare named providers? See our guide to{" "}
+          <Link href="/insights/high-risk-merchant-account-providers" className={link}>high risk merchant account providers</Link>.
+        </p>
 
         <div className="rounded-lg border border-border p-6">
           <p className="font-semibold text-foreground mb-3">Key takeaways</p>
