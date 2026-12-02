@@ -66,7 +66,7 @@ What changed:
 - /insights lists it under Fees & Costs (insightsArticles, path /insights/credit-card-processing-fees-small-business).
 - Part 6: one new paragraph after the first paragraph of /insights/hidden-payment-processor-fees and of /insights/crisis/effective-rate-hidden-fees-credit-card-processing. Nothing else changed on either page.
 - Owner decisions: the supplied cover is a ginger cat in sunglasses, not the golden retriever the brief's alt text describes, so the alt text describes the actual image; no cover on the /insights card (cards have no image slot).
-- Open: Rich Results Test to run on the live URL.
+- Post-deploy checks (2026-12-02): Deploy to Production run passed. Live page 200 with the cover loaded; images, sitemap entry, /insights listing and both Part 6 sentences live. Rich Results Test on the live URL: no errors; Article, BreadcrumbList and Organization valid; 4 optional warnings, all on datePublished/dateModified (date only, no time or time zone, the YYYY-MM-DD format the brief set). FAQPage is not listed by that test for this site, so checked on validator.schema.org: BreadcrumbList, Article, WebSite and FAQPage, 0 errors and 0 warnings.
 Published date: 2026-12-02 (go-live). Update PUBLISHED and the byline in src/views/insights/CreditCardProcessingFeesSmallBusiness.tsx if needed.
 Next deploy not before: 2026-12-03.
 Watch for 14 days: "credit card processing fees small business", "credit card processing fees" and "credit card processing fee" queries for /insights/credit-card-processing-fees-small-business.
