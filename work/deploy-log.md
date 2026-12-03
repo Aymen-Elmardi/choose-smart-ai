@@ -65,6 +65,7 @@ What changed:
 - /insights lists it under Fees & Costs, the Square fees article's category (insightsArticles, path /insights/square-alternatives).
 - Part 6: one new paragraph after the Quick answer paragraph (first paragraph of the article body) of /insights/square-fees-explained. Nothing else changed on that page.
 - Owner decisions (same as the last two articles): the supplied cover is a ginger cat in sunglasses and a green hoodie, not the golden retriever the brief's alt text describes, so the alt text describes the actual image; no cover on the /insights card (cards have no image slot).
+- Post-deploy checks (2026-12-03): Deploy to Production run passed (PR #54). Live page 200 with the cover loaded; images, sitemap entry, /insights listing and the Part 6 sentence live. Rich Results Test on the live URL: 3 valid items (Article, Breadcrumbs, Organisation), no errors; Article has non-critical issues only. FAQPage is not listed by that test for this site, so checked on validator.schema.org: BreadcrumbList, Article, WebSite and FAQPage, 0 errors and 0 warnings.
 Published date: 2026-12-03 (go-live). Update PUBLISHED and the byline in src/views/insights/SquareAlternatives.tsx if needed.
 Next deploy not before: 2026-12-04.
 Watch for 14 days: "square alternatives", "alternatives to square" and "alternative to square" queries for /insights/square-alternatives.
