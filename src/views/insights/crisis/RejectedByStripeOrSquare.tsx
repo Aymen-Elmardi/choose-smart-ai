@@ -269,7 +269,7 @@ const RejectedByStripeOrSquare = () => {
         <p>
           Not sure which providers fit your business?{" "}
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta="call" data-placement="end" className={link}>
-            Book a free 15-minute call
+            Book a free 30-minute call
           </a>
           . We will walk through your rejection, your MCC and your risk profile directly.
         </p>

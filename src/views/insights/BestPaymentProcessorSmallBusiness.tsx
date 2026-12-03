@@ -307,7 +307,7 @@ const BestPaymentProcessorSmallBusiness = () => {
         <p>
           Not sure where your business fits?{" "}
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-cta="call" data-placement="end" className={link}>
-            Book a free 15-minute call
+            Book a free 30-minute call
           </a>
           . We will walk through your volume and risk profile directly. No sales pitch.
         </p>

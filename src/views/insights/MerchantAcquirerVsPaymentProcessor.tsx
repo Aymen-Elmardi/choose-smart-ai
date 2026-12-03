@@ -175,10 +175,10 @@ const MerchantAcquirerVsPaymentProcessor = () => {
           Not sure whether an aggregator or a direct acquirer fits your business?
         </p>
         <p style={{ color: "#9CA3AF", fontSize: "1rem", lineHeight: 1.65, margin: "0 0 1.75rem 0" }}>
-          Book a free 15-minute call with our team. We will help you work out whether a fast-setup aggregator or a dedicated acquiring relationship actually fits your volume, industry, and risk profile. No sales pitch. No strings attached.
+          Book a free 30-minute call with our team. We will help you work out whether a fast-setup aggregator or a dedicated acquiring relationship actually fits your volume, industry, and risk profile. No sales pitch. No strings attached.
         </p>
         <a href="https://calendar.app.google/qJhK6KM2XjdWcCkS6" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", background: "#10B981", color: "#ffffff", fontWeight: 700, fontSize: "0.95rem", padding: "0.85rem 2rem", borderRadius: "8px", textDecoration: "none", letterSpacing: "0.02em" }}>
-          Book a Free 15-Minute Call
+          Book a Free 30-Minute Call
         </a>
       </div>
 

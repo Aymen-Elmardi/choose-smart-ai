@@ -308,7 +308,7 @@ const ScoringLogic = () => {
               See Your Own Risk Profile
             </h2>
             <p className="text-background/70 mb-8">
-              Book a free 15-minute call and we'll walk through your best fit, acceptable options, and providers to avoid.
+              Book a free 30-minute call and we'll walk through your best fit, acceptable options, and providers to avoid.
             </p>
             <a
               href={BOOKING_URL}
@@ -316,7 +316,7 @@ const ScoringLogic = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
             >
-              Book a 15-Minute Call
+              Book a 30-Minute Call
             </a>
           </div>
         </section>

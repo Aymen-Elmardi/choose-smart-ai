@@ -29,7 +29,7 @@ const buildSteps = (country: string) => [
     icon: PhoneCall,
     step: "04",
     title: "Get on a Call. Get Introduced.",
-    description: "Book a 15-minute call with us. We introduce you directly to your matched processor and guide you through the application.",
+    description: "Book a 30-minute call with us. We introduce you directly to your matched processor and guide you through the application.",
     dark: true,
   },
 ];
@@ -129,7 +129,7 @@ const HowItWorksSection = ({ market = "UK" }: { market?: "UK" | "US" }) => {
         <div className="mt-16 text-center">
           <Button variant="hero" size="xl" asChild>
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-              Book a Free 15-Minute Call
+              Book a Free 30-Minute Call
               <ArrowRight className="w-5 h-5" />
             </a>
           </Button>

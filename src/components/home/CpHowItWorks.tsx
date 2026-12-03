@@ -11,7 +11,7 @@ const STEPS = [
   {
     num: "02",
     title: "We compare processors for you",
-    body: "We check your answers against 50+ US processors and narrow it to the two or three that fit. Then we walk you through the real costs on a free 15-minute call.",
+    body: "We check your answers against 50+ US processors and narrow it to the two or three that fit. Then we walk you through the real costs on a free 30-minute call.",
   },
   {
     num: "03",

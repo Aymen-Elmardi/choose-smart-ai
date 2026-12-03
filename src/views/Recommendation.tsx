@@ -265,7 +265,7 @@ const Recommendation = () => {
                   className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
                 >
                   <Calendar className="w-4 h-4" />
-                  Prefer to talk? Book a 15-minute call
+                  Prefer to talk? Book a 30-minute call
                 </a>
               </div>
             </CardContent>
@@ -396,7 +396,7 @@ const Recommendation = () => {
                   className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors font-medium"
                 >
                   <Calendar className="w-4 h-4" />
-                  Prefer to talk? Book a 15-minute call
+                  Prefer to talk? Book a 30-minute call
                 </a>
               </div>
             </div>

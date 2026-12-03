@@ -62,7 +62,7 @@ const HowPaymentsWorkSection = () => {
           <div className="mt-16 text-center">
             <Button variant="hero" size="xl" asChild>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Book a Free 15-Minute Call
+                Book a Free 30-Minute Call
                 <ArrowRight className="w-5 h-5" />
               </a>
             </Button>

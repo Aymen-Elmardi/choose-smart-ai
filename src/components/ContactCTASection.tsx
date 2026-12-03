@@ -32,7 +32,7 @@ const ContactCTASection = () => (
           Would you rather just talk it through?
         </p>
         <p style={{ color: "#9CA3AF", fontSize: "1rem", lineHeight: 1.65, margin: "0 0 1.75rem 0" }}>
-          Book a free 15-minute call with our team. We will help you work out which processor actually fits your volume, industry, and risk profile. No sales pitch. No strings attached.
+          Book a free 30-minute call with our team. We will help you work out which processor actually fits your volume, industry, and risk profile. No sales pitch. No strings attached.
         </p>
         <a
           href={BOOKING_URL}
@@ -52,7 +52,7 @@ const ContactCTASection = () => (
             letterSpacing: "0.02em",
           }}
         >
-          Book a Free 15-Minute Call
+          Book a Free 30-Minute Call
         </a>
       </div>
     </div>

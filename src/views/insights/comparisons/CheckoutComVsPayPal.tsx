@@ -459,7 +459,7 @@ const CheckoutComVsPayPal = () => {
         {/* The inline nudge: plain body-text link, not a card, so it does not
             count against the single CTA. */}
         <p>
-          Not sure which side of that line you&apos;re on? <Link href="/contact" className="text-primary hover:underline">Write to us</Link> and we will help you figure out which one&apos;s good for you, in about 15 minutes.
+          Not sure which side of that line you&apos;re on? <Link href="/contact" className="text-primary hover:underline">Write to us</Link> and we will help you figure out which one&apos;s good for you, in about 30 minutes.
         </p>
 
         <h2 className="text-2xl font-bold text-foreground mt-10 mb-6">Frequently asked questions (FAQ)</h2>

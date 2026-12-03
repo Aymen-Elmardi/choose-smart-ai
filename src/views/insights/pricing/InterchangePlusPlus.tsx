@@ -518,7 +518,7 @@ const InterchangePlusPlus = () => {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-medium hover:bg-primary/90 transition-colors"
         >
-          Book a 15-Minute Call
+          Book a 30-Minute Call
         </a>
       </p>
 

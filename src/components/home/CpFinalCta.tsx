@@ -10,7 +10,7 @@ const CpFinalCta = () => (
         <h2>Find your payment processor today</h2>
         <p>
           5 questions, about 30 seconds, and a match you can act on. Prefer to talk it through?
-          Book a free 15-minute call or write to us.
+          Book a free 30-minute call or write to us.
         </p>
         <div className="cp-btn-row">
           <Link href="/assessment" className="cp-btn cp-btn-primary">

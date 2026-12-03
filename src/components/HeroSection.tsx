@@ -26,7 +26,7 @@ const HeroSection = () => {
           <div className="mt-10 flex flex-col items-center gap-5">
             <Button variant="hero" size="xl" asChild>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Book a 15-Minute Call
+                Book a 30-Minute Call
                 <ArrowRight className="w-5 h-5" />
               </a>
             </Button>

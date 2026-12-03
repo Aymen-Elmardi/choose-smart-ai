@@ -6,7 +6,7 @@ interface InsightsCTAProps {
 
 /**
  * Standardized Call-to-Action block for all /insights articles.
- * Mirrors the "Book a 15-Minute Call" CTA used on the homepage
+ * Mirrors the "Book a 30-Minute Call" CTA used on the homepage
  * (ContactCTASection) so the offer looks the same wherever a visitor meets it.
  */
 const InsightsCTA = ({ variant = "default" }: InsightsCTAProps) => {
@@ -50,7 +50,7 @@ const InsightsCTA = ({ variant = "default" }: InsightsCTAProps) => {
               flexShrink: 0,
             }}
           >
-            Book a Free 15-Minute Call
+            Book a Free 30-Minute Call
           </a>
         </div>
       </div>
@@ -86,7 +86,7 @@ const InsightsCTA = ({ variant = "default" }: InsightsCTAProps) => {
           Would you rather just talk it through?
         </p>
         <p style={{ color: "#9CA3AF", fontSize: "1rem", lineHeight: 1.65, margin: "0 0 1.75rem 0" }}>
-          Book a free 15-minute call with our team. We will help you work out which processor actually fits your volume, industry, and risk profile. No sales pitch. No strings attached.
+          Book a free 30-minute call with our team. We will help you work out which processor actually fits your volume, industry, and risk profile. No sales pitch. No strings attached.
         </p>
         <a
           href={BOOKING_URL}
@@ -106,7 +106,7 @@ const InsightsCTA = ({ variant = "default" }: InsightsCTAProps) => {
             letterSpacing: "0.02em",
           }}
         >
-          Book a Free 15-Minute Call
+          Book a Free 30-Minute Call
         </a>
       </div>
     </section>

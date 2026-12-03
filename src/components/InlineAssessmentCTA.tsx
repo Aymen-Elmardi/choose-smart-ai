@@ -17,7 +17,7 @@ const InlineAssessmentCTA = ({ context }: InlineAssessmentCTAProps) => {
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 text-primary font-semibold hover:underline"
       >
-        Book a 15-Minute Call <ArrowRight className="h-4 w-4" />
+        Book a 30-Minute Call <ArrowRight className="h-4 w-4" />
       </a>
       <p className="text-muted-foreground text-sm mt-2">
         Free. No sales pitch. No strings attached.

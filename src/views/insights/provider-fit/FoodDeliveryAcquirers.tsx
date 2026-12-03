@@ -62,10 +62,10 @@ const FoodDeliveryAcquirers = () => {
       <div className="rounded-xl border border-primary/20 bg-primary/5 p-6 mt-10">
         <h3 className="font-semibold text-foreground mb-2">Find the right acquirer for your platform</h3>
         <p className="text-muted-foreground text-sm mb-4">
-          Book a free 15-minute call and we'll match you with providers built for delivery platforms.
+          Book a free 30-minute call and we'll match you with providers built for delivery platforms.
         </p>
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
-          Book a 15-Minute Call <span aria-hidden>→</span>
+          Book a 30-Minute Call <span aria-hidden>→</span>
         </a>
       </div>
     </InsightsArticleLayout>
