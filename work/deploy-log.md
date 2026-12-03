@@ -54,6 +54,21 @@ What changed (owner brief checkout-com-fees-fixes.md, five changes, copied word 
 
 ## New articles
 
+### square-alternatives (prepared and merged 2026-12-03)
+
+DEPLOY square-alternatives | 2026-12-03 | PR (merge commit: see the PR)
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/square-alternatives
+https://chosepayments.com/insights/square-fees-explained
+What changed:
+- /insights/square-alternatives: new US comparison of six Square alternatives (owner brief square-alternatives-instructions.md, copy word for word, author Madalsa Bhat - Growth Expert). Article + FAQPage + BreadcrumbList JSON-LD as supplied, cover image (also og:image and Twitter image) and two charts (cover WebP made from the supplied PNG, JPEG fallback; chart WebPs as supplied, PNG fallbacks made from them), in the sitemap. The layout's assessment CTA box is off (brief: no boxes); "book a free call" uses BOOKING_URL with the header's attributes (data-cta="call"), so calendar_click fires (checked locally).
+- /insights lists it under Fees & Costs, the Square fees article's category (insightsArticles, path /insights/square-alternatives).
+- Part 6: one new paragraph after the Quick answer paragraph (first paragraph of the article body) of /insights/square-fees-explained. Nothing else changed on that page.
+- Owner decisions (same as the last two articles): the supplied cover is a ginger cat in sunglasses and a green hoodie, not the golden retriever the brief's alt text describes, so the alt text describes the actual image; no cover on the /insights card (cards have no image slot).
+Published date: 2026-12-03 (go-live). Update PUBLISHED and the byline in src/views/insights/SquareAlternatives.tsx if needed.
+Next deploy not before: 2026-12-04.
+Watch for 14 days: "square alternatives", "alternatives to square" and "alternative to square" queries for /insights/square-alternatives.
+
 ### high-risk-merchant-account-providers (prepared and merged 2026-12-02)
 
 DEPLOY high-risk-merchant-account-providers | 2026-12-02 | PR (merge commit: see the PR)

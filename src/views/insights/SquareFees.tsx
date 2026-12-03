@@ -156,6 +156,10 @@ const SquareFees = () => {
           <strong className="text-foreground">Quick answer:</strong> Square charges 2.6% + 15¢ for in-person card payments on its free plan, and 3.3% + 30¢ online. Paid plans lower those rates for $49 or $149 a month per location. For most small businesses under about $50,000 a month in in-person sales, the free plan costs the least.
         </p>
         <p>
+          Thinking about switching? Compare your options in our guide to{" "}
+          <Link href="/insights/square-alternatives" className={link}>Square alternatives</Link>.
+        </p>
+        <p>
           Square is easy to start and hard to price. The headline rate looks simple, then three plans, four payment types, and several add-on fees appear.
         </p>
         <p>
