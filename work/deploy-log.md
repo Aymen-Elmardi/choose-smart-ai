@@ -374,6 +374,31 @@ What changed:
 
 ## Site-wide
 
+### Self-hosted fonts (prepared and merged 2026-12-03)
+
+DEPLOY self-hosted-fonts | 2026-12-03 | commit 9393ed0
+No indexing request needed (no visible content change).
+What changed:
+- app/layout.tsx: Inter and Space Grotesk load with next/font/local from app/fonts instead of next/font/google, so the build no longer fetches Google Fonts. That fetch failed on CI ("An error occurred in `next/font`") and failed the 30-minute call deploy twice on 2026-12-03, as it did once on 2026-10-20.
+- app/fonts: inter-latin-var.woff2 and space-grotesk-latin-var.woff2, byte for byte the Latin subset files Google served. Family names stay "Inter" and "Space Grotesk" (Tailwind font-sans and globals.css use them by name). Same hashed file URLs and the same two preloads as before.
+- The 8 non-Latin subset files (Greek, Cyrillic, Vietnamese, Latin Extended) are no longer shipped. Every built page was scanned first: no text uses them. Symbols such as ✓ and → are in none of those files, so they render as before.
+- Fallback font metrics are now computed from the font files, under 1% different from Google's values (only visible for the moment before the font loads).
+- Post-deploy checks (2026-12-03): Deploy to Production run passed on the first attempt with no Google Fonts fetch in the log. Live homepage preloads both files, the CSS points Inter and Space Grotesk at them, both return 200 font/woff2, and the page has no Google Fonts references. Checked locally: headings in Space Grotesk, body in Inter, no requests to Google.
+- Fifth production deploy on 2026-12-03 (after 3438abd, 27f60ca, a5564b1 and 5970f69).
+Next deploy not before: 2026-12-04.
+
+### Call length 30 minutes (prepared and merged 2026-12-03)
+
+DEPLOY call-length-30-minutes | 2026-12-03 | commits a5564b1 and 5970f69
+No indexing request needed (button and call-to-action wording only).
+What changed:
+- The owner's Google Calendar booking is now a 30-minute call, so every "15-minute call" on the site says 30 minutes.
+- a5564b1: booking panel heading (BookingDialog.tsx) now reads "Book a free 30-minute call".
+- 5970f69: 28 more files, 50 lines: homepage hero, How it works and final call to action; the shared insight CTA blocks (InsightsCTA, ContactCTASection, InlineAssessmentCTA); /recommendation and the scoring logic page; about 20 articles with their own call button or line. "in about 15 minutes" in the Checkout.com vs PayPal comparison now says 30. The comment in src/lib/booking.ts is updated too. No other wording changed.
+- The 5970f69 deploy failed twice on the Google Fonts fetch (not this change) and passed on the third attempt. That led to the self-hosted fonts deploy above.
+- Post-deploy checks (2026-12-03): both Deploy to Production runs passed. All 130 live sitemap URLs scanned: none still says 15 minutes, 80 say 30. The live layout script carries the new panel heading (not clicked on the live site, to keep test calendar_click events out of GA4).
+- Third and fourth production deploys on 2026-12-03 (after 3438abd and 27f60ca).
+
 ### Goji website visitors + cookie banner (prepared and merged 2026-10-29)
 
 DEPLOY goji-visitors | 2026-10-29 | commit 3f3be89
