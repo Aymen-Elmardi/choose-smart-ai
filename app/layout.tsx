@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import './globals.css'
 import { Providers } from './providers'
@@ -7,18 +7,26 @@ import AppErrorBoundary from '@/components/AppErrorBoundary'
 import CookieConsent from '@/components/CookieConsent'
 import { LOGO } from '@/lib/brand'
 
-const inter = Inter({
-  subsets: ['latin'],
+// Fonts are self-hosted so the build never fetches from Google Fonts (that
+// fetch failed on CI and broke production deploys). The files in app/fonts
+// are the Latin subsets Google serves, the only subsets the site's text uses.
+// The family names stay "Inter" and "Space Grotesk", which Tailwind's
+// font-sans and globals.css refer to by name.
+const inter = localFont({
+  src: './fonts/inter-latin-var.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
+  declarations: [{ prop: 'font-family', value: 'Inter' }],
 })
 
 // Headings, logo wordmark and stat numbers in the 2026 homepage design.
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const spaceGrotesk = localFont({
+  src: './fonts/space-grotesk-latin-var.woff2',
+  weight: '500 700',
   variable: '--font-space-grotesk',
   display: 'swap',
+  declarations: [{ prop: 'font-family', value: 'Space Grotesk' }],
 })
 
 export const metadata: Metadata = {
