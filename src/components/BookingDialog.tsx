@@ -51,7 +51,7 @@ const BookingDialog = () => {
               className="text-lg font-semibold"
               style={{ fontFamily: "var(--cp-font-display)", color: "var(--cp-text)" }}
             >
-              Book a free 15-minute call
+              Book a free 30-minute call
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="mt-1 text-sm" style={{ color: "var(--cp-text-2)" }}>
               No sales pitch. We&apos;ll look at your business type and what you&apos;re really paying.
