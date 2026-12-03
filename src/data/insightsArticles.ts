@@ -206,6 +206,14 @@ export const allInsights: Insight[] = [
     readTime: "9 min read"
   },
   {
+    title: "Square Alternatives in 2026: 6 Options Compared on Real US Pricing",
+    slug: "square-alternatives",
+    description: "Six Square alternatives compared on real US rates, fees and who each fits.",
+    category: "fees",
+    readTime: "9 min read",
+    path: "/insights/square-alternatives"
+  },
+  {
     title: "PayPal Pricing Explained and How It Compares to Adyen for UK Businesses",
     slug: "paypal-fees-explained",
     description: "A clear breakdown of PayPal's blended pricing model for UK businesses, how fees compare to Adyen's interchange-plus model, and when each provider makes financial sense.",
