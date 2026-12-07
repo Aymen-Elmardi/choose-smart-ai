@@ -4,7 +4,10 @@
 // the inbox anyone reads, so leads sent there were accepted by Resend and then
 // never seen. Send to the monitored mailbox instead. Set LEAD_INBOX (comma
 // separated) in the function secrets to change it without a code change.
-export const LEAD_INBOX: string[] = (Deno.env.get("LEAD_INBOX") ?? "aymenelmardi@chosepayments.com")
+//
+// Mind the dot: aymenelmardi@ (no dot) does not exist, bounced on 26 Nov 2026
+// and is on Resend's suppression list, so nothing sent there is delivered.
+export const LEAD_INBOX: string[] = (Deno.env.get("LEAD_INBOX") ?? "aymen.elmardi@chosepayments.com")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
