@@ -88,23 +88,6 @@ const CpHero = () => {
             Upload your last processor statement. In about a minute you'll see your real all-in rate, how it
             compares, and what you could save each year. Then we can get you offers that beat it.
           </p>
-
-          <div className="cp-hero-stats" ref={statsRef}>
-            {STATS.map((s) => (
-              <div key={s.label}>
-                <div
-                  className="cp-stat-num"
-                  data-count={s.value}
-                  data-prefix={s.prefix ?? ""}
-                  data-suffix={s.suffix ?? ""}
-                >
-                  {/* Server-rendered final value, so the number is correct with JS off. */}
-                  {`${s.prefix ?? ""}${s.value}${s.suffix ?? ""}`}
-                </div>
-                <div className="cp-stat-label">{s.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="cp-hero-upload" id="check-statement">
@@ -125,6 +108,23 @@ const CpHero = () => {
               Answer 5 questions instead <span aria-hidden="true">→</span>
             </Link>
           </p>
+        </div>
+
+        <div className="cp-hero-stats" ref={statsRef}>
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <div
+                className="cp-stat-num"
+                data-count={s.value}
+                data-prefix={s.prefix ?? ""}
+                data-suffix={s.suffix ?? ""}
+              >
+                {/* Server-rendered final value, so the number is correct with JS off. */}
+                {`${s.prefix ?? ""}${s.value}${s.suffix ?? ""}`}
+              </div>
+              <div className="cp-stat-label">{s.label}</div>
+            </div>
+          ))}
         </div>
       </div>
 
