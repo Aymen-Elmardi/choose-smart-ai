@@ -2,9 +2,27 @@
 
 ## Site files
 
+### Statement check first: homepage, header, articles, new report (prepared 2026-12-08, preview only)
+
+DEPLOY statement-first | merged: pending | commit: pending (fill in the merge commit after merge)
+Preview: https://feat-statement-first-chosepayments.aymen-elmardi.workers.dev (uploads only work on chosepayments.com and localhost; analyze-statement checks the origin)
+URLs to check after deploy:
+https://chosepayments.com/
+https://chosepayments.com/statement-review
+https://chosepayments.com/insights/hidden-payment-processor-fees
+https://chosepayments.com/insights/square-fees-explained
+What changed:
+- Homepage top section: new H1 "See how much you're overpaying on card fees" and the statement upload card beside it. The quiz is now the "No statement to hand? Answer 5 questions instead" link under the card. Title tag and meta description unchanged.
+- Header: the green button is "Check my statement" (was "Book a call"); "Book a call" moves into the nav where "Hidden fee check" was. Same on the mobile menu.
+- /statement-review: US by default ("?market=uk" keeps the UK benchmarks). Before this, the header link opened it in UK mode with £ and UK rates. New report: yearly saving first, card sales, fees and all-in rate, a bar against the ~2.2% achievable and ~2.9% flat rates, what's driving the cost (from the pricing model), then "Get offers that beat this" (name, business name, optional note), sent through send-contact-email so it lands in the lead inbox and contact_submissions. "Book a 30-minute call" stays as the second option. The result survives a refresh and the homepage card hands over to this page.
+- Articles on InsightsArticleLayout get a dark "Is your rate good?" bar along the bottom after the first screen, closable for the visit. Not on /insights/stripe-fees-explained.
+- Mid-article statement prompt on two fee articles: hidden-payment-processor-fees and square-fees-explained.
+- GA4: cta_click gets cta_type "statement" for links to /statement-review; statement_upload and statement_analysis_complete carry placement (hero, page); new event quote_request_submit.
+- No Supabase function changes.
+
 ### Assessment logic: in-store path, high-risk matching, safer fallback (prepared 2026-12-08)
 
-DEPLOY assessment-logic | merged: pending | commit: pending (fill in the merge commit after merge)
+DEPLOY assessment-logic | 2026-12-08 | commit f79526f (PR #58)
 URLs to check after deploy (no indexing request needed):
 https://chosepayments.com/assessment
 What changed:

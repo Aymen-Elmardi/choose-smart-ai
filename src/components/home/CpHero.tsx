@@ -1,7 +1,10 @@
 'use client'
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from 'next/link';
+import { useRouter } from "next/navigation";
+import StatementUploadCard from "@/components/statement/StatementUploadCard";
+import { saveStatementResult } from "@/lib/statement/analyzeStatement";
 
 const PROCESSORS = [
   "Stripe", "Square", "PayPal", "Authorize.Net", "Clover", "Adyen", "Payline", "QuantumPay",
@@ -10,13 +13,15 @@ const PROCESSORS = [
 type Stat = { value: number; prefix?: string; suffix?: string; label: string };
 
 const STATS: Stat[] = [
-  { value: 50, suffix: "+", label: "US processors we compare" },
-  { value: 5, suffix: " questions", label: "to your first match" },
-  { value: 0, prefix: "$", label: "cost to you" },
+  { value: 60, suffix: " sec", label: "to your result" },
+  { value: 0, prefix: "$", label: "no call needed" },
+  { value: 50, suffix: "+", label: "US processors compared" },
 ];
 
 const CpHero = () => {
   const statsRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
 
   // Count each stat up once, when the row first scrolls into view.
   useEffect(() => {
@@ -69,43 +74,57 @@ const CpHero = () => {
   return (
     <section className="cp-hero">
       <div className="cp-hero-grid" aria-hidden="true" />
-      <div className="cp-wrap cp-hero-inner">
-        <div className="cp-eyebrow">
-          <span className="cp-dot" aria-hidden="true" /> Independent payment advisory for US businesses
-        </div>
+      <div className="cp-wrap cp-hero-split">
+        <div className="cp-hero-inner">
+          <div className="cp-eyebrow">
+            <span className="cp-dot" aria-hidden="true" /> Free statement check for US businesses
+          </div>
 
-        <h1 className="cp-hero-h1">
-          Find the right <em>payment processor</em> for your business
-        </h1>
+          <h1 className="cp-hero-h1">
+            See how much you're <em>overpaying</em> on card fees
+          </h1>
 
-        <p className="cp-hero-sub">
-          Switching, comparing, or just rejected? We match you with the processor built for your
-          business type, your volume and your risk profile. Free, and we negotiate your rates for you.
-        </p>
+          <p className="cp-hero-sub">
+            Upload your last processor statement. In about a minute you'll see your real all-in rate, how it
+            compares, and what you could save each year. Then we can get you offers that beat it.
+          </p>
 
-        <div className="cp-hero-ctas">
-          <Link href="/assessment" className="cp-btn cp-btn-primary">
-            Find my processor <span className="cp-arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link href="/contact" className="cp-btn cp-btn-ghost">Write to us</Link>
-          <p className="cp-stat-label w-full -mt-2">5 questions. About 30 seconds.</p>
-        </div>
-
-        <div className="cp-hero-stats" ref={statsRef}>
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <div
-                className="cp-stat-num"
-                data-count={s.value}
-                data-prefix={s.prefix ?? ""}
-                data-suffix={s.suffix ?? ""}
-              >
-                {/* Server-rendered final value, so the number is correct with JS off. */}
-                {`${s.prefix ?? ""}${s.value}${s.suffix ?? ""}`}
+          <div className="cp-hero-stats" ref={statsRef}>
+            {STATS.map((s) => (
+              <div key={s.label}>
+                <div
+                  className="cp-stat-num"
+                  data-count={s.value}
+                  data-prefix={s.prefix ?? ""}
+                  data-suffix={s.suffix ?? ""}
+                >
+                  {/* Server-rendered final value, so the number is correct with JS off. */}
+                  {`${s.prefix ?? ""}${s.value}${s.suffix ?? ""}`}
+                </div>
+                <div className="cp-stat-label">{s.label}</div>
               </div>
-              <div className="cp-stat-label">{s.label}</div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+
+        <div className="cp-hero-upload" id="check-statement">
+          <StatementUploadCard
+            market="us"
+            placement="hero"
+            size="compact"
+            onResult={(analysis, email) => {
+              if (busy) return;
+              setBusy(true);
+              saveStatementResult({ analysis, email, market: "us" });
+              router.push("/statement-review");
+            }}
+          />
+          <p className="cp-hero-alt">
+            No statement to hand?{" "}
+            <Link href="/assessment" data-placement="hero">
+              Answer 5 questions instead <span aria-hidden="true">→</span>
+            </Link>
+          </p>
         </div>
       </div>
 

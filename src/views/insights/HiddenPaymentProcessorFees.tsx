@@ -6,6 +6,7 @@ import ArticleByline from "@/components/ArticleByline";
 import InlineAssessmentCTA from "@/components/InlineAssessmentCTA";
 import FAQSchema from "@/components/FAQSchema";
 import FAQAccordion from "@/components/FAQAccordion";
+import StatementCheckPrompt from "@/components/statement/StatementCheckPrompt";
 
 const HiddenPaymentProcessorFees = () => {
   const sources = [
@@ -143,6 +144,8 @@ const HiddenPaymentProcessorFees = () => {
       <p className="text-foreground/90 mb-8">
         None of these appear on the rate sheet you're shown before signing. They appear on your statement afterward, usually grouped under generic labels like "Miscellaneous Fees" or "Service Charges."
       </p>
+
+      <StatementCheckPrompt title="Are these fees on your statement?" body="Upload it and we'll find every one, with your real all-in rate and what you could save each year." />
 
       <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">Tiered Pricing: The Structural Version of a Hidden Fee</h2>
       <p className="text-foreground/90 mb-4">

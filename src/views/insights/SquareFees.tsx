@@ -4,6 +4,7 @@ import InsightsArticleLayout from "@/components/InsightsArticleLayout";
 import ArticleByline from "@/components/ArticleByline";
 import FAQSchema from "@/components/FAQSchema";
 import { Source } from "@/components/SourcesCitation";
+import StatementCheckPrompt from "@/components/statement/StatementCheckPrompt";
 
 const BASE_URL = "https://chosepayments.com";
 const SLUG = "square-fees-explained";
@@ -236,6 +237,8 @@ const SquareFees = () => {
         <p>
           A $5 coffee online costs you almost 10% in fees. This is why low-ticket sellers should push customers toward in-person or bundle items into larger orders.
         </p>
+
+        <StatementCheckPrompt title="On Square? See what you're actually paying." body="Upload your Square statement and we'll work out your real all-in rate and what you could save each year." />
 
         <h2 className={h2}>The online rate change you should know about</h2>
         <p>

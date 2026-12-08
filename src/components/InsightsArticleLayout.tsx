@@ -10,6 +10,7 @@ import ArticleSchema from "@/components/ArticleSchema";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import SourcesCitation, { Source } from "@/components/SourcesCitation";
 import ArticleActions from "@/components/ArticleActions";
+import StatementStickyBar from "@/components/statement/StatementStickyBar";
 import { ArticleBylineProvider, DEFAULT_ARTICLE_AUTHOR } from "@/components/ArticleByline";
 import { ContentCluster } from "@/lib/insightsArchitecture";
 
@@ -119,6 +120,9 @@ const InsightsArticleLayout = ({
     { name: title },
   ];
   // Only show related articles for spoke articles (crisis/provider)
+  // The Stripe fees article keeps its layout exactly as it is (owner rule).
+  const showStatementBar = currentSlug !== "stripe-fees-explained";
+
   const shouldShowRelated = showRelated && (cluster === "crisis" || cluster === "provider" || cluster === "pricing") && currentSlug;
 
   return (
@@ -206,6 +210,7 @@ const InsightsArticleLayout = ({
       </main>
       
       <Footer />
+      {showStatementBar && <StatementStickyBar />}
     </div>
   );
 };

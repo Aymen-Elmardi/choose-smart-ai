@@ -28,7 +28,7 @@ const Header = () => {
     { to: "/#how", label: "How it works", external: false },
     { to: "/#why", label: "Why us", external: false },
     { to: "/#use-cases", label: "Use cases", external: false },
-    { to: "/statement-review", label: "Hidden fee check", external: false },
+    { to: BOOKING_URL, label: "Book a call", external: true },
     { to: isUS ? "/us/insights" : "/insights", label: "Insights", external: false },
   ];
 
@@ -42,27 +42,30 @@ const Header = () => {
           </Link>
 
           <div className="cp-nav-links">
-            {navLinks.map((link) => (
-              <Link key={link.to} href={link.to}>
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.external ? (
+                <a key={link.to} href={link.to} data-cta="call" data-placement="header" target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ) : (
+                <Link key={link.to} href={link.to}>
+                  {link.label}
+                </Link>
+              )
+            )}
           </div>
 
           <div className="cp-nav-right">
             <Link href="/assessment" className="cp-btn cp-btn-ghost cp-nav-cta-ghost">
               Find my processor
             </Link>
-            <a
-              href={BOOKING_URL}
-              data-cta="call"
+            <Link
+              href="/statement-review"
               data-placement="header"
-              target="_blank"
-              rel="noopener noreferrer"
               className="cp-btn cp-btn-primary cp-nav-cta-primary"
             >
-              Book a call
-            </a>
+              Check my statement
+            </Link>
 
             {/* Mobile menu. The prototype simply hides the nav below 900px with
                 no replacement; keeping the sheet here so small screens don't
@@ -82,13 +85,27 @@ const Header = () => {
                   <nav className="flex flex-col gap-1">
                     {navLinks.map((link) => (
                       <SheetClose asChild key={link.to}>
-                        <Link
-                          href={link.to}
-                          className="text-[color:var(--cp-text)] text-lg font-medium py-2.5"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          {link.label}
-                        </Link>
+                        {link.external ? (
+                          <a
+                            href={link.to}
+                            data-cta="call"
+                            data-placement="header"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[color:var(--cp-text)] text-lg font-medium py-2.5"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {link.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.to}
+                            className="text-[color:var(--cp-text)] text-lg font-medium py-2.5"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {link.label}
+                          </Link>
+                        )}
                       </SheetClose>
                     ))}
                     <SheetClose asChild>
@@ -101,17 +118,14 @@ const Header = () => {
                       </Link>
                     </SheetClose>
                     <SheetClose asChild>
-                      <a
-                        href={BOOKING_URL}
-                        data-cta="call"
+                      <Link
+                        href="/statement-review"
                         data-placement="header"
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="cp-btn cp-btn-primary mt-2 justify-center"
                         onClick={() => setIsOpen(false)}
                       >
-                        Book a call
-                      </a>
+                        Check my statement
+                      </Link>
                     </SheetClose>
                   </nav>
                 </SheetContent>

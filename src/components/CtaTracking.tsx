@@ -6,9 +6,10 @@ import { trackEvent } from "@/lib/analytics";
 import { recordPageView } from "@/lib/leadAttribution";
 
 /**
- * Site-wide GA4 tracking for the three calls to action: "Write to us"
- * (/contact), "Book a call" (the Google booking calendar) and the assessment
- * (/assessment). Each click sends one cta_click; cta_type says which.
+ * Site-wide GA4 tracking for the calls to action: "Write to us" (/contact),
+ * "Book a call" (the Google booking calendar), the assessment (/assessment)
+ * and the statement check (/statement-review). Each click sends one
+ * cta_click; cta_type says which.
  *
  * One delegated listener classifies a link by where it goes, so article CTAs
  * are counted without each one being wired up. `data-cta` overrides the type
@@ -23,11 +24,11 @@ const isBookingUrl = (url: URL) =>
   url.hostname === "calendar.app.google" ||
   (url.hostname === "calendar.google.com" && url.pathname.startsWith("/calendar/appointments"));
 
-type CtaType = "write" | "call" | "assessment";
+type CtaType = "write" | "call" | "assessment" | "statement";
 
 const ctaType = (link: HTMLAnchorElement): CtaType | null => {
   const declared = link.dataset.cta;
-  if (declared === "write" || declared === "call" || declared === "assessment") return declared;
+  if (declared === "write" || declared === "call" || declared === "assessment" || declared === "statement") return declared;
 
   let url: URL;
   try {
@@ -40,6 +41,7 @@ const ctaType = (link: HTMLAnchorElement): CtaType | null => {
   const path = url.pathname.replace(/\/$/, "");
   if (path === "/contact") return "write";
   if (path === "/assessment") return "assessment";
+  if (path === "/statement-review") return "statement";
   return null;
 };
 
