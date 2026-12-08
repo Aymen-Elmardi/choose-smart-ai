@@ -13,6 +13,7 @@ export const SEGMENT_LABELS: Record<Segment, string> = {
   marketplace: "Marketplace Operator",
   saas: "SaaS / Subscription",
   "multi-location": "Multi-Location Retail",
+  "in-store": "In-Store & Card Machines",
   "high-risk": "High-Risk Vertical",
   shopify: "Shopify Merchant",
   unknown: "General",
@@ -34,6 +35,10 @@ export const SEGMENT_RESULTS: Record<Segment, { headline: string; intro: string 
   "multi-location": {
     headline: "Your Omnichannel Payment Optimization Report",
     intro: "Running multiple locations means unifying online and POS into one settlement and reporting layer. Here's how the right platforms compare.",
+  },
+  "in-store": {
+    headline: "Your In-Store Payments Report",
+    intro: "For a shop, café or service business, most of the cost sits in the card machine: the rate, the hardware and how fast you get paid. Here's how the providers that fit your business compare.",
   },
   "high-risk": {
     headline: "Your High-Risk Payment Solution",

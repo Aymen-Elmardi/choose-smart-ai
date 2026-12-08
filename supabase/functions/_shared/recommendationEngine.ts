@@ -20,6 +20,7 @@ export type Segment =
   | "marketplace"
   | "saas"
   | "multi-location"
+  | "in-store"
   | "high-risk"
   | "shopify"
   | "unknown";
@@ -74,7 +75,7 @@ export interface RecommendationResult {
 // ============================================================================
 
 const PROVIDER_REGISTRY: ProviderConfig[] = [
-  { id: "square", name: "Square", description: "All-in-one solution for businesses that sell in-person, with easy-to-use POS hardware and integrated online tools.", paymentTypes: ["online", "in-person"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["both", "US"], minimumMonthlyVolume: 0, riskAppetite: { "retail": "green", "hospitality": "green", "food-beverage": "green", "professional-services": "green", "ecommerce": "green", "gambling": "red", "adult": "red", "crypto": "red", "subscription-ecommerce": "amber", "food-delivery": "green", "ticketing": "red", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult", "crypto"], strengths: ["in-person", "pos-hardware", "easy-setup", "retail", "restaurants"], segmentFit: ["multi-location"] },
+  { id: "square", name: "Square", description: "All-in-one solution for businesses that sell in-person, with easy-to-use POS hardware and integrated online tools.", paymentTypes: ["online", "in-person"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["both", "US"], minimumMonthlyVolume: 0, riskAppetite: { "retail": "green", "hospitality": "green", "food-beverage": "green", "professional-services": "green", "ecommerce": "green", "gambling": "red", "adult": "red", "crypto": "red", "subscription-ecommerce": "amber", "food-delivery": "green", "ticketing": "red", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult", "crypto"], strengths: ["in-person", "pos-hardware", "easy-setup", "retail", "restaurants"], segmentFit: ["multi-location", "in-store"] },
   { id: "paypal", name: "PayPal", description: "Trusted by millions of buyers worldwide, ideal for businesses wanting instant credibility and easy checkout.", paymentTypes: ["online"], terminalSupport: ["none"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["both", "US"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "retail": "green", "digital-goods": "green", "gambling": "red", "adult": "red", "crypto": "red", "subscription-ecommerce": "green", "food-delivery": "amber", "ticketing": "amber", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult", "crypto"], strengths: ["trusted-brand", "buyer-protection", "easy-setup", "low-volume-friendly"] },
   { id: "adyen", name: "Adyen", description: "Enterprise-grade payment platform for high-volume international businesses and marketplaces.", paymentTypes: ["online", "in-person", "marketplace", "subscriptions"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: true, splitPaymentsSupport: true, regions: ["both", "US"], minimumMonthlyVolume: 50000, riskAppetite: { "ecommerce": "green", "marketplace": "green", "travel": "green", "retail": "green", "hospitality": "green", "gambling": "amber", "adult": "red", "subscription-ecommerce": "green", "food-delivery": "green", "ticketing": "green", "education": "green", "gaming": "amber" }, exclusions: ["adult"], strengths: ["enterprise", "international", "omnichannel", "high-volume", "unified-commerce"], segmentFit: ["self-hosted", "marketplace", "saas", "multi-location", "high-risk"] },
   { id: "datman", name: "Datman", description: "Specialist in native split payments, revenue sharing, and marketplace payouts for UK platforms.", paymentTypes: ["online", "marketplace"], terminalSupport: ["none"], marketplaceCapability: true, splitPaymentsSupport: true, regions: ["UK"], minimumMonthlyVolume: 10000, riskAppetite: { "marketplace": "green", "franchise": "green", "hospitality": "green", "delivery": "green", "ecommerce": "green", "gambling": "red", "adult": "red", "subscription-ecommerce": "amber", "food-delivery": "green", "ticketing": "amber", "education": "amber", "gaming": "red" }, exclusions: ["gambling", "adult"], strengths: ["marketplace", "split-payments", "revenue-share", "uk-specialist"], segmentFit: ["marketplace"] },
@@ -92,7 +93,7 @@ const PROVIDER_REGISTRY: ProviderConfig[] = [
   { id: "gocardless", name: "GoCardless", description: "Specialist in recurring Direct Debit payments for subscriptions and invoicing.", paymentTypes: ["subscriptions"], terminalSupport: ["none"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["both"], minimumMonthlyVolume: 0, riskAppetite: { "saas": "green", "subscription": "green", "utilities": "green", "membership": "green", "professional-services": "green", "gambling": "red", "adult": "red", "subscription-ecommerce": "green", "food-delivery": "red", "ticketing": "red", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult"], strengths: ["direct-debit", "recurring", "low-fees", "subscription-focused"], segmentFit: ["saas"] },
   { id: "dojo", name: "Dojo", description: "UK card machine provider with next-day settlements and simple pricing.", paymentTypes: ["in-person", "online"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["UK"], minimumMonthlyVolume: 0, riskAppetite: { "retail": "green", "hospitality": "green", "food-beverage": "green", "professional-services": "green", "gambling": "red", "adult": "red", "subscription-ecommerce": "red", "food-delivery": "green", "ticketing": "red", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult"], strengths: ["fast-settlement", "uk-focused", "card-machines", "hospitality"], segmentFit: ["multi-location"] },
   { id: "opp", name: "OPP (Online Payment Platform)", description: "Specialist marketplace payment platform with strong support for complex payout structures.", paymentTypes: ["online", "marketplace"], terminalSupport: ["none"], marketplaceCapability: true, splitPaymentsSupport: true, regions: ["both"], minimumMonthlyVolume: 20000, riskAppetite: { "marketplace": "green", "franchise": "green", "platform": "green", "ecommerce": "green", "gambling": "red", "adult": "red", "subscription-ecommerce": "amber", "food-delivery": "amber", "ticketing": "green", "education": "amber", "gaming": "red" }, exclusions: ["gambling", "adult"], strengths: ["marketplace-specialist", "split-payments", "flexible-payouts", "platform-focus"], segmentFit: ["marketplace"] },
-  { id: "elavon", name: "Elavon", description: "Major global payment processor with strong presence in hospitality and retail.", paymentTypes: ["online", "in-person"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["both", "US"], minimumMonthlyVolume: 5000, riskAppetite: { "retail": "green", "hospitality": "green", "travel": "green", "ecommerce": "green", "gambling": "red", "adult": "red", "subscription-ecommerce": "green", "food-delivery": "green", "ticketing": "green", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult"], strengths: ["enterprise", "hospitality", "global-reach", "travel"], segmentFit: ["multi-location"] },
+  { id: "elavon", name: "Elavon", description: "Major global payment processor with strong presence in hospitality and retail.", paymentTypes: ["online", "in-person"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["both", "US"], minimumMonthlyVolume: 5000, riskAppetite: { "retail": "green", "hospitality": "green", "travel": "green", "ecommerce": "green", "gambling": "red", "adult": "red", "subscription-ecommerce": "green", "food-delivery": "green", "ticketing": "green", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult"], strengths: ["enterprise", "hospitality", "global-reach", "travel"], segmentFit: ["multi-location", "in-store"] },
   { id: "airwallex", name: "Airwallex", description: "Global payments platform optimized for international businesses and multi-currency operations.", paymentTypes: ["online"], terminalSupport: ["none"], marketplaceCapability: true, splitPaymentsSupport: true, regions: ["both", "US"], minimumMonthlyVolume: 10000, riskAppetite: { "ecommerce": "green", "saas": "green", "marketplace": "green", "professional-services": "green", "gambling": "red", "adult": "red", "subscription-ecommerce": "green", "food-delivery": "amber", "ticketing": "amber", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult"], strengths: ["multi-currency", "international", "fx-optimization", "global-payouts"], segmentFit: ["self-hosted", "marketplace"] },
   { id: "stripe", name: "Stripe", description: "Developer-first payment platform with a powerful billing engine, ideal for online and subscription businesses.", paymentTypes: ["online", "subscriptions", "marketplace"], terminalSupport: ["none"], marketplaceCapability: true, splitPaymentsSupport: true, regions: ["both", "US"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "saas": "green", "subscription": "green", "marketplace": "green", "digital-goods": "green", "professional-services": "green", "fashion": "green", "gambling": "red", "adult": "red", "crypto": "red", "cbd": "red", "subscription-ecommerce": "green", "food-delivery": "green", "ticketing": "green", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult", "crypto", "cbd", "firearms", "tobacco"], strengths: ["developer-friendly", "subscriptions", "recurring-billing", "dunning", "transparent-pricing", "international", "easy-setup"], segmentFit: ["self-hosted", "saas"] },
   { id: "stripe-connect", name: "Stripe Connect", description: "Stripe's marketplace product with automated seller onboarding, payouts, and built-in compliance.", paymentTypes: ["online", "marketplace", "subscriptions"], terminalSupport: ["none"], marketplaceCapability: true, splitPaymentsSupport: true, regions: ["both", "US"], minimumMonthlyVolume: 0, riskAppetite: { "marketplace": "green", "platform": "green", "ecommerce": "green", "saas": "green", "gambling": "red", "adult": "red", "crypto": "red", "subscription-ecommerce": "green", "food-delivery": "green", "ticketing": "green", "education": "green", "gaming": "red" }, exclusions: ["gambling", "adult", "crypto"], strengths: ["marketplace", "split-payments", "seller-onboarding", "automated-payouts", "developer-friendly", "easy-setup"], segmentFit: ["marketplace"] },
@@ -109,17 +110,17 @@ const PROVIDER_REGISTRY: ProviderConfig[] = [
   // publicly disclosed, so 0 is used rather than an invented floor.
   { id: "quantum-epay", name: "Quantum ePay", description: "US processor with explicit high-risk support, POS, recurring billing and marketplace-seller workflows across several named specialist categories.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["none", "wired"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "retail": "green", "hospitality": "green", "food-beverage": "green", "professional-services": "green", "marketplace": "amber", "subscription-ecommerce": "green", "food-delivery": "amber", "ticketing": "amber", "education": "amber", "gaming": "amber", "gambling": "red", "adult": "red", "crypto": "red" }, exclusions: [], strengths: ["high-risk", "cbd", "firearms", "nutraceuticals", "marketing-services", "pos", "recurring", "multi-gateway", "invoicing"], segmentFit: ["high-risk"] },
   { id: "easy-pay-direct", name: "Easy Pay Direct", description: "US, Canada and EU dedicated-MID provider with the broadest published high-risk and specialty coverage, upfront underwriting, and multi-account transaction routing.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["none"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US", "UK", "EU"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "retail": "green", "hospitality": "green", "food-beverage": "green", "professional-services": "green", "marketplace": "amber", "subscription-ecommerce": "green", "food-delivery": "amber", "ticketing": "amber", "education": "green", "gaming": "green", "gambling": "red", "adult": "amber", "crypto": "red" }, exclusions: [], strengths: ["broad-high-risk", "regulated", "adult", "cbd-hemp", "cannabis", "firearms", "gaming", "subscriptions", "high-ticket", "high-volume", "multi-account-routing", "international"], segmentFit: ["high-risk", "saas"] },
-  { id: "payline-data", name: "Payline Data", description: "US general-purpose processor for in-person, online, recurring, software and mobile workflows, with transparent pricing and selective high-risk appetite.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["none", "wired"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "retail": "green", "hospitality": "green", "food-beverage": "green", "professional-services": "green", "marketplace": "amber", "subscription-ecommerce": "amber", "food-delivery": "amber", "ticketing": "amber", "education": "amber", "gaming": "amber", "gambling": "red", "adult": "red", "crypto": "red" }, exclusions: [], strengths: ["general-purpose", "in-person", "online", "recurring", "software-api", "transparent-pricing", "mobile-reader", "selective-high-risk"], segmentFit: ["self-hosted"] },
+  { id: "payline-data", name: "Payline Data", description: "US general-purpose processor for in-person, online, recurring, software and mobile workflows, with transparent pricing and selective high-risk appetite.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["none", "wired"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "retail": "green", "hospitality": "green", "food-beverage": "green", "professional-services": "green", "marketplace": "amber", "subscription-ecommerce": "amber", "food-delivery": "amber", "ticketing": "amber", "education": "amber", "gaming": "amber", "gambling": "red", "adult": "red", "crypto": "red" }, exclusions: [], strengths: ["general-purpose", "in-person", "online", "recurring", "software-api", "transparent-pricing", "mobile-reader", "selective-high-risk"], segmentFit: ["self-hosted", "in-store"] },
   // Added 2026-10-29 for the US-only assessment. Pricing facts come from the
   // published articles (insights/stripe-alternatives,
   // insights/best-payment-processor-for-small-business). TODO(verify): risk
   // appetite and terminal support are ChosePayments' working view, not taken
   // from a published Helcim or Stax prohibited-business list.
-  { id: "helcim", name: "Helcim", description: "Interchange-plus pricing with no monthly fees, contracts or cancellation fees, for US small businesses selling online and in person.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "retail": "green", "food-beverage": "green", "hospitality": "green", "professional-services": "green", "fashion": "green", "digital-goods": "amber", "subscription": "amber", "saas": "amber", "adult": "red", "gambling": "red", "cbd": "red", "crypto": "red", "firearms": "red", "tobacco": "red" }, exclusions: [], strengths: ["transparent-pricing", "interchange-plus", "no-monthly-fees", "in-person", "small-business"], segmentFit: ["self-hosted", "multi-location"] },
+  { id: "helcim", name: "Helcim", description: "Interchange-plus pricing with no monthly fees, contracts or cancellation fees, for US small businesses selling online and in person.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US"], minimumMonthlyVolume: 0, riskAppetite: { "ecommerce": "green", "retail": "green", "food-beverage": "green", "hospitality": "green", "professional-services": "green", "fashion": "green", "digital-goods": "amber", "subscription": "amber", "saas": "amber", "adult": "red", "gambling": "red", "cbd": "red", "crypto": "red", "firearms": "red", "tobacco": "red" }, exclusions: [], strengths: ["transparent-pricing", "interchange-plus", "no-monthly-fees", "in-person", "small-business"], segmentFit: ["self-hosted", "multi-location", "in-store"] },
   // Stax's plans start at $99 a month, so below about $10,000 a month it costs
   // more than flat-rate pricing (see insights/stripe-alternatives). The 10000
   // floor is that advisory threshold, not a Stax rule.
-  { id: "stax", name: "Stax", description: "Monthly subscription with interchange passed through at no markup, for US businesses with steady card volume above about $10,000 a month.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US"], minimumMonthlyVolume: 10000, riskAppetite: { "ecommerce": "green", "retail": "green", "food-beverage": "green", "hospitality": "green", "professional-services": "green", "fashion": "green", "subscription": "amber", "saas": "amber", "adult": "red", "gambling": "red", "cbd": "red", "crypto": "red", "firearms": "red", "tobacco": "red" }, exclusions: [], strengths: ["transparent-pricing", "subscription-pricing", "steady-volume", "in-person"], segmentFit: ["multi-location"] },
+  { id: "stax", name: "Stax", description: "Monthly subscription with interchange passed through at no markup, for US businesses with steady card volume above about $10,000 a month.", paymentTypes: ["online", "in-person", "subscriptions"], terminalSupport: ["wired", "portable-sim"], marketplaceCapability: false, splitPaymentsSupport: false, regions: ["US"], minimumMonthlyVolume: 10000, riskAppetite: { "ecommerce": "green", "retail": "green", "food-beverage": "green", "hospitality": "green", "professional-services": "green", "fashion": "green", "subscription": "amber", "saas": "amber", "adult": "red", "gambling": "red", "cbd": "red", "crypto": "red", "firearms": "red", "tobacco": "red" }, exclusions: [], strengths: ["transparent-pricing", "subscription-pricing", "steady-volume", "in-person"], segmentFit: ["multi-location", "in-store"] },
 ];
 
 // ============================================================================
@@ -242,8 +243,25 @@ const getIndustryFromBusinessType = (businessType: string): string => {
 // HARD ELIMINATION (with reasons)
 // ============================================================================
 
-const applyHardElimination = (providers: ProviderConfig[], answers: QuizAnswers): { survivors: ProviderConfig[]; eliminated: EliminatedProvider[] } => {
-  const requiredPaymentTypes = getRequiredPaymentTypes(answers);
+// Industries that most providers turn down. Same list as HIGH_RISK_INDUSTRIES in
+// src/lib/quiz/quizSegment.ts (edge functions cannot import from src/).
+const RESTRICTED_INDUSTRIES = new Set(["adult", "gambling", "cbd", "crypto", "firearms", "tobacco", "supplements", "financial-services"]);
+
+// A provider whose published appetite is built around hard-to-place industries.
+const isHighRiskSpecialist = (provider: ProviderConfig): boolean =>
+  provider.strengths.some((s) => ["high-risk", "broad-high-risk", "higher-risk", "selective-high-risk", "regulated"].includes(s));
+
+interface EliminationOptions {
+  // Keep only how the business takes payments (online, in person); drop the
+  // marketplace and subscription extras.
+  coreTypesOnly?: boolean;
+}
+
+const applyHardElimination = (providers: ProviderConfig[], answers: QuizAnswers, options: EliminationOptions = {}): { survivors: ProviderConfig[]; eliminated: EliminatedProvider[] } => {
+  const allRequiredTypes = getRequiredPaymentTypes(answers);
+  const requiredPaymentTypes = options.coreTypesOnly
+    ? allRequiredTypes.filter((t) => t === "online" || t === "in-person")
+    : allRequiredTypes;
   const requiredRegion = getRequiredRegion(answers.location);
   const monthlyVolume = parseMonthlyVolume(answers.monthlyVolume);
   const industry = answers.industry || getIndustryFromBusinessType(answers.businessType);
@@ -270,6 +288,13 @@ const applyHardElimination = (providers: ProviderConfig[], answers: QuizAnswers)
     }
     if (provider.riskAppetite[industry] === "red") {
       eliminated.push({ name: provider.name, reason: `Risk tolerance exceeded for ${industry}` });
+      continue;
+    }
+    // For a high-risk industry, recommend only providers we have on record as
+    // accepting it, or high-risk specialists. A gap in a mainstream provider's
+    // data is not a yes (Square was being sent firearms and CBD businesses).
+    if (RESTRICTED_INDUSTRIES.has(industry) && provider.riskAppetite[industry] === undefined && !isHighRiskSpecialist(provider)) {
+      eliminated.push({ name: provider.name, reason: `Not known to accept ${industry}` });
       continue;
     }
     if (requiredPaymentTypes.includes("marketplace") && !provider.marketplaceCapability) {
@@ -313,6 +338,7 @@ const scoreProviders = (providers: ProviderConfig[], answers: QuizAnswers): Scor
         marketplace: "Specialist in multi-merchant marketplace settlement",
         saas: "Built for recurring subscription billing",
         "multi-location": "Strong omnichannel multi-location support",
+        "in-store": "Built for card machines and in-store payments",
         "high-risk": "Experienced with high-risk verticals",
       };
       // "Self-hosted ecommerce" is also the default segment for shops and
@@ -385,15 +411,23 @@ export const getRecommendations = (answers: QuizAnswers): RecommendationResult |
   const industry = answers.industry || getIndustryFromBusinessType(answers.businessType);
   let { survivors, eliminated } = applyHardElimination(PROVIDER_REGISTRY, answers);
 
+  // Too few matches: drop only the marketplace and subscription extras. Never
+  // relax how the business takes payments (a shop that only sells in person
+  // needs card machines), its region, its industry or providers' minimum
+  // volume. The old fallback dropped all but the industry rules, and sent
+  // in-person-only shops online-only providers. If nothing fits, the result is
+  // null and the lead gets the "our team will review your situation" email.
   let fallbackTriggered = false;
   if (survivors.length < 3) {
-    fallbackTriggered = true;
-    const requiredRegion = getRequiredRegion(answers.location);
-    survivors = PROVIDER_REGISTRY.filter((p) =>
-      !p.exclusions.includes(industry) &&
-      p.riskAppetite[industry] !== "red" &&
-      (!requiredRegion || providerCoversRegion(p, requiredRegion)));
+    const relaxed = applyHardElimination(PROVIDER_REGISTRY, answers, { coreTypesOnly: true });
+    if (relaxed.survivors.length > survivors.length) {
+      survivors = relaxed.survivors;
+      fallbackTriggered = true;
+    }
   }
+  // A provider recommended through a relaxed step is not one to avoid.
+  const survivorNames = new Set(survivors.map((p) => p.name));
+  eliminated = eliminated.filter((e) => !survivorNames.has(e.name));
 
   if (survivors.length === 0) return null;
 

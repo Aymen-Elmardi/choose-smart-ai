@@ -1,5 +1,6 @@
 // Quiz question configurations and industry options
 import type { Question, QuizAnswers } from "@/types/quiz";
+import { deriveSegment } from "@/lib/quiz/quizSegment";
 
 /**
  * Industry options for the dropdown question
@@ -33,24 +34,43 @@ export const INDUSTRY_OPTIONS = [
   { label: "Other", value: "ecommerce" },
 ];
 
+/** The three answers to "How do you take payments?". */
+export const SALES_CHANNEL_OPTIONS = ["Online only", "In person only", "Online and in person"] as const;
+type SalesChannel = (typeof SALES_CHANNEL_OPTIONS)[number];
+
+const ONLINE: SalesChannel[] = ["Online only", "Online and in person"];
+const IN_PERSON: SalesChannel[] = ["In person only", "Online and in person"];
+
 /**
  * "What best describes your business?" options. Each one sets the platform and
  * business type that deriveSegment and the engine already read, so this one
- * question replaces the old platform and business-type questions.
+ * question replaces the old platform and business-type questions. `channels`
+ * lists the answers to the first question it is shown after: an in-person-only
+ * business is never offered an online store, SaaS or marketplace.
  */
 export const BUSINESS_MODEL_OPTIONS: {
   label: string;
   platform: string;
   businessType: string;
   marketplace?: boolean;
+  channels: SalesChannel[];
 }[] = [
-  { label: "Online store on Shopify", platform: "Shopify / Shopify Plus", businessType: "Solo business" },
-  { label: "Online store on another platform (WooCommerce, Magento, custom)", platform: "Custom-built solution", businessType: "Solo business" },
-  { label: "SaaS or subscription business", platform: "SaaS / Subscription platform", businessType: "Solo business" },
-  { label: "Marketplace or platform that pays out sellers", platform: "", businessType: "Marketplace or platform", marketplace: true },
-  { label: "Shop, restaurant or service business", platform: "", businessType: "Solo business" },
-  { label: "Several locations or a franchise", platform: "", businessType: "Multi-location business" },
+  { label: "Online store on Shopify", platform: "Shopify / Shopify Plus", businessType: "Solo business", channels: ONLINE },
+  { label: "Online store on another platform (WooCommerce, Magento, custom)", platform: "Custom-built solution", businessType: "Solo business", channels: ONLINE },
+  { label: "SaaS or subscription business", platform: "SaaS / Subscription platform", businessType: "Solo business", channels: ONLINE },
+  { label: "Marketplace or platform that pays out sellers", platform: "", businessType: "Marketplace or platform", marketplace: true, channels: ONLINE },
+  { label: "Services billed online (agency, consultant, coach)", platform: "", businessType: "Solo business", channels: ["Online only"] },
+  { label: "Shop, café or restaurant", platform: "", businessType: "In-store business", channels: IN_PERSON },
+  { label: "Service business (salon, trades, clinic)", platform: "", businessType: "In-store business", channels: IN_PERSON },
+  { label: "Market stall or mobile business", platform: "", businessType: "In-store business", channels: ["In person only"] },
+  { label: "Several locations or a franchise", platform: "", businessType: "Multi-location business", channels: IN_PERSON },
 ];
+
+/** The business options that fit the first answer (all of them before it is given). */
+export const businessModelOptionsFor = (salesChannel: string) =>
+  BUSINESS_MODEL_OPTIONS.filter(
+    (o) => !salesChannel || !(SALES_CHANNEL_OPTIONS as readonly string[]).includes(salesChannel) || o.channels.includes(salesChannel as SalesChannel)
+  );
 
 export const VOLUME_OPTIONS = [
   "Just getting started",
@@ -77,22 +97,51 @@ export const CHALLENGE_OPTIONS: { label: string; priority?: string; feature?: st
 ];
 
 /**
- * The US assessment: five questions, the same for everyone. Location is no
- * longer asked; every assessment is treated as a US business (owner decision,
- * 2026-10-29).
+ * The problems that fit the earlier answers: seller payouts only for a
+ * marketplace, failed recurring payments only for a business that bills online.
  */
-export const getQuestions = (_answers: QuizAnswers): Question[] => [
+export const challengeOptionsFor = (answers: QuizAnswers) =>
+  CHALLENGE_OPTIONS.filter((o) => {
+    if (o.feature === "split-payments") return !!answers.needsMarketplace || deriveSegment(answers) === "marketplace";
+    if (o.priority === "recurring-billing") return answers.salesChannel !== "In person only";
+    return true;
+  });
+
+/**
+ * Drop answers that no longer fit after an earlier answer changes (someone goes
+ * back and switches from online to in person, say), so the business and
+ * problem questions never keep a choice they no longer offer.
+ */
+export const pruneAnswers = (answers: QuizAnswers): QuizAnswers => {
+  let next = answers;
+  if (next.businessModel && !businessModelOptionsFor(next.salesChannel).some((o) => o.label === next.businessModel)) {
+    next = { ...next, businessModel: "", platform: "", businessType: "", needsMarketplace: false };
+  }
+  const allowed = new Set(challengeOptionsFor(next).map((o) => o.label));
+  const challenges = next.challenges ?? [];
+  if (challenges.some((c) => !allowed.has(c))) {
+    next = { ...next, challenges: challenges.filter((c) => allowed.has(c)) };
+  }
+  return next;
+};
+
+/**
+ * The US assessment: five questions. Location is no longer asked; every
+ * assessment is treated as a US business (owner decision, 2026-10-29). The
+ * business and problem options depend on the earlier answers.
+ */
+export const getQuestions = (answers: QuizAnswers): Question[] => [
   {
     id: "salesChannel",
     question: "How do you take payments?",
     subtext: "",
-    options: ["Online only", "In person only", "Online and in person"],
+    options: [...SALES_CHANNEL_OPTIONS],
   },
   {
     id: "businessModel",
     question: "What best describes your business?",
     subtext: "This tells us which processors are built for a business like yours.",
-    options: BUSINESS_MODEL_OPTIONS.map((o) => o.label),
+    options: businessModelOptionsFor(answers.salesChannel).map((o) => o.label),
   },
   {
     id: "industry",
@@ -113,7 +162,7 @@ export const getQuestions = (_answers: QuizAnswers): Question[] => [
     subtext: "Select up to 2.",
     multiSelect: true,
     maxSelect: 2,
-    options: CHALLENGE_OPTIONS.map((o) => o.label),
+    options: challengeOptionsFor(answers).map((o) => o.label),
   },
 ];
 
