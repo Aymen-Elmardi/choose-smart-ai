@@ -43,8 +43,9 @@ export const mapTerminalType = (option: string): string => {
  */
 export const mapMonthlyVolume = (option: string): string => {
   switch (option) {
+    // The US quiz's "Just getting started" (the UK quiz used "< £5k").
     case "Just getting started":
-      return "< £5k";
+      return "usd-start";
     case "Under £10k":
       return "£5k–20k";
     case "£10k–£50k":
@@ -91,6 +92,7 @@ export const mapBusinessType = (businessType: string): string => {
     case "Solo business":
       return "Online business";
     case "Multi-location business":
+    case "In-store business":
       return "Physical business";
     case "Franchise":
       return "Other / mixed";

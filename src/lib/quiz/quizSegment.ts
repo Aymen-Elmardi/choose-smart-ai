@@ -19,15 +19,6 @@ export const PLATFORM_OPTIONS = [
   "Other",
 ];
 
-const SELF_HOSTED_PLATFORMS = new Set([
-  "WooCommerce (self-hosted WordPress)",
-  "Magento / Adobe Commerce",
-  "Custom-built solution",
-  "BigCommerce",
-  "Wix / Squarespace",
-  "Other",
-]);
-
 /**
  * Industry values (from INDUSTRY_OPTIONS) that are treated as high-risk.
  * High-risk dominates segment routing because it most constrains which
@@ -52,58 +43,70 @@ const SAAS_INDUSTRIES = new Set(["saas", "subscription"]);
 /**
  * Derive the business segment from the full answer set.
  * Precedence (most consequential first):
- *   1. Shopify platform        -> soft-capture exit
- *   2. High-risk industry      -> risk specialist flow
- *   3. Marketplace             -> multi-merchant flow
- *   4. SaaS / subscription     -> recurring billing flow
- *   5. Multi-location / franchise -> omnichannel flow
- *   6. default                 -> self-hosted ecommerce
+ *   1. High-risk industry      -> risk specialist flow (even on Shopify, whose
+ *                                 own payments turn most of these down)
+ *   2. Shopify platform        -> soft-capture exit
+ *   3. Marketplace business    -> multi-merchant flow
+ *   4. SaaS platform           -> recurring billing flow
+ *   5. Several locations / franchise -> omnichannel flow
+ *   6. Shop, café, service business or stall -> in-store flow
+ *   7. Marketplace, SaaS or hospitality industry -> their flows
+ *   8. default                 -> self-hosted ecommerce
+ * What the business said it is (question 2) outranks the industry picked
+ * from the dropdown, so a café that picks "SaaS / Software" stays in-store.
  */
 export const deriveSegment = (answers: QuizAnswers): QuizSegment => {
   const platform = answers.platform || "";
   const industry = answers.industry || "";
   const businessType = answers.businessType || "";
 
-  // 1. Shopify lock-in (soft capture)
-  if (platform === "Shopify / Shopify Plus") {
-    return "shopify";
-  }
-
-  // 2. High-risk industry dominates
+  // 1. High-risk industry dominates, Shopify included
   if (HIGH_RISK_INDUSTRIES.has(industry)) {
     return "high-risk";
   }
 
-  // 3. Marketplace (platform choice, sales channel flag, or business type)
+  // 2. Shopify lock-in (soft capture)
+  if (platform === "Shopify / Shopify Plus") {
+    return "shopify";
+  }
+
+  // 3. Marketplace (platform choice, marketplace flag, or business type)
   if (
     platform === "Marketplace platform (Amazon, eBay, Etsy, etc.)" ||
     answers.needsMarketplace ||
     businessType === "Marketplace or platform" ||
-    businessType === "Platform" ||
-    industry === "marketplace"
+    businessType === "Platform"
   ) {
     return "marketplace";
   }
 
-  // 4. SaaS / subscription
-  if (platform === "SaaS / Subscription platform" || SAAS_INDUSTRIES.has(industry)) {
+  // 4. SaaS / subscription platform
+  if (platform === "SaaS / Subscription platform") {
     return "saas";
   }
 
-  // 5. Multi-location retail / hospitality
-  if (
-    businessType === "Multi-location business" ||
-    businessType === "Franchise" ||
-    industry === "hospitality"
-  ) {
+  // 5. Multi-location retail / franchise
+  if (businessType === "Multi-location business" || businessType === "Franchise") {
     return "multi-location";
   }
 
-  // 6. Self-hosted ecommerce (default for WooCommerce/Magento/Custom/etc.)
-  if (SELF_HOSTED_PLATFORMS.has(platform) || platform === "") {
-    return "self-hosted";
+  // 6. One shop, café, service business or stall taking payments in person
+  if (businessType === "In-store business") {
+    return "in-store";
   }
 
+  // 7. Industry, for businesses that said nothing more specific
+  if (industry === "marketplace") {
+    return "marketplace";
+  }
+  if (SAAS_INDUSTRIES.has(industry)) {
+    return "saas";
+  }
+  if (industry === "hospitality") {
+    return "multi-location";
+  }
+
+  // 8. Self-hosted ecommerce (default for WooCommerce/Magento/Custom/etc.)
   return "self-hosted";
 };
 
@@ -140,6 +143,7 @@ export const SEGMENT_LABELS: Record<QuizSegment, string> = {
   marketplace: "Marketplace Operator",
   saas: "SaaS / Subscription",
   "multi-location": "Multi-Location Retail",
+  "in-store": "In-Store & Card Machines",
   "high-risk": "High-Risk Vertical",
   shopify: "Shopify Merchant",
   unknown: "General",

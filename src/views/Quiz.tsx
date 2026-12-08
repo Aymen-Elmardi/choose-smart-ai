@@ -14,6 +14,7 @@ import { INITIAL_QUIZ_ANSWERS } from "@/types/quiz";
 import {
   getQuestions,
   getQuestionCount,
+  pruneAnswers,
 } from "@/lib/quiz/quizQuestions";
 import {
   mapSalesChannelToFlags,
@@ -26,6 +27,11 @@ import { getActiveMicroInsight } from "@/lib/quiz/quizMicroInsights";
 import { deriveSegment, deriveVolumeTier } from "@/lib/quiz/quizSegment";
 import { initializeSessionTracking, markQuizStart } from "@/lib/sessionTracking";
 import { trackEvent } from "@/lib/analytics";
+
+// Hover highlight only where there is a real pointer. On a phone the hover state
+// of a tap sticks, and lands on whichever option the next question puts under
+// the finger, so that option looked already chosen.
+const HOVER_OPTION = "[@media(hover:hover)]:hover:border-primary/50 [@media(hover:hover)]:hover:bg-primary/5";
 
 const Quiz = () => {
   const router = useRouter();
@@ -134,6 +140,10 @@ const Quiz = () => {
       (updatedAnswers as any)[questionId] = option;
     }
 
+    // An earlier answer can rule out a later one (back to question 1, switch
+    // from online to in person): drop what no longer fits.
+    updatedAnswers = pruneAnswers(updatedAnswers);
+
     // Recompute derived segmentation + volume tier on every answer change
     updatedAnswers.segment = deriveSegment(updatedAnswers);
     updatedAnswers.volumeTier = deriveVolumeTier(updatedAnswers.monthlyVolume);
@@ -180,7 +190,7 @@ const Quiz = () => {
   };
 
   const handleDropdownSelect = (questionId: string, value: string) => {
-    const updatedAnswers = { ...answers, [questionId]: value };
+    const updatedAnswers = pruneAnswers({ ...answers, [questionId]: value });
     // Recompute derived segmentation (industry dropdown drives high-risk routing)
     updatedAnswers.segment = deriveSegment(updatedAnswers);
     updatedAnswers.volumeTier = deriveVolumeTier(updatedAnswers.monthlyVolume);
@@ -398,7 +408,7 @@ const Quiz = () => {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     className={cn(
                       "w-full p-4 rounded-xl border-2 text-left transition-all duration-200",
-                      "hover:border-primary/50 hover:bg-primary/5",
+                      HOVER_OPTION,
                       "flex items-center justify-between",
                       currentAnswer
                         ? "border-primary bg-primary/10"
@@ -426,7 +436,7 @@ const Quiz = () => {
                           key={option.value}
                           onClick={() => handleDropdownSelect(question.id, option.value)}
                           className={cn(
-                            "w-full p-3 text-left hover:bg-primary/5 transition-colors",
+                            "w-full p-3 text-left transition-colors [@media(hover:hover)]:hover:bg-primary/5",
                             "first:rounded-t-xl last:rounded-b-xl",
                             currentAnswer === option.value && "bg-primary/10"
                           )}
@@ -461,7 +471,7 @@ const Quiz = () => {
                       }
                       className={cn(
                         "p-4 rounded-xl border-2 text-left transition-all duration-200",
-                        "hover:border-primary/50 hover:bg-primary/5",
+                        HOVER_OPTION,
                         isSelected
                           ? "border-primary bg-primary/10 shadow-sm"
                           : "border-border bg-card"
@@ -470,7 +480,7 @@ const Quiz = () => {
                       <div className="flex items-center gap-3">
                         <div
                           className={cn(
-                            "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors",
+                            "w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors",
                             isSelected
                               ? "border-primary bg-primary"
                               : "border-muted-foreground/30"

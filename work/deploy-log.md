@@ -2,9 +2,24 @@
 
 ## Site files
 
-### GA4 tracking gaps, Consent Mode, Gojiberry removed (prepared 2026-12-08)
+### Assessment logic: in-store path, high-risk matching, safer fallback (prepared 2026-12-08)
 
-DEPLOY ga4-tracking-gaps | merged: pending | commit: pending (fill in the merge commit after merge)
+DEPLOY assessment-logic | merged: pending | commit: pending (fill in the merge commit after merge)
+URLs to check after deploy (no indexing request needed):
+https://chosepayments.com/assessment
+What changed:
+- Question 2 depends on question 1. In person only: shop/café/restaurant, service business, market stall, several locations. Online only: the four online options plus "Services billed online". Both: online options, shop, service business, several locations. Switching an earlier answer clears a later one that no longer fits.
+- Question 5 hides "Paying out sellers" unless the business is a marketplace, and "Failed recurring payments" for in-person-only businesses.
+- New segment "in-store" (In-Store & Card Machines): shops, services and stalls are sent to the engine as "Physical business", not "Online business". New results headline and intro for it on the site and in the results email.
+- Segment order: high-risk industry before Shopify; the business answer before the industry dropdown.
+- Engine: for the eight high-risk industries, only providers on record as accepting the industry or high-risk specialists survive. The fallback drops only the marketplace and subscription extras, never in-person, region, industry or minimum volume; when nothing fits the lead gets the manual-review email (gambling start-ups and most crypto, about 4% of answer paths). Square, Helcim, Stax, Payline Data and Elavon score as in-store fits.
+- "Just getting started" is sent as usd-start (was the GBP key). Phone tap highlight no longer sticks to the next question's options; radio circles no longer shrink on wrapped labels.
+- Checked before merge: tsc, eslint, next build and deno check pass; all 52,440 answer paths run through the quiz code and the engine with no in-person business shown an online-only provider, no high-risk industry shown a provider without a record of accepting it, and no provider below its minimum volume; the in-store path walked on a 375px screen against a mock backend.
+Order: deploy the Supabase functions first (supabase functions deploy submit-assessment, then supabase functions deploy quiz-recommendation), then merge the site PR. The GitHub deploy does not push functions. The new functions handle the old quiz's answers the same way, so the live site keeps working in between; merging the site first would send "in-store" to the old function, which files it as "General" until the functions are deployed.
+
+### GA4 tracking gaps, Consent Mode, Gojiberry removed (prepared and merged 2026-12-08)
+
+DEPLOY ga4-tracking-gaps | 2026-12-08 | commit f3b46c4 (PR #57)
 URLs to check after deploy (no indexing request needed; the only visible changes are the cookie banner text and the privacy policy):
 https://chosepayments.com/privacy
 What changed:

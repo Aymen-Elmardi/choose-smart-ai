@@ -10,6 +10,7 @@ export type QuizSegment =
   | "marketplace" // multi-merchant platforms
   | "saas" // subscription / recurring billing
   | "multi-location" // omnichannel retail / hospitality
+  | "in-store" // single shop, café, salon or stall taking card payments in person
   | "high-risk" // adult, gaming, CBD, crypto, etc.
   | "shopify" // soft-capture: locked into Shopify Payments
   | "unknown";

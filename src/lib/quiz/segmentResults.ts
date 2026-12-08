@@ -40,6 +40,13 @@ export const SEGMENT_RESULTS: Record<QuizSegment, SegmentResultContent> = {
     ctaLabel: "Schedule Implementation Review",
     ctaSubtext: "A free 30-minute call to coordinate your omnichannel migration.",
   },
+  "in-store": {
+    headline: "Your In-Store Payments Report",
+    intro: "For a shop, café or service business, most of the cost sits in the card machine: the rate, the hardware and how fast you get paid. Here's how the providers that fit your business compare.",
+    alertLabel: "Card machine costs",
+    ctaLabel: "Compare My Card Machine Costs",
+    ctaSubtext: "A free 30-minute call to check your rates, hardware and contract.",
+  },
   "high-risk": {
     headline: "Your High-Risk Payment Solution",
     intro: "Your industry faces termination risk and limited options. Here's a stable, specialist-led path to long-term processing.",
