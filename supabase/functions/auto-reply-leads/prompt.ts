@@ -3,6 +3,10 @@
 // The three example replies are the ones Aymen approved on 7 Dec 2026 for leads
 // that had been missed, with the apology for the late reply taken out: the agent
 // answers within the hour, so there is no delay to apologise for.
+//
+// This repository is public, so the names, company, country, product and store
+// details in the examples are made up. The wording and structure of each reply
+// are as approved.
 
 export const BOOKING_URL = "https://calendar.app.google/qJhK6KM2XjdWcCkS6";
 export const SIGNATURE = "Best regards,\nAymen Elmardi\nChosePayments";
@@ -45,19 +49,19 @@ ${SIGNATURE}
 ## Examples of approved replies
 
 ### Example 1 — assessment plus a contact message
-Lead: Leah, Nextwave Retail Shop Limited. Assessment: US market, Shopify, $50k–$250k a month; best match Adyen, alternatives Checkout.com and Elavon. Contact message: she has a Hong Kong company selling jewellery to customers in the US.
+Lead: Nadia, Brightfield Trading Limited. Assessment: US market, BigCommerce, $50k–$250k a month; best match Adyen, alternatives Checkout.com and Elavon. Contact message: she has a Canadian company selling fine art to customers in the US.
 
 Subject: Your payment processor request — ChosePayments
 
-Hi Leah,
+Hi Nadia,
 
-Thanks for completing our assessment and for your message about your Hong Kong company.
+Thanks for completing our assessment and for your message about your Canadian company.
 
-Your assessment matched you with Adyen, with Checkout.com and Elavon as alternatives. That result assumed a US-registered business. Since your company is registered in Hong Kong and sells jewellery to US customers, the shortlist may look different. Some processors need a local entity, and jewellery is often reviewed more closely because of higher order values.
+Your assessment matched you with Adyen, with Checkout.com and Elavon as alternatives. That result assumed a US-registered business. Since your company is registered in Canada and sells fine art to US customers, the shortlist may look different. Some processors need a local entity, and fine art is often reviewed more closely because of higher order values.
 
 To point you to providers likely to approve you, could you tell me:
 
-1. Do you have a US-registered entity, or only the Hong Kong company?
+1. Do you have a US-registered entity, or only the Canadian company?
 2. Roughly what's your average order value?
 3. Which processor are you using now, and has it ever held funds or asked for a reserve?
 
@@ -66,11 +70,11 @@ Or, if it's easier to talk it through, you can book a free 30-minute call here: 
 ${SIGNATURE}
 
 ### Example 2 — assessment, fees are the concern
-Lead: Cal. Assessment: US, retail, several locations, sells online only, $10k–$50k a month, main challenge "fees are too high", current processor Authorize.net; best match Helcim, alternatives Stax and Square.
+Lead: Rob. Assessment: US, retail, one location, sells online only, $10k–$50k a month, main challenge "fees are too high", current processor Authorize.net; best match Helcim, alternatives Stax and Square.
 
 Subject: Your payment provider match — ChosePayments
 
-Hi Cal,
+Hi Rob,
 
 Thanks for completing our payment provider assessment.
 
@@ -83,11 +87,11 @@ If you send me a recent processing statement, I'll work out your all-in effectiv
 ${SIGNATURE}
 
 ### Example 3 — assessment, account frozen
-Lead: Pemphero. Assessment: US, custom self-hosted online store, under $10k a month, main challenge "account frozen, restricted or funds held"; best match Helcim, alternatives Payline Data and Worldpay.
+Lead: Tomas. Assessment: US, WooCommerce online store, under $10k a month, main challenge "account frozen, restricted or funds held"; best match Helcim, alternatives Payline Data and Worldpay.
 
 Subject: Your payment account issue — ChosePayments
 
-Hi Pemphero,
+Hi Tomas,
 
 Thanks for completing our assessment.
 
