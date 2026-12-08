@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import type { QuizAnswers } from "@/types/quiz";
 import { initializeSessionTracking } from "@/lib/sessionTracking";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackFormError } from "@/lib/analytics";
 import { BOOKING_URL } from "@/lib/booking";
 
 // The recommendation is calculated by the submit-assessment edge function once
@@ -175,6 +175,7 @@ const Recommendation = () => {
       });
       if (error || !data?.success) {
         console.error("Assessment submission failed:", error ?? data?.error);
+        trackFormError("assessment", error);
       } else if (!honeypot) {
         // The real conversion: a name and email were accepted and the lead was
         // saved. Reaching the last question fires assessment_questions_complete
@@ -186,6 +187,7 @@ const Recommendation = () => {
       // The visitor sees the thank-you screen regardless; failures are logged
       // server-side and here.
       console.error("Assessment submission failed:", err);
+      trackFormError("assessment", err);
     } finally {
       setIsSubmitting(false);
       setIsSubmitted(true);

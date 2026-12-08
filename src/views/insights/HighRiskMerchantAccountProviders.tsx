@@ -414,7 +414,7 @@ const HighRiskMerchantAccountProviders = () => {
           Declined, frozen or shut down? Talk to someone who has seen it before.{" "}
           <Link href="/contact" className={link}>Write to us</Link> with your situation. Or{" "}
           {/* Same link and attributes as the navigation's "Book a call", so the
-              site-wide listeners fire calendar_click and open the booking panel. */}
+              site-wide listeners fire cta_click (cta_type "call") and open the booking panel. */}
           <a href={BOOKING_URL} data-cta="call" data-placement="end" target="_blank" rel="noopener noreferrer" className={link}>book a free call</a>{" "}
           and we&apos;ll tell you honestly where you stand.
         </p>

@@ -10,7 +10,7 @@ const Privacy = () => {
       <main className="flex-1 py-16 px-4">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl font-bold text-foreground mb-2">Privacy Policy</h1>
-          <p className="text-muted-foreground mb-12">Last Updated: November 27, 2026</p>
+          <p className="text-muted-foreground mb-12">Last Updated: December 8, 2026</p>
 
           <section className="mb-10">
             <h2 className="text-2xl font-semibold text-foreground mb-4">1. Introduction</h2>
@@ -80,7 +80,6 @@ const Privacy = () => {
             <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4 mb-6">
               <li>Website hosting providers</li>
               <li>Analytics services (Google Analytics, and Microsoft Clarity for anonymised page interaction and session recordings)</li>
-              <li>Website visitor identification (Gojiberry), only if you accept it in our cookie banner</li>
               <li>Email service providers</li>
               <li>Customer support tools</li>
             </ul>
@@ -109,9 +108,9 @@ const Privacy = () => {
               <li><strong className="text-foreground">Analytics Cookies</strong>: Help us understand how visitors interact with our website</li>
               <li><strong className="text-foreground">Preference Cookies</strong>: Remember your settings and preferences</li>
             </ul>
-            <h3 className="text-xl font-medium text-foreground mb-3">Website visitor identification (Gojiberry)</h3>
+            <h3 className="text-xl font-medium text-foreground mb-3">Analytics (Google Analytics and Microsoft Clarity)</h3>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              With your consent, we use Gojiberry to identify which businesses visit our website, so we can understand who our content reaches. It does not run unless you click Accept in our cookie banner. If you click Reject, or make no choice, it stays off.
+              If you visit from the UK, the EU or EEA, or Switzerland, Google Analytics sets no cookies and Microsoft Clarity does not run until you click Accept in our cookie banner. Elsewhere they run unless you click Reject.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               You can change your choice at any time through Cookie settings at the bottom of every page. Your choice is stored on your device for 12 months. You can also manage cookies through your browser settings.

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useCanonical } from "@/hooks/useCanonical";
+import { trackEvent, trackFormError } from "@/lib/analytics";
 import { Upload, ShieldCheck, ArrowRight, Loader2, Check, CheckCircle2 } from "lucide-react";
 
 // Providers cycled through in the loader while the statement is analysed.
@@ -97,17 +98,31 @@ const StatementReview = () => {
     if (file.size > 10 * 1024 * 1024) return setError("File is too large (max 10MB).");
 
     setSubmitting(true);
+    const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    const fileType = isPdf ? "pdf" : "csv";
+    // No email or file name goes to GA: only the file type and market.
+    trackEvent("statement_upload", { file_type: fileType, market });
+    let reported = false;
     try {
-      const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-      const fileType = isPdf ? "pdf" : "csv";
       const body: Record<string, unknown> = { email: email.trim(), fileType, fileName: file.name, market };
       if (isPdf) body.fileBase64 = await fileToBase64(file);
       else body.csvText = await fileToText(file);
 
       const { data, error: fnError } = await supabase.functions.invoke("analyze-statement", { body });
-      if (fnError || !data?.success) throw new Error(data?.error || "Something went wrong.");
-      setAnalysis(data.analysis as Analysis);
+      if (fnError || !data?.success) {
+        trackFormError("statement_review", fnError);
+        reported = true;
+        throw new Error(data?.error || "Something went wrong.");
+      }
+      const result = data.analysis as Analysis;
+      trackEvent("statement_analysis_complete", {
+        file_type: fileType,
+        market,
+        verdict: result?.comparison?.verdict ?? "none",
+      });
+      setAnalysis(result);
     } catch (e) {
+      if (!reported) trackFormError("statement_review", e);
       setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);

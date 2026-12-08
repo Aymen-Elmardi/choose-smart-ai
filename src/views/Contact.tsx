@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackFormError } from "@/lib/analytics";
 import { getLeadAttribution } from "@/lib/leadAttribution";
 import { Mail, Building, MessageSquare } from "lucide-react";
 
@@ -70,8 +70,10 @@ const Contact = () => {
 
       if (error) throw error;
 
+      // previous_page, not page_path: on cta_click page_path is the page the
+      // click happened on, and one GA dimension can't mean both.
       trackEvent("contact_submit", {
-        page_path: data.previousPage || "(direct)",
+        previous_page: data.previousPage || "(direct)",
         form_id: "contact",
       });
 
@@ -82,6 +84,7 @@ const Contact = () => {
       });
     } catch (error) {
       console.error("Contact form error:", error);
+      trackFormError("contact", error);
       toast({
         title: "Something went wrong",
         description: "Please try again or email us directly at hello@chosepayments.com",

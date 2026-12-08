@@ -2,6 +2,25 @@
 
 ## Site files
 
+### GA4 tracking gaps, Consent Mode, Gojiberry removed (prepared 2026-12-08)
+
+DEPLOY ga4-tracking-gaps | merged: pending | commit: pending (fill in the merge commit after merge)
+URLs to check after deploy (no indexing request needed; the only visible changes are the cookie banner text and the privacy policy):
+https://chosepayments.com/privacy
+What changed:
+- New GA4 events: newsletter_signup (footer), statement_upload and statement_analysis_complete (/statement-review), form_error with form_id and error_type on the assessment, contact, statement review and newsletter forms.
+- cta_click now also fires for links to /assessment (cta_type "assessment"). calendar_click is no longer sent: a booking click sends booking_open + cta_click (cta_type "call").
+- contact_submit: parameter page_path renamed to previous_page.
+- Google Consent Mode v2 in app/layout.tsx: analytics_storage denied by default for the UK, EU/EEA and Switzerland, granted elsewhere; a saved banner choice is replayed on every load and sent as an update on click. Clarity is loaded from CookieConsent.tsx: after Accept in European time zones, otherwise unless the visitor rejects.
+- Gojiberry removed from every page and from /privacy. Banner text is now general: "We use cookies to understand how our site is used and to improve it. You can accept or reject optional cookies." /privacy gains an Analytics paragraph; Last Updated December 8, 2026.
+- Checked before merge: tsc, eslint and next build pass; every event checked in a browser against a mock backend (no real form, email or GA hit).
+Owner actions after merge (GA4 Admin, see the audit doc):
+- Unstar cta_click, calendar_click, assessment_start and purchase as key events; keep booking_open until booking_confirmed works.
+- Register custom dimensions: cta_type, placement, form_id, market, previous_page, error_type, file_type, verdict.
+- Event data retention to 14 months; set the Internal Traffic filter to Active.
+- Optional: cancel Gojiberry and remove the domains there.
+Expect: GA users from the UK and EU (8% of users, 10 Nov to 7 Dec 2026) fall to those who click Accept.
+
 ### llms.txt: Stripe Connect alternatives and PayPal money on hold (prepared and merged 2026-11-25)
 
 DEPLOY llms-txt-new-articles | 2026-11-25 | commit 38cb980
