@@ -35,3 +35,9 @@ verify_jwt = false
 # bounces, is suppressed, fails or is marked as spam.
 [functions.resend-webhook]
 verify_jwt = false
+
+# Called hourly by pg_cron, not the browser: no JWT, authenticated by the
+# x-cron-secret header (AUTO_REPLY_CRON_SECRET, mirrored in Vault) instead.
+# Sends the first reply to new leads.
+[functions.auto-reply-leads]
+verify_jwt = false
