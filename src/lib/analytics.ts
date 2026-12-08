@@ -34,3 +34,25 @@ export const trackEvent = (name: string, params: GtagParams = {}) => {
   };
   send();
 };
+
+export type FormId = "assessment" | "contact" | "statement_review" | "footer_newsletter";
+
+/**
+ * Sends form_error when a form submit fails, so a broken edge function shows
+ * up in GA as errors rather than as a quiet drop in completions.
+ *
+ * error_type `network` = the request never got an answer (offline, blocked,
+ * timed out): Supabase reports that as FunctionsFetchError, or fetch throws a
+ * TypeError. Anything else, including an error the function sent back, is
+ * `server`.
+ */
+export const trackFormError = (formId: FormId, err: unknown) => {
+  let network = false;
+  try {
+    const name = (err as { name?: unknown } | null)?.name;
+    network = name === "FunctionsFetchError" || err instanceof TypeError;
+  } catch {
+    // An odd thrown value is still a failure; count it as a server error.
+  }
+  trackEvent("form_error", { form_id: formId, error_type: network ? "network" : "server" });
+};

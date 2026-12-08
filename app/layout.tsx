@@ -29,6 +29,14 @@ const spaceGrotesk = localFont({
   declarations: [{ prop: 'font-family', value: 'Space Grotesk' }],
 })
 
+// Where analytics waits for consent (ISO 3166-1 codes): the UK, the EU and
+// EEA countries, and Switzerland.
+const CONSENT_REGIONS = [
+  'GB', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU',
+  'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+  'IS', 'LI', 'NO', 'CH',
+]
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://chosepayments.com'),
   title: {
@@ -76,20 +84,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable}`} data-scroll-behavior="smooth">
-      <head>
-        {/* Goji Website visitors. Snippet as supplied, with its consent line
-            enabled: nothing is tracked until CookieConsent calls
-            GojiberryVisitors.init() after the visitor accepts. `defer`
-            instead of `async`: React hoists async scripts to the top of
-            <head>, ahead of the consent stub, which would let Goji start
-            before consent. A deferred script stays here and runs after it. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.GojiberryVisitors=window.GojiberryVisitors||{init:function(){window.GojiberryVisitors.initCalled=true}};`,
-          }}
-        />
-        <script defer src="https://visitor.wv.gojiberry.ai/wv.js?uid=40376&aid=38032"></script>
-      </head>
       <body>
         <Providers>
           <AppErrorBoundary>
@@ -98,11 +92,22 @@ export default function RootLayout({
           <CookieConsent />
         </Providers>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-L6LB24F1J8" strategy="afterInteractive" />
+        {/* Google Consent Mode v2, set before `config` so the first hit obeys it.
+            UK, EU/EEA and Swiss visitors (Google decides the region from the
+            IP) start with analytics_storage denied: GA sends cookieless pings
+            and sets no _ga cookie until they click Accept. Everyone else keeps
+            analytics on unless they click Reject. A choice saved by
+            CookieConsent (cp_consent, 12 months) is applied here on every page
+            load; CookieConsent sends the update itself when the banner is
+            clicked. The site runs no ads, so the ad signals stay denied. Clarity
+            is loaded by CookieConsent, not here. */}
         <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L6LB24F1J8');`}
-        </Script>
-        <Script id="ms-clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","uybbw4kt5g");`}
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var cpAds={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+gtag('consent','default',Object.assign({analytics_storage:'denied',region:${JSON.stringify(CONSENT_REGIONS)}},cpAds));
+gtag('consent','default',Object.assign({analytics_storage:'granted'},cpAds));
+try{var cpSaved=JSON.parse(localStorage.getItem('cp_consent')||'null');if(cpSaved&&Date.now()-cpSaved.at<=31536e6&&(cpSaved.value==='accepted'||cpSaved.value==='rejected'))gtag('consent','update',{analytics_storage:cpSaved.value==='accepted'?'granted':'denied'});}catch(e){}
+gtag('js',new Date());gtag('config','G-L6LB24F1J8');`}
         </Script>
         <script
           type="application/ld+json"

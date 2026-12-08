@@ -6,8 +6,9 @@ import { trackEvent } from "@/lib/analytics";
 import { recordPageView } from "@/lib/leadAttribution";
 
 /**
- * Site-wide GA4 tracking for the two calls to action: "Write to us" (/contact)
- * and "Book a call" (the Google booking calendar).
+ * Site-wide GA4 tracking for the three calls to action: "Write to us"
+ * (/contact), "Book a call" (the Google booking calendar) and the assessment
+ * (/assessment). Each click sends one cta_click; cta_type says which.
  *
  * One delegated listener classifies a link by where it goes, so article CTAs
  * are counted without each one being wired up. `data-cta` overrides the type
@@ -22,9 +23,11 @@ const isBookingUrl = (url: URL) =>
   url.hostname === "calendar.app.google" ||
   (url.hostname === "calendar.google.com" && url.pathname.startsWith("/calendar/appointments"));
 
-const ctaType = (link: HTMLAnchorElement): "write" | "call" | null => {
+type CtaType = "write" | "call" | "assessment";
+
+const ctaType = (link: HTMLAnchorElement): CtaType | null => {
   const declared = link.dataset.cta;
-  if (declared === "write" || declared === "call") return declared;
+  if (declared === "write" || declared === "call" || declared === "assessment") return declared;
 
   let url: URL;
   try {
@@ -33,7 +36,10 @@ const ctaType = (link: HTMLAnchorElement): "write" | "call" | null => {
     return null;
   }
   if (isBookingUrl(url)) return "call";
-  if (url.host === window.location.host && url.pathname.replace(/\/$/, "") === "/contact") return "write";
+  if (url.host !== window.location.host) return null;
+  const path = url.pathname.replace(/\/$/, "");
+  if (path === "/contact") return "write";
+  if (path === "/assessment") return "assessment";
   return null;
 };
 
@@ -71,8 +77,10 @@ const CtaTracking = () => {
         page_path: window.location.pathname,
         page_title: document.title,
       };
+      // One event per click. calendar_click used to be sent as well for
+      // booking links; it is the same click as cta_click with cta_type "call"
+      // (and as BookingDialog's booking_open), so it is no longer sent.
       trackEvent("cta_click", params);
-      if (type === "call") trackEvent("calendar_click", params);
     };
 
     document.addEventListener("click", onClick, true);

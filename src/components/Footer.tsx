@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Linkedin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
+import { trackEvent, trackFormError } from "@/lib/analytics";
 
 const Footer = () => {
   const pathname = usePathname();
@@ -53,9 +54,13 @@ const Footer = () => {
       (mailed.status === "fulfilled" && !mailed.value.error);
 
     if (ok) {
+      trackEvent("newsletter_signup", { form_id: "footer_newsletter", page_path: page });
       setSubscribed(true);
       setEmail("");
     } else {
+      // Both sinks failed; the email function's failure says whether it was
+      // the network or the server.
+      trackFormError("footer_newsletter", mailed.status === "rejected" ? mailed.reason : mailed.value.error);
       setError(true);
     }
     setSubmitting(false);
