@@ -18,9 +18,10 @@
 //   pg_cron (daily, with DOCUMENT_CRON_SECRET; see migration 20261209120000):
 //     daily     reminders on days 2, 5 and 9, expiry, and the retention purge
 //
-// The link token is "<request id>.<HMAC-SHA256 of the id with DOCUMENT_LINK_SECRET>".
-// It is never stored, so it can be rebuilt for reminders, and nobody can make a
-// valid link for another request without the secret.
+// The merchant's link is chosepayments.com/d/<short code>: a random 16-character
+// code stored on the request (migration 20261209150000), which worker.js turns
+// into /documents#<code>. Links sent before that were
+// "<request id>.<HMAC-SHA256 of the id with DOCUMENT_LINK_SECRET>"; they still work.
 //
 // Secrets:
 //   DOCUMENT_LINK_SECRET      signs merchant links (long random string)
@@ -82,6 +83,7 @@ interface RequestRow {
   submitted_at: string | null;
   expires_at: string;
   purged_at: string | null;
+  short_code: string;
 }
 
 interface UploadRow {
@@ -122,19 +124,33 @@ async function sign(id: string): Promise<string> {
   return b64url(new Uint8Array(mac));
 }
 
-async function linkFor(id: string): Promise<string> {
-  return `${SITE_URL}/documents#${id}.${await sign(id)}`;
-}
+// The link in emails: chosepayments.com/d/<code>. worker.js redirects it to
+// /documents#<code>, so the code ends up in the fragment, out of server logs.
+const linkFor = (r: Pick<RequestRow, "short_code">) => `${SITE_URL}/d/${r.short_code}`;
+
+/** A random 16-character URL-safe code (96 bits). */
+const newShortCode = () => b64url(crypto.getRandomValues(new Uint8Array(12)));
+const SHORT_CODE = /^[A-Za-z0-9_-]{16}$/;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-async function idFromToken(token: unknown): Promise<string> {
-  if (typeof token !== "string" || !LINK_SECRET) throw new Fail(404, "This link is not valid.");
-  const [id, sig] = token.trim().split(".");
-  if (!id || !sig || !UUID.test(id) || !sameSecret(sig, await sign(id))) {
-    throw new Fail(404, "This link is not valid.");
+/**
+ * The request a merchant's link points at. Accepts the short code and, for
+ * links sent before short codes existed, "<request id>.<HMAC of the id>".
+ */
+async function requestFromToken(admin: Admin, token: unknown): Promise<RequestRow> {
+  const invalid = new Fail(404, "This link is not valid.");
+  if (typeof token !== "string") throw invalid;
+  const t = token.trim();
+  if (SHORT_CODE.test(t)) {
+    const { data, error } = await admin.from("document_requests").select("*").eq("short_code", t).maybeSingle();
+    if (error) throw new Error(`load request: ${error.message}`);
+    if (!data) throw invalid;
+    return data as RequestRow;
   }
-  return id;
+  const [id, sig] = t.split(".");
+  if (!LINK_SECRET || !id || !sig || !UUID.test(id) || !sameSecret(sig, await sign(id))) throw invalid;
+  return loadRequest(admin, id);
 }
 
 const str = (v: unknown, max: number): string => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -204,7 +220,7 @@ async function emailLink(r: RequestRow) {
     `Hi ${firstName(r)},`,
     "",
     `To move ${r.merchant_name}'s application forward, please upload the documents below on this private page:`,
-    await linkFor(r.id),
+    linkFor(r),
     "",
     bullet(r.items),
     ...(r.note ? ["", r.note] : []),
@@ -231,7 +247,7 @@ async function emailReminder(r: RequestRow, missing: ChecklistItem[], n: number)
     bullet(missing),
     "",
     "You can upload them here:",
-    await linkFor(r.id),
+    linkFor(r),
     "",
     "If something is holding you up, reply and let me know.",
     "",
@@ -286,8 +302,8 @@ async function logError(admin: Admin, message: string) {
 // ---------------------------------------------------------------- merchant actions
 
 async function merchantAction(admin: Admin, action: string, body: Record<string, unknown>) {
-  const id = await idFromToken(body.token);
-  const r = await loadRequest(admin, id);
+  const r = await requestFromToken(admin, body.token);
+  const id = r.id;
 
   if (action === "view") return merchantView(r, await loadUploads(admin, id));
   if (!isOpen(r)) throw new Fail(409, "This request is closed. Reply to Aymen's email if you need to send more.");
@@ -381,6 +397,7 @@ async function adminAction(admin: Admin, action: string, body: Record<string, un
 
     const days = Math.min(90, Math.max(3, Number(body.expiresDays) || 30));
     const { data, error } = await admin.from("document_requests").insert({
+      short_code: newShortCode(),
       merchant_name: merchantName, contact_name: contactName, merchant_email: merchantEmail,
       provider, checklist: checklist.key, items, note,
       expires_at: new Date(Date.now() + days * 86400_000).toISOString(),
@@ -399,7 +416,7 @@ async function adminAction(admin: Admin, action: string, body: Record<string, un
         await logError(admin, `link email for ${r.id}: ${emailError}`);
       }
     }
-    return { id: r.id, link: await linkFor(r.id), emailed, emailError };
+    return { id: r.id, link: linkFor(r), emailed, emailError };
   }
 
   if (action === "list") {
@@ -424,7 +441,7 @@ async function adminAction(admin: Admin, action: string, body: Record<string, un
           files: mine.length,
           missing: missingRequired(r, mine).map((i) => i.label),
           remindersSent: r.reminders_sent,
-          link: isOpen(r) ? await linkFor(r.id) : null,
+          link: isOpen(r) ? linkFor(r) : null,
         };
       })),
     };

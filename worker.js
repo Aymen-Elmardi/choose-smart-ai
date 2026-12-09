@@ -57,6 +57,22 @@ export default {
       return Response.redirect(url.toString(), 301)
     }
 
+    // Short links to a merchant's private document page:
+    //    /d/<code> -> /documents#<code>. The code moves into the fragment, which
+    //    the browser never sends to a server or puts in a Referer header.
+    const shortLink = url.pathname.match(/^\/d\/([A-Za-z0-9_-]{16})\/?$/)
+    if (shortLink) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: `/documents#${shortLink[1]}`,
+          'Cache-Control': 'no-store',
+          'Referrer-Policy': 'no-referrer',
+          'X-Robots-Tag': 'noindex',
+        },
+      })
+    }
+
     // 2. Retired US section -> the equivalent page on the main site.
     //    /us -> /, /us/insights -> /insights, and so on for any /us/* path.
     if (url.pathname === '/us' || url.pathname.startsWith('/us/')) {
