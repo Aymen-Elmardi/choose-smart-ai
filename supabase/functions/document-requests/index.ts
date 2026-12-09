@@ -268,13 +268,17 @@ async function emailSubmitted(admin: Admin, r: RequestRow, uploads: UploadRow[])
     "Download links work for 7 days.",
     "",
   ];
+  // Sign every download link at once rather than one after another.
+  const links = new Map(await Promise.all(uploads.map(async (f) => {
+    const { data } = await admin.storage.from(BUCKET)
+      .createSignedUrl(f.storage_path, DOWNLOAD_LINK_SECONDS, { download: f.file_name });
+    return [f.id, data?.signedUrl] as const;
+  })));
   for (const item of r.items) {
     const files = uploads.filter((u) => u.item_key === item.key);
     lines.push(`${item.label}${files.length ? "" : item.required ? "  MISSING" : "  (not provided)"}`);
     for (const f of files) {
-      const { data } = await admin.storage.from(BUCKET)
-        .createSignedUrl(f.storage_path, DOWNLOAD_LINK_SECONDS, { download: f.file_name });
-      lines.push(`  ${f.file_name}: ${data?.signedUrl ?? "(link failed; the file is in storage)"}`);
+      lines.push(`  ${f.file_name}: ${links.get(f.id) ?? "(link failed; the file is in storage)"}`);
     }
     lines.push("");
   }
@@ -289,6 +293,14 @@ async function emailSubmitted(admin: Admin, r: RequestRow, uploads: UploadRow[])
     },
     `doc-submitted-${r.id}`,
   );
+}
+
+// Supabase's edge runtime keeps the function alive for promises passed to
+// EdgeRuntime.waitUntil after the response is sent. Elsewhere (tests), just run it.
+declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
+function inBackground(p: Promise<unknown>) {
+  if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(p);
+  else p.catch(() => {});
 }
 
 async function logError(admin: Admin, message: string) {
@@ -360,11 +372,11 @@ async function merchantAction(admin: Admin, action: string, body: Record<string,
       .update({ status: "submitted", submitted_at: new Date().toISOString() })
       .eq("id", id).eq("status", "open").select("id");
     if (claimed?.length) {
-      try {
-        await emailSubmitted(admin, r, uploads);
-      } catch (e) {
-        await logError(admin, `submitted email for ${id}: ${(e as Error).message}`);
-      }
+      // Reply to the merchant straight away; the email to the owner goes out after.
+      inBackground(
+        emailSubmitted(admin, r, uploads)
+          .catch((e) => logError(admin, `submitted email for ${id}: ${(e as Error).message}`)),
+      );
     }
     return merchantView({ ...r, status: "submitted" }, uploads);
   }
