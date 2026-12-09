@@ -73,7 +73,12 @@ export const formatSize = (bytes: number | null) =>
   bytes == null ? "" : bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 /** Uploads one file for one checklist item and returns the refreshed view. */
-export async function uploadDocument(token: string, itemKey: string, file: File): Promise<DocView> {
+/** Uploads one file and returns its upload id with the page state after it. */
+export async function uploadDocument(
+  token: string,
+  itemKey: string,
+  file: File,
+): Promise<{ uploadId: string; view: DocView }> {
   const contentType = contentTypeOf(file);
   const { uploadId, path, uploadToken } = await callDocuments<{ uploadId: string; path: string; uploadToken: string }>({
     action: "upload",
@@ -85,5 +90,6 @@ export async function uploadDocument(token: string, itemKey: string, file: File)
   });
   const { error } = await supabase.storage.from(DOCUMENT_BUCKET).uploadToSignedUrl(path, uploadToken, file, { contentType });
   if (error) throw new Error(`${file.name} didn't upload. Please try again.`);
-  return callDocuments<DocView>({ action: "confirm", token, uploadId });
+  const view = await callDocuments<DocView>({ action: "confirm", token, uploadId });
+  return { uploadId, view };
 }
