@@ -4,7 +4,7 @@ export const dynamic = 'force-static'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/recommendation', '/api/', '/documents', '/ops/'] },
+    rules: { userAgent: '*', allow: '/', disallow: ['/recommendation', '/api/', '/documents', '/d/', '/ops/'] },
     sitemap: 'https://chosepayments.com/sitemap.xml',
   }
 }

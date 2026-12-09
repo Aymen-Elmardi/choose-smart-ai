@@ -41,13 +41,24 @@ const c = await call({
   merchantEmail: "sam@example.com", provider: "Payline", checklist: "us_standard",
   dropItems: ["voided_check"], extraItems: ["Website terms page screenshot"], sendEmail: false,
 });
-check("create", c.status === 200 && c.body.link?.includes("/documents#"), c);
-const token = c.body.link.split("#")[1];
+check("create gives a short /d/ link", c.status === 200 && /\/d\/[A-Za-z0-9_-]{16}$/.test(c.body.link ?? ""), c);
+const token = c.body.link.split("/d/")[1];
+check("link is short", c.body.link.length <= 60, c.body.link);
 
 // Merchant
 const tampered = token.slice(0, -2) + (token.endsWith("A") ? "BB" : "AA");
-check("tampered token rejected", (await call({ action: "view", token: tampered })).status === 404);
-check("random id rejected", (await call({ action: "view", token: `${crypto.randomUUID()}.${token.split(".")[1]}` })).status === 404);
+check("tampered code rejected", (await call({ action: "view", token: tampered })).status === 404);
+check("random code rejected", (await call({ action: "view", token: "AAAAAAAAAAAAAAAA" })).status === 404);
+
+// Links sent before short codes ("<id>.<HMAC>") still work.
+const secret = Deno.env.get("DOCUMENT_LINK_SECRET");
+if (secret) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`document-request:${c.body.id}`)));
+  const sig = btoa(String.fromCharCode(...mac)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  check("old-style link still works", (await call({ action: "view", token: `${c.body.id}.${sig}` })).status === 200);
+  check("old-style link with a bad signature rejected", (await call({ action: "view", token: `${c.body.id}.${sig.slice(0, -1)}x` })).status === 404);
+}
 
 let v = await call({ action: "view", token });
 check("view hides provider", v.status === 200 && !JSON.stringify(v.body).includes("Payline"), v);
@@ -96,7 +107,7 @@ check("list shows submitted", l.body.requests?.[0]?.status === "submitted" && l.
 
 // Daily
 check("daily needs cron secret", (await call({ action: "daily" }, {})).status === 401);
-const reqId = token.split(".")[0];
+const reqId = c.body.id;
 await svc.from("document_requests").update({ submitted_at: new Date(Date.now() - 200 * 86400_000).toISOString() }).eq("id", reqId);
 const c2 = await call({ action: "create", adminKey: ADMIN, merchantName: "Slow Co", merchantEmail: "slow@example.com", checklist: "uk_eu", sendEmail: false });
 const id2 = c2.body.id;

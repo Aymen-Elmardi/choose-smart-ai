@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -15,12 +15,25 @@ import {
 
 const TOKEN_KEY = "cp_document_token";
 
+/** A file the merchant picked that is still uploading. It is shown as done straight away. */
+interface PendingFile {
+  tempId: string;
+  itemKey: string;
+  name: string;
+  size: number;
+}
+
 /**
  * The merchant's private upload page: chosepayments.com/documents#<token>.
  *
  * The token travels in the URL fragment, which browsers never send to a server,
  * so it stays out of request logs. It is moved into sessionStorage and the
  * fragment is cleared on load, so it is not in the address bar either.
+ *
+ * Uploads are optimistic: a picked file is listed as done at once and uploads
+ * in the background, one at a time so each server reply is the latest state.
+ * If one fails it is taken off the list with a message. "Send my documents"
+ * waits for the queue to finish before submitting.
  */
 export default function DocumentUpload() {
   const [token, setToken] = useState<string | null>(null);
@@ -31,6 +44,19 @@ export default function DocumentUpload() {
   const [itemError, setItemError] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [pending, setPending] = useState<PendingFile[]>([]);
+  const queue = useRef<Promise<void>>(Promise.resolve());
+
+  // Warn before leaving while files are still uploading.
+  useEffect(() => {
+    if (!pending.length) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [pending.length]);
 
   useEffect(() => {
     const fromHash = window.location.hash.replace(/^#/, "").trim();
@@ -51,19 +77,32 @@ export default function DocumentUpload() {
       .finally(() => setLoading(false));
   }, []);
 
-  const onFiles = async (itemKey: string, files: FileList | null) => {
+  const onFiles = (itemKey: string, files: FileList | null) => {
     if (!token || !files?.length || !view) return;
-    setBusyItem(itemKey);
     setItemError((s) => ({ ...s, [itemKey]: "" }));
-    try {
-      for (const file of Array.from(files)) {
-        if (file.size > view.maxFileBytes) throw new Error(`${file.name} is over 15 MB. Please send a smaller copy.`);
-        setView(await uploadDocument(token, itemKey, file));
-      }
-    } catch (e) {
-      setItemError((s) => ({ ...s, [itemKey]: e instanceof Error ? e.message : "That didn't upload. Please try again." }));
-    } finally {
-      setBusyItem(null);
+    const tooBig = Array.from(files).filter((f) => f.size > view.maxFileBytes);
+    if (tooBig.length) {
+      setItemError((s) => ({
+        ...s,
+        [itemKey]: `${tooBig.map((f) => f.name).join(", ")} ${tooBig.length === 1 ? "is" : "are"} over 15 MB. Please send a smaller copy.`,
+      }));
+    }
+    for (const file of Array.from(files).filter((f) => f.size <= view.maxFileBytes)) {
+      const tempId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      setPending((p) => [...p, { tempId, itemKey, name: file.name, size: file.size }]);
+      queue.current = queue.current.then(async () => {
+        try {
+          setView(await uploadDocument(token, itemKey, file));
+        } catch (e) {
+          const why = e instanceof Error ? e.message : "";
+          setItemError((s) => ({
+            ...s,
+            [itemKey]: `${file.name} didn't upload${why && !why.includes(file.name) ? ` (${why})` : ""}. Please add it again.`,
+          }));
+        } finally {
+          setPending((p) => p.filter((x) => x.tempId !== tempId));
+        }
+      });
     }
   };
 
@@ -84,6 +123,7 @@ export default function DocumentUpload() {
     setSubmitting(true);
     setSubmitError(null);
     try {
+      await queue.current; // finish background uploads first
       setView(await callDocuments<DocView>({ action: "submit", token }));
     } catch (e) {
       setSubmitError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
@@ -92,7 +132,8 @@ export default function DocumentUpload() {
     }
   };
 
-  const missing = view?.items.filter((i) => i.required && i.files.length === 0) ?? [];
+  const pendingFor = (itemKey: string) => pending.filter((p) => p.itemKey === itemKey);
+  const missing = view?.items.filter((i) => i.required && i.files.length === 0 && pendingFor(i.key).length === 0) ?? [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -144,7 +185,8 @@ export default function DocumentUpload() {
 
               <ul className="space-y-4">
                 {view.items.map((item) => {
-                  const done = item.files.length > 0;
+                  const queued = pendingFor(item.key);
+                  const done = item.files.length > 0 || queued.length > 0;
                   const busy = busyItem === item.key;
                   return (
                     <li key={item.key} className="bg-card border border-border rounded-2xl p-5">
@@ -161,7 +203,7 @@ export default function DocumentUpload() {
                           </p>
                           {item.help && <p className="text-sm text-muted-foreground mt-1">{item.help}</p>}
 
-                          {item.files.length > 0 && (
+                          {done && (
                             <ul className="mt-3 space-y-2">
                               {item.files.map((f) => (
                                 <li key={f.id} className="flex items-center gap-2 text-sm">
@@ -179,6 +221,13 @@ export default function DocumentUpload() {
                                   </button>
                                 </li>
                               ))}
+                              {queued.map((f) => (
+                                <li key={f.tempId} className="flex items-center gap-2 text-sm">
+                                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                                  <span className="truncate text-foreground">{f.name}</span>
+                                  <span className="text-muted-foreground shrink-0">{formatSize(f.size)}</span>
+                                </li>
+                              ))}
                             </ul>
                           )}
 
@@ -187,8 +236,8 @@ export default function DocumentUpload() {
                               busy ? "opacity-60 pointer-events-none" : "hover:border-primary/50"
                             }`}
                           >
-                            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                            {busy ? "Uploading…" : done ? "Add another file" : "Upload"}
+                            <Upload className="w-4 h-4" />
+                            {done ? "Add another file" : "Upload"}
                             <input
                               type="file"
                               multiple
@@ -221,7 +270,7 @@ export default function DocumentUpload() {
                 )}
                 <Button size="lg" onClick={onSubmit} disabled={missing.length > 0 || submitting || busyItem !== null}>
                   {submitting && <Loader2 className="w-4 h-4 animate-spin mr-2" />}
-                  Send my documents
+                  {submitting ? "Sending…" : "Send my documents"}
                 </Button>
                 {submitError && <p className="mt-3 text-sm text-destructive">{submitError}</p>}
               </div>
