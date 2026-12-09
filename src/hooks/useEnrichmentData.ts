@@ -44,7 +44,7 @@ export const useEnrichmentData = () => {
     referrer: document.referrer || "direct",
     ...getUtmParams(),
     ...getStoredUtmParams(),
-    landingPageUrl: sessionStorage.getItem(STORAGE_KEYS.LANDING_PAGE) || window.location.href,
+    landingPageUrl: sessionStorage.getItem(STORAGE_KEYS.LANDING_PAGE) || window.location.href.split("#")[0],
     firstVisitTimestamp: sessionStorage.getItem(STORAGE_KEYS.FIRST_VISIT) || new Date().toISOString(),
     sessionDuration: 0,
     
