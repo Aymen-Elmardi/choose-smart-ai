@@ -41,3 +41,9 @@ verify_jwt = false
 # Sends the first reply to new leads.
 [functions.auto-reply-leads]
 verify_jwt = false
+
+# Called from the browser: by merchants through their private link (authorised
+# by the signed token in the link), by Aymen from /ops/documents (authorised by
+# DOCUMENT_ADMIN_KEY), and daily by pg_cron (x-cron-secret, DOCUMENT_CRON_SECRET).
+[functions.document-requests]
+verify_jwt = false

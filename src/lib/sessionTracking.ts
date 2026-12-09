@@ -27,7 +27,7 @@ export const initializeSessionTracking = () => {
 
   // Landing page URL (only set on first page)
   if (!sessionStorage.getItem(STORAGE_KEYS.LANDING_PAGE)) {
-    sessionStorage.setItem(STORAGE_KEYS.LANDING_PAGE, window.location.href);
+    sessionStorage.setItem(STORAGE_KEYS.LANDING_PAGE, window.location.href.split("#")[0]);
   }
 
   // Store UTM params if present

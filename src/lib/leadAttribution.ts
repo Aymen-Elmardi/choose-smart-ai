@@ -26,7 +26,9 @@ const write = (key: string, value: string) => {
 /** Call on every page view. The first one in a session is the landing page. */
 export const recordPageView = (pathname: string) => {
   if (!read(STORAGE_KEYS.LANDING_PAGE)) {
-    write(STORAGE_KEYS.LANDING_PAGE, window.location.href);
+    // Never the fragment: it carries private tokens (the /documents link) and
+    // has no attribution value.
+    write(STORAGE_KEYS.LANDING_PAGE, window.location.href.split("#")[0]);
   }
   if (pathname !== "/contact") {
     write(PREVIOUS_PAGE_KEY, pathname);
