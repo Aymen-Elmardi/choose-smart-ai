@@ -51,8 +51,8 @@ const feesArticles = [
     icon: Receipt,
   },
   {
-    title: "Fiserv Clover Pricing (2026): Hardware, Software and Processing Fees Explained",
-    description: "Clover pricing starts at $49 for the Go reader. Full breakdown of hardware costs, monthly software fees, and card processing rates for merchants in 2026.",
+    title: "Clover Pricing in 2026: What Each Device, Plan and Fee Really Costs",
+    description: "What every Clover device, plan and card fee costs in 2026, with a real monthly example.",
     slug: "/insights/fiserv-clover-pricing-explained",
     icon: Receipt,
   },

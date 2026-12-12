@@ -2,6 +2,19 @@
 
 ## Site files
 
+### Clover pricing refresh (prepared and merged 2026-12-12)
+
+DEPLOY clover-pricing-refresh | 2026-12-12 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/fiserv-clover-pricing-explained
+What changed:
+- /insights/fiserv-clover-pricing-explained (same URL): new title, meta, OG and Twitter tags, H1, byline, body, cover and two charts, per clover-pricing-refresh-instructions.md. Old UK, SumUp, reseller-programme sections and old prices removed.
+- Schema: the brief's Article, FAQPage and BreadcrumbList replace the old blocks (layout Article schema off for this page). dateModified 2026-11-25.
+- /insights and /insights/fees listing cards: new title and summary for this article.
+- Images: supplied as PNG only; WebP made from them with cwebp (same file names), JPEG fallback for the cover, PNG fallback for the charts.
+- The book a free call link copies the navigation's "Book a call" attributes. Since 2026-12-08 that sends cta_click (cta_type "call") and booking_open; calendar_click is no longer sent site-wide.
+- Checked before merge: tsc, eslint and next build pass; word-for-word diff of the built page against Part 3; Rich Results Test valid for Article and Breadcrumbs, no errors (4 optional warnings: dates have no time zone, format as given in the brief); FAQPage 0 errors in the Schema.org validator (Google shows FAQ rich results only for government and health sites); sitemap still lists the URL; no em or en dashes in the new text.
+
 ### Assessment logic: in-store path, high-risk matching, safer fallback (prepared 2026-12-08)
 
 DEPLOY assessment-logic | merged: pending | commit: pending (fill in the merge commit after merge)
