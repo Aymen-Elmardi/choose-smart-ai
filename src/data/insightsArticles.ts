@@ -178,9 +178,9 @@ export const allInsights: Insight[] = [
     readTime: "8 min read"
   },
   {
-    title: "Fiserv Clover Pricing Explained: What Merchants Pay in 2026",
+    title: "Clover Pricing in 2026: What Each Device, Plan and Fee Really Costs",
     slug: "fiserv-clover-pricing-explained",
-    description: "A breakdown of Clover hardware costs, monthly software plans, and card processing fees for merchants in 2026, plus how it compares to Square and SumUp.",
+    description: "What every Clover device, plan and card fee costs in 2026, with a real monthly example.",
     category: "fees",
     readTime: "9 min read"
   },
