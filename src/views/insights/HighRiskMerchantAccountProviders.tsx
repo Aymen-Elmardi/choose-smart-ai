@@ -419,6 +419,11 @@ const HighRiskMerchantAccountProviders = () => {
           and we&apos;ll tell you honestly where you stand.
         </p>
 
+        <p>
+          Already with a provider and want to move? See how to{" "}
+          <Link href="/switch-payment-provider" className={link}>switch payment processors</Link> safely.
+        </p>
+
         <h2 className={h2}>Frequently asked questions</h2>
         <div>
           {faqs.map((faq) => (

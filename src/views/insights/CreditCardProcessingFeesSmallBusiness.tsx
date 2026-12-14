@@ -400,6 +400,11 @@ const CreditCardProcessingFeesSmallBusiness = () => {
           and we&apos;ll go through your statement together.
         </p>
 
+        <p>
+          Ready to move? Here is how to{" "}
+          <Link href="/switch-payment-provider" className={link}>switch payment processors</Link> without getting stuck.
+        </p>
+
         <h2 className={h2}>Frequently asked questions</h2>
         <div>
           {faqs.map((faq) => (
