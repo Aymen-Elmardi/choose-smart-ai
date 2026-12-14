@@ -3,7 +3,6 @@ import { ReactNode } from 'react';
 import Link from 'next/link';
 import InsightsArticleLayout from "@/components/InsightsArticleLayout";
 import FAQSchema from "@/components/FAQSchema";
-import { GROWTH_ARTICLE_AUTHOR } from "@/components/ArticleByline";
 import { BOOKING_URL } from "@/lib/booking";
 
 // Sales page on switching payment processors, on the insight article
@@ -66,8 +65,8 @@ const articleSchema = {
   ],
   author: {
     "@type": "Person",
-    name: "Madalsa Bhat",
-    jobTitle: "Growth Expert",
+    name: "Aymen Elmardi",
+    jobTitle: "Payments Expert",
     url: `${BASE_URL}/about`,
   },
   publisher: {
@@ -157,7 +156,6 @@ const SwitchProvider = () => {
       category={{ name: "Fees & Costs", slug: "fees" }}
       publishedTime={PUBLISHED}
       modifiedTime={PUBLISHED}
-      author={GROWTH_ARTICLE_AUTHOR}
       showArticleSchema={false}
       showInlineCTA={false}
       breadcrumbSchemaItems={[
@@ -171,7 +169,7 @@ const SwitchProvider = () => {
 
       <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-6">{HEADLINE}</h1>
       <div className="mb-8 text-sm text-muted-foreground italic">
-        <div>Author: Madalsa Bhat - Growth Expert</div>
+        <div>Author: Aymen Elmardi - Payments Expert</div>
         <div>Published date: 14/12/2026</div>
       </div>
 
