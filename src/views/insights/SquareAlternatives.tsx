@@ -440,6 +440,11 @@ const SquareAlternatives = () => {
           and we&apos;ll compare your options together.
         </p>
 
+        <p>
+          Leaving any provider, not just Square? Read our full guide to{" "}
+          <Link href="/switch-payment-provider" className={link}>switching payment processors</Link>.
+        </p>
+
         <h2 className={h2}>Frequently asked questions</h2>
         <div>
           {faqs.map((faq) => (

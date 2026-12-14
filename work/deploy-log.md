@@ -2,6 +2,20 @@
 
 ## Site files
 
+### Switch payment provider rewrite (prepared and merged 2026-12-14)
+
+DEPLOY switch-payment-provider | 2026-12-14 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/switch-payment-provider
+What changed:
+- /switch-payment-provider (same URL): rewritten as a sales page per switch-payment-provider-instructions.md. New title, meta, OG and Twitter tags, H1, byline (published 14/12/2026), body, cover and two charts. Old body, HowTo schema and "Take the quiz" block removed.
+- The page now uses the insight article template (InsightsArticleLayout), because the old template could not show a byline, cover, tables, images or FAQ. Breadcrumb: Insights > Fees & Costs > Switch Payment Processors.
+- Schema: the brief's Article, FAQPage and BreadcrumbList (datePublished 2026-12-14).
+- Cover: the supplied "Cool Cat Payment Switch.png", saved as switch-payment-provider-cover.webp/.jpg; alt text describes that image (owner decision), not the golden retriever in the brief. Charts: WebP made from the supplied PNGs.
+- One linking sentence before the FAQ on /insights/credit-card-processing-fees-small-business, /insights/square-alternatives and /insights/high-risk-merchant-account-providers.
+- The page is in no listing, so no listing card was added.
+- Checked before merge: tsc, eslint and next build pass; word-for-word diff against Part 3; booking link sends cta_click (cta_type "call") and booking_open, as the nav link does (calendar_click is no longer sent site-wide); Rich Results Test valid for Article and Breadcrumbs, no errors; sitemap still lists the URL; no em or en dashes in the new text.
+
 ### Clover pricing refresh (prepared and merged 2026-12-12)
 
 DEPLOY clover-pricing-refresh | 2026-12-12 | commit: see the PR merge commit
