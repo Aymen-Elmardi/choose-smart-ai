@@ -1,5 +1,6 @@
-// End of the risk assessment: the visitor gives a name and email, and only then
-// is the recommendation calculated. It is stored with the lead, emailed to the
+// End of the risk assessment: the visitor gives an email (and, to ask for
+// onboarding help, a name and more), and only then is the recommendation
+// calculated. It is stored with the lead, emailed to the
 // visitor and sent to hello@ — and never returned to the browser.
 //
 // After validation and rate limiting, the response is always { success: true }.
@@ -17,7 +18,7 @@ import { getRecommendations, validateQuizAnswers } from "../_shared/recommendati
 import type { RecommendationResult } from "../_shared/recommendationEngine.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { buildLeadEmail, buildResultsEmail } from "./emails.ts";
-import type { AssessmentContext, RawAnswers } from "./emails.ts";
+import type { AssessmentContext, LeadContact, LeadIntent, RawAnswers } from "./emails.ts";
 import { toSegment } from "./results.ts";
 import { LEAD_INBOX, LEAD_REPLY_TO } from "../_shared/leadInbox.ts";
 
@@ -78,6 +79,16 @@ const readRawAnswers = (value: unknown): RawAnswers => {
     volumeTier: s("volumeTier"),
     businessModel: s("businessModel"),
     challenges: sanitizeArray(r.challenges),
+    businessWebsite: s("businessWebsite"),
+  };
+};
+
+const readContact = (value: unknown): LeadContact => {
+  const c = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  return {
+    phone: sanitizeString(c.phone, 40),
+    businessName: sanitizeString(c.businessName, 150),
+    notes: sanitizeString(c.notes, 1000),
   };
 };
 
@@ -86,6 +97,8 @@ const readRawAnswers = (value: unknown): RawAnswers => {
 // ============================================================================
 
 type SendStatus = "sent" | "failed";
+// "skipped": an onboarding request from someone already emailed their results.
+type ResultsStatus = SendStatus | "skipped";
 
 /**
  * Sends through Resend and reports the outcome instead of throwing. The SDK
@@ -142,10 +155,16 @@ const handler = async (req: Request): Promise<Response> => {
     return successResponse();
   }
 
+  const intent: LeadIntent = body.intent === "onboarding" ? "onboarding" : "results";
   const fullName = sanitizeString(body.fullName, 100);
   const email = sanitizeString(body.email, 254).toLowerCase();
-  if (!fullName || !isValidName(fullName)) return errorResponse("Please enter your name.", 400);
+  // The breakdown form asks for an email only; a name is required to ask for
+  // onboarding help, and checked whenever one is given.
+  if ((intent === "onboarding" || fullName) && !isValidName(fullName)) return errorResponse("Please enter your name.", 400);
   if (!isValidEmail(email)) return errorResponse("Please enter a valid email address.", 400);
+  // Someone who already has their results and then asks for onboarding help
+  // should not get the same email twice.
+  const sendResults = !(intent === "onboarding" && body.skipResultsEmail === true);
 
   const answers = validateQuizAnswers(body.answers);
   if (!answers) {
@@ -166,6 +185,7 @@ const handler = async (req: Request): Promise<Response> => {
 
   try {
     const raw = readRawAnswers(body.raw);
+    const contact = readContact(body.contact);
     const market = sanitizeString(body.market, 10) === "US" ? "US" : "UK";
     const segment = toSegment(answers.segment);
 
@@ -187,7 +207,7 @@ const handler = async (req: Request): Promise<Response> => {
         market,
         segment,
         recommended_provider: recommendation?.bestMatch.name ?? null,
-        answers: { engine: answers, raw },
+        answers: { engine: answers, raw, intent, contact },
         recommendation,
         ip,
       })
@@ -200,8 +220,11 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const ctx: AssessmentContext = {
+      intent,
+      contact,
+      resultsEmailed: sendResults,
       fullName,
-      firstName: fullName.split(/\s+/)[0] || fullName,
+      firstName: fullName.split(/\s+/)[0] || "there",
       email,
       market,
       segment,
@@ -216,14 +239,16 @@ const handler = async (req: Request): Promise<Response> => {
     const lead = buildLeadEmail(ctx);
 
     const [resultsStatus, leadStatus] = await Promise.all([
-      send("results", {
-        from: RESULTS_FROM,
-        to: email,
-        reply_to: LEAD_REPLY_TO,
-        subject: results.subject,
-        html: results.html,
-        text: results.text,
-      }),
+      sendResults
+        ? send("results", {
+            from: RESULTS_FROM,
+            to: email,
+            reply_to: LEAD_REPLY_TO,
+            subject: results.subject,
+            html: results.html,
+            text: results.text,
+          })
+        : Promise.resolve<ResultsStatus>("skipped"),
       send("lead", {
         from: LEAD_FROM,
         to: LEAD_TO,

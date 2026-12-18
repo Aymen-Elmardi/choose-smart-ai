@@ -66,6 +66,8 @@ export interface QuizAnswers {
   // US assessment (2026-10-29)
   businessModel?: string;
   challenges?: string[];
+  // Optional first step (2026-12-18): passed to the lead record and the team.
+  businessWebsite?: string;
 }
 
 /**
@@ -103,6 +105,7 @@ export const INITIAL_QUIZ_ANSWERS: QuizAnswers = {
   declineHistory: "",
   businessModel: "",
   challenges: [],
+  businessWebsite: "",
 };
 
 /**
@@ -201,7 +204,7 @@ export interface Question {
   options?: string[];
   multiSelect?: boolean;
   maxSelect?: number;
-  type?: "dropdown";
+  type?: "dropdown" | "website";
   dropdownOptions?: { label: string; value: string }[];
 }
 

@@ -126,11 +126,35 @@ export const pruneAnswers = (answers: QuizAnswers): QuizAnswers => {
 };
 
 /**
- * The US assessment: five questions. Location is no longer asked; every
- * assessment is treated as a US business (owner decision, 2026-10-29). The
- * business and problem options depend on the earlier answers.
+ * Loose check for the optional website step: a bare domain is enough
+ * ("acme.com"), with or without a scheme or path.
+ */
+export const isPlausibleWebsite = (value: string): boolean => {
+  const v = value.trim();
+  if (!v || v.length > 200 || /\s/.test(v)) return false;
+  return /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(v);
+};
+
+/** "Acme.com/" → "https://acme.com", so the team gets a link that opens. */
+export const normalizeWebsite = (value: string): string => {
+  const v = value.trim().replace(/\/+$/, "");
+  if (!v) return "";
+  return /^https?:\/\//i.test(v) ? v : `https://${v.toLowerCase()}`;
+};
+
+/**
+ * The US assessment: an optional website step, then five questions. Location
+ * is no longer asked; every assessment is treated as a US business (owner
+ * decision, 2026-10-29). The business and problem options depend on the
+ * earlier answers.
  */
 export const getQuestions = (answers: QuizAnswers): Question[] => [
+  {
+    id: "businessWebsite",
+    question: "What's your business website?",
+    subtext: "This helps our matching algorithm understand your business better.",
+    type: "website",
+  },
   {
     id: "salesChannel",
     question: "How do you take payments?",
