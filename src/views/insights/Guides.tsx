@@ -23,7 +23,7 @@ const guideArticles = [
   {
     title: "Why Your Payment Provider Asked for Proof of Business Activity",
     slug: "proof-of-business-activity",
-    description: "Understanding why payment providers ask for proof of business activity and how to prepare."
+    description: "What counts as valid proof of business activity, why payment processors require it, and how to prepare it fast."
   },
   {
     title: "Why Payment Providers Ask for More Documents When Your Sales Increase",

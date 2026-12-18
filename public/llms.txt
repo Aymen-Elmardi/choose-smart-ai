@@ -57,6 +57,7 @@ Key points about the site:
 - [Rolling reserve vs fixed reserve](https://chosepayments.com/insights/rolling-vs-fixed-reserve): How each affects cash flow
 - [Merchant account problems](https://chosepayments.com/merchant-account-problems): Withheld funds, reserves and unexpected fees explained
 - [What to do when a provider asks for documents](https://chosepayments.com/insights/what-to-do-when-provider-asks-for-documents): Why requests happen and how to respond
+- [Proof of business activity](https://chosepayments.com/insights/proof-of-business-activity): What counts as valid proof, why processors ask and how to prepare it
 
 ## High-risk businesses and chargebacks
 
