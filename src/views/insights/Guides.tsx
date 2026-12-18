@@ -28,7 +28,7 @@ const guideArticles = [
   {
     title: "Why Payment Providers Ask for More Documents When Your Sales Increase",
     slug: "sales-increase",
-    description: "Learn why sudden sales growth triggers additional document requests."
+    description: "The real triggers behind a document request after your sales grow, what to submit, and how to avoid a payout hold."
   },
   {
     title: "Why Marketplaces Are Asked for Seller and Payout Information",
