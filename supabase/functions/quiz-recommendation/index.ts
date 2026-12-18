@@ -7,6 +7,7 @@ import {
 } from "../_shared/cors.ts";
 import { adminClient, checkRateLimit, getClientIp } from "../_shared/rateLimit.ts";
 import { getRecommendations, validateQuizAnswers } from "../_shared/recommendationEngine.ts";
+import { buildPreview } from "./preview.ts";
 
 // ============================================================================
 // HANDLER
@@ -60,6 +61,10 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     console.log("Recommendation result:", result.bestMatch.name, `(${executionTimeMs.toFixed(2)}ms)`);
+    // The assessment results page asks for a preview only, before the email gate.
+    if ((rawBody as Record<string, unknown>).preview === true) {
+      return successResponse({ preview: buildPreview(result, answers.segment) });
+    }
     return successResponse({ recommendation: result, executionTimeMs });
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : "Unknown error";

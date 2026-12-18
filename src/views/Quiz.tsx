@@ -3,8 +3,9 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { LOGO, IS_SEASONAL_LOGO } from "@/lib/brand";
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, ArrowLeft, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, ChevronDown, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import InsightTransition from "@/components/InsightTransition";
 
@@ -15,6 +16,8 @@ import {
   getQuestions,
   getQuestionCount,
   pruneAnswers,
+  isPlausibleWebsite,
+  normalizeWebsite,
 } from "@/lib/quiz/quizQuestions";
 import {
   mapSalesChannelToFlags,
@@ -39,6 +42,8 @@ const Quiz = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [answers, setAnswers] = useState<QuizAnswers>(INITIAL_QUIZ_ANSWERS);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [websiteInput, setWebsiteInput] = useState("");
+  const [websiteError, setWebsiteError] = useState("");
   
   // Insight transition state
   const [showInsightTransition, setShowInsightTransition] = useState(false);
@@ -283,6 +288,21 @@ const Quiz = () => {
     }
   };
 
+  // The website step is optional: "I don't have a website yet" moves on
+  // without one. Only something that is clearly not a web address is stopped.
+  const handleWebsiteSubmit = (skip: boolean) => {
+    const value = skip ? "" : websiteInput.trim();
+    if (value && !isPlausibleWebsite(value)) {
+      setWebsiteError("That doesn't look like a web address. Try something like yourbusiness.com.");
+      return;
+    }
+    setWebsiteError("");
+    const businessWebsite = value ? normalizeWebsite(value) : "";
+    setAnswers((prev) => ({ ...prev, businessWebsite }));
+    trackEvent("assessment_website", { provided: !!businessWebsite });
+    setCurrentStep((prev) => prev + 1);
+  };
+
   const handleBack = () => {
     if (currentStep === 1) {
       // On first question, navigate to homepage (never exit to external referrer)
@@ -304,6 +324,9 @@ const Quiz = () => {
     }
     if (question.type === "dropdown") {
       return !!answer;
+    }
+    if (question.type === "website") {
+      return true;
     }
     return !!answer;
   };
@@ -384,13 +407,17 @@ const Quiz = () => {
                   Find out which payment providers will actually accept your business.
                 </h1>
                 <p className="text-muted-foreground max-w-md mx-auto text-base">
-                  Answer five questions and get matched with providers suited to your business model, processing volume and requirements.
+                  Answer a few quick questions and get matched with providers suited to your business model, processing volume and requirements.
                 </p>
               </div>
             )}
             <div className="text-center mb-8">
+              {/* The optional website step is not counted, so the count still
+                  matches the "5 questions" promised on the homepage. */}
               <p className="text-sm text-muted-foreground mb-2">
-                Question {currentStep} of {questionCount}
+                {question.type === "website"
+                  ? "Before we start"
+                  : `Question ${currentStep - 1} of ${questionCount - 1}`}
               </p>
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                 {question.question}
@@ -399,6 +426,59 @@ const Quiz = () => {
                 <p className="text-muted-foreground mt-2">{question.subtext}</p>
               )}
             </div>
+
+            {/* Website question type (optional) */}
+            {question.type === "website" && (
+              <form
+                className="max-w-md mx-auto"
+                noValidate
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleWebsiteSubmit(false);
+                }}
+              >
+                <label htmlFor="businessWebsite" className="sr-only">Business website</label>
+                <div className="relative">
+                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" aria-hidden="true" />
+                  <Input
+                    id="businessWebsite"
+                    type="text"
+                    inputMode="url"
+                    autoComplete="url"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    placeholder="yourbusiness.com"
+                    value={websiteInput}
+                    onChange={(e) => {
+                      setWebsiteInput(e.target.value);
+                      if (websiteError) setWebsiteError("");
+                    }}
+                    aria-invalid={!!websiteError}
+                    aria-describedby={websiteError ? "businessWebsite-error" : undefined}
+                    className={cn(
+                      "h-14 text-base pl-12 pr-4 rounded-xl border-2 border-border bg-card focus:border-primary",
+                      websiteError && "border-destructive focus:border-destructive"
+                    )}
+                  />
+                </div>
+                {websiteError && (
+                  <p id="businessWebsite-error" className="mt-2 text-sm text-destructive">{websiteError}</p>
+                )}
+                <div className="mt-6 flex flex-col items-center gap-3">
+                  <Button type="submit" variant="hero" size="lg" disabled={!websiteInput.trim()}>
+                    Continue
+                    <ArrowRight className="w-5 h-5" />
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => handleWebsiteSubmit(true)}
+                    className="text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+                  >
+                    I don't have a website yet
+                  </button>
+                </div>
+              </form>
+            )}
 
             {/* Dropdown question type */}
             {question.type === "dropdown" && question.dropdownOptions && (

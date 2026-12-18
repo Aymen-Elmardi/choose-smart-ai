@@ -62,9 +62,29 @@ export interface RawAnswers {
   // US assessment (2026-10-29)
   businessModel: string;
   challenges: string[];
+  // Optional first step (2026-12-18)
+  businessWebsite: string;
+}
+
+/**
+ * "results": the visitor gave an email for the full breakdown.
+ * "onboarding": they asked us to find and onboard them with a processor, and
+ * gave a name and usually more ways to reach them.
+ */
+export type LeadIntent = "results" | "onboarding";
+
+export interface LeadContact {
+  phone: string;
+  businessName: string;
+  notes: string;
 }
 
 export interface AssessmentContext {
+  intent: LeadIntent;
+  contact: LeadContact;
+  /** False when this request skipped the results email (already sent). */
+  resultsEmailed: boolean;
+  /** May be empty: the email-only form does not ask for a name. */
   fullName: string;
   firstName: string;
   email: string;
@@ -348,6 +368,14 @@ export const buildLeadEmail = (ctx: AssessmentContext): { subject: string; html:
   const { raw, recommendation: rec } = ctx;
   const providerName = rec?.bestMatch.name || "Advisory Review";
   const match = rec ? matchPercent(rec) : null;
+  const onboarding = ctx.intent === "onboarding";
+  const who = ctx.fullName || ctx.email;
+  const title = onboarding
+    ? `Onboarding request – ${who} (${providerName})`
+    : `New ChosePayments Lead – ${providerName}`;
+  const source = onboarding
+    ? `Source: risk assessment. <strong>They asked us to find and onboard them with a processor.</strong>${ctx.resultsEmailed ? " They have also been emailed these results." : " Their results email went out earlier."}`
+    : "Source: risk assessment. The visitor has been emailed these results.";
 
   const html = `<!DOCTYPE html>
 <html>
@@ -366,13 +394,18 @@ export const buildLeadEmail = (ctx: AssessmentContext): { subject: string; html:
   </style>
 </head>
 <body>
-  <h1>New ChosePayments Lead – ${e(providerName)}</h1>
-  <p>Source: risk assessment. The visitor has been emailed these results.</p>
+  <h1>${e(title)}</h1>
+  <p>${source}</p>
 
   <h2>1. Contact</h2>
   <table>
+    ${row("Request", onboarding ? "Find and onboard me with a processor" : "Email my full breakdown", onboarding)}
     ${row("Full Name", ctx.fullName)}
     ${row("Email", ctx.email)}
+    ${answerRow("Phone", ctx.contact.phone)}
+    ${answerRow("Business Name", ctx.contact.businessName)}
+    ${answerRow("Website", ctx.raw.businessWebsite)}
+    ${answerRow("What they need help with", ctx.contact.notes)}
     ${row("Current Provider", raw.currentProcessor)}
     ${row("Pain Points", raw.painPoints)}
   </table>
@@ -433,5 +466,5 @@ export const buildLeadEmail = (ctx: AssessmentContext): { subject: string; html:
 </body>
 </html>`;
 
-  return { subject: `New ChosePayments Lead – ${providerName}`, html };
+  return { subject: title, html };
 };

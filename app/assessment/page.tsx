@@ -3,7 +3,7 @@ import Quiz from '@/views/Quiz'
 
 export const metadata: Metadata = {
   title: 'Which Payment Providers Will Accept Your Business?',
-  description: 'Answer five questions and get matched with payment providers suited to your business model, processing volume and requirements. Free, and about 30 seconds.',
+  description: 'Answer a few quick questions and get matched with payment providers suited to your business model, processing volume and requirements. Free, and about 30 seconds.',
   alternates: { canonical: '/assessment' },
   openGraph: {
     url: 'https://chosepayments.com/assessment',
