@@ -130,9 +130,9 @@ Published date: 2026-12-17 (brief). Update PUBLISHED and the byline in src/views
 Next deploy not before: 1 to 2 days after the merge date.
 Watch for 14 days: "payment processor asking for more documents" and "merchant account review after sales increase" queries.
 
-### proof-of-business-activity (prepared 2026-12-18)
+### proof-of-business-activity (prepared and merged 2026-12-18)
 
-DEPLOY proof-of-business-activity | merged: pending | commit: pending (fill in the merge commit after merge)
+DEPLOY proof-of-business-activity | 2026-12-18 | PR #67, merge commit 27f530e
 URLs to request indexing (full https URLs, one per line):
 https://chosepayments.com/insights/proof-of-business-activity
 What changed:
@@ -141,8 +141,9 @@ What changed:
 - Not published from the brief: its SEO metadata, schema and image-suggestion notes, and the closing "Content powered by SearchFit.ai" line. The closing CTA links to /contact.
 - Listings: /insights card, compliance featured card, /insights/guides card and the concept cluster now use the new H1 and description. public/llms.txt: one line under Account problems, after "What to do when a provider asks for documents".
 - Byline in the house format ("Author: Aymen Elmardi - Payments Expert", "Published date: 17/12/2026"); the brief's date, not the go-live date.
+- Post-deploy checks (2026-12-18): Deploy to Production run passed. Live page 200 with the new title, H1 and canonical, no noindex; BreadcrumbList, Article and FAQPage JSON-LD present; all four WebP images 200; listed in sitemap.xml, llms.txt and /insights. Not run: Rich Results Test.
 Published date: 2026-12-17 (brief). Update PUBLISHED and the byline in src/views/insights/ProofOfBusinessActivity.tsx if needed.
-Next deploy not before: 1 to 2 days after the merge date.
+Next deploy not before: 2026-12-19.
 Watch for 14 days: "proof of business activity" and "what is proof of business activity" queries; the old page's baseline is in work/baseline-onpage.csv.
 
 ### square-alternatives (prepared and merged 2026-12-03)
