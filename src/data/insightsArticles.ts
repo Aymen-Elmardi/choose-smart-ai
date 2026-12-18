@@ -290,11 +290,11 @@ export const allInsights: Insight[] = [
     readTime: "8 min read"
   },
   {
-    title: "Sales Growth Triggers Document Requests: How to Prepare",
+    title: "Why a sales increase triggers a document request from your payment processor",
     slug: "sales-increase",
-    description: "Learn why sudden sales growth triggers additional document requests.",
+    description: "The real triggers behind a document request after your sales grow, what to submit, and how to avoid a payout hold.",
     category: "compliance",
-    readTime: "5 min read"
+    readTime: "8 min read"
   },
   {
     title: "Marketplace Seller Verification: What Providers Require",

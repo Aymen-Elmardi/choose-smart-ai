@@ -115,6 +115,21 @@ What changed (owner brief checkout-com-fees-fixes.md, five changes, copied word 
 
 ## New articles
 
+### sales-increase (prepared 2026-12-18)
+
+DEPLOY sales-increase | merged: pending | commit: pending (fill in the merge commit after merge)
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/sales-increase
+What changed:
+- /insights/sales-increase: the short Lovable-era page (about 150 words, UK links) is replaced at the same URL by a full US guide (owner brief sales-increase.md, copy word for word, author Aymen Elmardi - Payments Expert). Title "Why sales growth triggers a payment processor document request" (62 characters; the brief says 59), 144-character meta description (the brief says 155), Open Graph and Twitter match. Article + FAQPage (5 questions) + BreadcrumbList JSON-LD as supplied; the brief's image and logo URLs point at the files this site serves instead. Breadcrumb category Payment Risk -> Compliance (the brief's articleSection and the page's existing /insights category).
+- Images: hero (also og:image and Twitter image, fetched first), threshold, timeline and checklist figures. Supplied as 2400 x 1350 PNGs; resized to 1600 x 900, WebP on the page, PNG fallback. Two alt texts changed to describe the real images: the threshold graphic is a bar, not a gauge, and the timeline alt no longer says "resolution typically within a few business days" (the image says the timeline varies by provider).
+- Not published from the brief: its SEO metadata, schema and image-suggestion notes, and the closing "Content powered by SearchFit.ai" line. The proof of business activity link is internal; the closing CTA links to /contact.
+- Listings: /insights card and /insights/guides card use the new H1 and description. public/llms.txt: one line under Account problems, after "Proof of business activity".
+- Byline in the house format ("Author: Aymen Elmardi - Payments Expert", "Published date: 17/12/2026"); the brief's date, not the go-live date.
+Published date: 2026-12-17 (brief). Update PUBLISHED and the byline in src/views/insights/SalesIncrease.tsx if needed.
+Next deploy not before: 1 to 2 days after the merge date.
+Watch for 14 days: "payment processor asking for more documents" and "merchant account review after sales increase" queries.
+
 ### proof-of-business-activity (prepared 2026-12-18)
 
 DEPLOY proof-of-business-activity | merged: pending | commit: pending (fill in the merge commit after merge)
