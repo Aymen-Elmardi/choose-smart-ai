@@ -63,11 +63,11 @@ export const featuredInsights: Record<InsightCategory, Insight> = {
     readTime: "8 min read"
   },
   compliance: {
-    title: "Understanding Proof of Business Activity Requests",
+    title: "What is proof of business activity? What payment processors accept and why they ask",
     slug: "proof-of-business-activity",
-    description: "Understanding why payment providers ask for proof of business activity and how to prepare.",
+    description: "What counts as valid proof of business activity, why payment processors require it, and how to prepare it fast.",
     category: "compliance",
-    readTime: "4 min read"
+    readTime: "8 min read"
   },
   explainer: {
     title: "The Only Payment Method With a 100% Success Rate (On Part of Your Transactions)",
@@ -283,11 +283,11 @@ export const allInsights: Insight[] = [
   },
   // Compliance articles
   {
-    title: "Understanding Proof of Business Activity Requests",
+    title: "What is proof of business activity? What payment processors accept and why they ask",
     slug: "proof-of-business-activity",
-    description: "Understanding why payment providers ask for proof of business activity and how to prepare.",
+    description: "What counts as valid proof of business activity, why payment processors require it, and how to prepare it fast.",
     category: "compliance",
-    readTime: "4 min read"
+    readTime: "8 min read"
   },
   {
     title: "Sales Growth Triggers Document Requests: How to Prepare",

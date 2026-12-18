@@ -156,7 +156,7 @@ export const conceptArticles: ConceptArticle[] = [
   },
   {
     slug: "proof-of-business-activity",
-    title: "Understanding Proof of Business Activity Requests",
+    title: "What is proof of business activity? What payment processors accept and why they ask",
     shortTitle: "Proof of Business Activity",
     concepts: ["provider-behaviour"],
     keywords: ["proof of business", "business activity", "website", "invoices"]

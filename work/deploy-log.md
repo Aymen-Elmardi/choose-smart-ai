@@ -115,6 +115,21 @@ What changed (owner brief checkout-com-fees-fixes.md, five changes, copied word 
 
 ## New articles
 
+### proof-of-business-activity (prepared 2026-12-18)
+
+DEPLOY proof-of-business-activity | merged: pending | commit: pending (fill in the merge commit after merge)
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/proof-of-business-activity
+What changed:
+- /insights/proof-of-business-activity: the short Lovable-era page (about 100 words, HowTo schema, UK sources) is replaced at the same URL by a full US guide (owner brief proof-of-business-activity.md, copy word for word, author Aymen Elmardi - Payments Expert). Title "Proof of business activity: what it means, how to provide it" (60 characters), 154-character meta description, Open Graph and Twitter match. Article + FAQPage (5 questions) + BreadcrumbList JSON-LD as supplied; the brief's image and logo URLs (/images/..., /logo.png) point at the files this site serves instead. Breadcrumb category Guides -> Compliance (the brief's articleSection and the page's existing /insights category).
+- Images: hero (also og:image and Twitter image, fetched first) and three figures. Supplied as 2400 x 1350 PNGs; resized to 1600 x 900, WebP on the page, PNG fallback.
+- Not published from the brief: its SEO metadata, schema and image-suggestion notes, and the closing "Content powered by SearchFit.ai" line. The closing CTA links to /contact.
+- Listings: /insights card, compliance featured card, /insights/guides card and the concept cluster now use the new H1 and description. public/llms.txt: one line under Account problems, after "What to do when a provider asks for documents".
+- Byline in the house format ("Author: Aymen Elmardi - Payments Expert", "Published date: 17/12/2026"); the brief's date, not the go-live date.
+Published date: 2026-12-17 (brief). Update PUBLISHED and the byline in src/views/insights/ProofOfBusinessActivity.tsx if needed.
+Next deploy not before: 1 to 2 days after the merge date.
+Watch for 14 days: "proof of business activity" and "what is proof of business activity" queries; the old page's baseline is in work/baseline-onpage.csv.
+
 ### square-alternatives (prepared and merged 2026-12-03)
 
 DEPLOY square-alternatives | 2026-12-03 | PR (merge commit: see the PR)
