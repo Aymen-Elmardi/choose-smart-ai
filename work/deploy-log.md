@@ -115,9 +115,9 @@ What changed (owner brief checkout-com-fees-fixes.md, five changes, copied word 
 
 ## New articles
 
-### sales-increase (prepared 2026-12-18)
+### sales-increase (prepared 2026-12-18, merged 2026-12-19)
 
-DEPLOY sales-increase | merged: pending | commit: pending (fill in the merge commit after merge)
+DEPLOY sales-increase | 2026-12-19 | PR #68, merge commit 5ed664e
 URLs to request indexing (full https URLs, one per line):
 https://chosepayments.com/insights/sales-increase
 What changed:
@@ -126,8 +126,9 @@ What changed:
 - Not published from the brief: its SEO metadata, schema and image-suggestion notes, and the closing "Content powered by SearchFit.ai" line. The proof of business activity link is internal; the closing CTA links to /contact.
 - Listings: /insights card and /insights/guides card use the new H1 and description. public/llms.txt: one line under Account problems, after "Proof of business activity".
 - Byline in the house format ("Author: Aymen Elmardi - Payments Expert", "Published date: 17/12/2026"); the brief's date, not the go-live date.
+- Post-deploy checks (2026-12-19): Deploy to Production run passed. Live page 200 with the new title, H1 and canonical, no noindex; BreadcrumbList, Article and FAQPage JSON-LD present; all four WebP images 200; listed in sitemap.xml, llms.txt and /insights. Not run: Rich Results Test.
 Published date: 2026-12-17 (brief). Update PUBLISHED and the byline in src/views/insights/SalesIncrease.tsx if needed.
-Next deploy not before: 1 to 2 days after the merge date.
+Next deploy not before: 2026-12-20.
 Watch for 14 days: "payment processor asking for more documents" and "merchant account review after sales increase" queries.
 
 ### proof-of-business-activity (prepared and merged 2026-12-18)
