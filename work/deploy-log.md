@@ -2,6 +2,16 @@
 
 ## Site files
 
+### Menu drawer above the header (prepared and merged 2026-12-21)
+
+DEPLOY menu-drawer-above-header | 2026-12-21 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+None. Layout fix only; no page text or URLs changed.
+What changed:
+- The slide-out menu (below 900px wide) and its backdrop now sit above the fixed site header (z-index 200 vs 100). Before, the header's "Book a call" button and menu icon showed on top of the open menu, seen on /documents.
+- The menu has a hidden "Menu" title for screen readers, which clears the Radix DialogTitle console error.
+- Checked before merge: tsc and eslint pass; menu opened at 880px on /documents in next dev covers the header.
+
 ### Switch payment provider rewrite (prepared and merged 2026-12-14)
 
 DEPLOY switch-payment-provider | 2026-12-14 | commit: see the PR merge commit

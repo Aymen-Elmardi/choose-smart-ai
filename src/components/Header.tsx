@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import { BOOKING_URL } from "@/lib/booking";
 import { LOGO, IS_SEASONAL_LOGO } from "@/lib/brand";
@@ -79,6 +79,7 @@ const Header = () => {
                   </button>
                 </SheetTrigger>
                 <SheetContent side="right" className="w-[288px] pt-12">
+                  <SheetTitle className="sr-only">Menu</SheetTitle>
                   <nav className="flex flex-col gap-1">
                     {navLinks.map((link) => (
                       <SheetClose asChild key={link.to}>
