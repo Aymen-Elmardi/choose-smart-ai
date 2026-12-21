@@ -9,7 +9,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
 import { trackEvent, trackFormError } from "@/lib/analytics";
 
-const Footer = () => {
+interface FooterProps {
+  /** "simple": brand, tagline and the essential links only, with no
+   *  newsletter signup. Used on the assessment result page. */
+  variant?: "default" | "simple";
+}
+
+const Footer = ({ variant = "default" }: FooterProps) => {
   const pathname = usePathname();
   const isUS = pathname === "/us" || (pathname?.startsWith("/us/") ?? false);
   const insightsHref = isUS ? "/us/insights" : "/insights";
@@ -65,6 +71,31 @@ const Footer = () => {
     }
     setSubmitting(false);
   };
+
+  if (variant === "simple") {
+    return (
+      <footer className="cp-footer cp-footer-simple">
+        <div className="cp-rec-wrap">
+          <div className="cp-footer-top">
+            <div>
+              <Link href="/" className="cp-nav-logo" aria-label="ChosePayments home">
+                <img src={LOGO.mark.src} alt="" width={LOGO.mark.width} height={LOGO.mark.height} loading="lazy" decoding="async" style={IS_SEASONAL_LOGO ? { borderRadius: 6 } : undefined} />
+                <span className="cp-logotype">Chose<em>Payments</em></span>
+              </Link>
+              <p className="cp-footer-tagline">Independent payment advisory for US businesses</p>
+            </div>
+            <nav className="cp-footer-links" aria-label="Footer">
+              <Link href="/about">About</Link>
+              <Link href="/contact" data-cta="write" data-placement="footer">Contact</Link>
+              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/terms">Terms of Service</Link>
+              <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}>Cookie settings</button>
+            </nav>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <>
