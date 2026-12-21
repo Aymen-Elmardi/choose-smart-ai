@@ -2,6 +2,21 @@
 
 ## Site files
 
+### Recommendation page redesign (prepared 2026-12-21)
+
+DEPLOY recommendation-redesign | merged: pending | commit: pending (fill in the merge commit after merge)
+URLs to check after deploy (no indexing request needed; the page is noindex):
+https://chosepayments.com/recommendation (reached by finishing https://chosepayments.com/assessment)
+What changed:
+- /recommendation restyled to the approved "Compare & Discover" handoff: plain header with Back to home, "Assessment complete" row with Retake assessment, "Meet your match" headline, one card comparing the visitor's current processor (optional select) with their top match, then the email form ("Get my breakdown").
+- The breakdown description follows the processor choice (none, a different one, the same as the match, "I don't have one yet", or a name typed under "Other"). The typed name is sent as currentProcessor; the preset values sent are unchanged.
+- "Want a hand with the switch?" panel: "Write to us" opens the existing onboarding request form (same fields and submit-assessment intent "onboarding"), prefilled with the breakdown email when one was typed. Shows "Your priority" from the visitor's problem answers. The booking link stays as a text link.
+- "Before you make the switch": three article cards (switching guide, hidden fees, Stripe alternatives; Square or Clover users get their provider's article as the third card).
+- Footer: new simple variant of the shared footer on this page (brand, tagline, About, Contact, Privacy, Terms, Cookie settings; no newsletter).
+- Both forms now confirm only after submit-assessment succeeds and show a retry message on failure, keeping what was typed. Before, the thank-you screen showed even when the request failed.
+- Unchanged: the engine, quiz-recommendation preview call, submit-assessment payloads, honeypot, GA4 events (assessment_preview_view, advisory_form_submit, assessment_complete, onboarding_form_open, onboarding_request_submit, form_error), the loader and the booking link.
+- Checked before merge: tsc, eslint and next build pass; assessment completed in next dev with quiz-recommendation forwarded to production (read-only) and submit-assessment stubbed (no lead or email sent): real top match shown, processor states, invalid email, failed then successful submit, onboarding request; checked at 1211px, 768px, 375px and 320px with no horizontal overflow.
+
 ### Menu drawer above the header (prepared and merged 2026-12-21)
 
 DEPLOY menu-drawer-above-header | 2026-12-21 | commit: see the PR merge commit
