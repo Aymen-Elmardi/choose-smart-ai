@@ -2,6 +2,17 @@
 
 ## Site files
 
+### PayPal money on hold: contents list, CTA, sources (prepared and merged 2026-12-24)
+
+DEPLOY paypal-article-tidy | 2026-12-24 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/paypal-money-on-hold
+What changed:
+- /insights/paypal-money-on-hold: "Jump to what you need" is now "Table of contents", one bulleted list in page order. Section IDs unchanged.
+- The CTA after the release steps is a compact card with the homepage button style. Copy, link and cta_click placement (after_release_steps) unchanged.
+- "Sources and references" section and its last-checked line removed (owner request).
+- Checked before merge: tsc, eslint and next build pass; contents links, CTA and layout tested in Chrome at 320 to 1440 px.
+
 ### Homepage and navigation updates (prepared and merged 2026-12-24)
 
 DEPLOY homepage-nav-updates | 2026-12-24 | commit: see the PR merge commit
