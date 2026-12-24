@@ -2,6 +2,16 @@
 
 ## Site files
 
+### PayPal money on hold: smaller cover for phones (prepared and merged 2026-12-24)
+
+DEPLOY paypal-cover-mobile | 2026-12-24 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+None. No page text or URLs changed.
+What changed:
+- /insights/paypal-money-on-hold: the cover has 768px and 1080px WebP versions made from the same JPEG, so phones no longer download the 1672px file. Look, position, alt text, loading priority and og:image are unchanged.
+- Local Lighthouse mobile, three runs each: score 85 to 89, LCP 4.36 s to 3.76 s.
+- Checked before merge: tsc, eslint and next build pass; the article differs from the live page only in the cover source.
+
 ### PayPal money on hold refresh, Phase 1 (prepared and merged 2026-12-24)
 
 DEPLOY paypal-hold-refresh | 2026-12-24 | commit: see the PR merge commit
