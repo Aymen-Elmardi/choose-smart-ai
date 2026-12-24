@@ -261,58 +261,45 @@
 }
 .cp-page ::selection { background: var(--cp-sage); color: #fff; }
 
-/* ambient background wash, fixed behind everything */
-.cp-ambient {
-  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 55% 45% at 78% 8%, rgba(108, 137, 110, 0.16), transparent 60%),
-    radial-gradient(ellipse 45% 40% at 8% 70%, rgba(108, 137, 110, 0.09), transparent 60%);
-}
-.cp-noise {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  opacity: .035; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .cp-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
 
-/* cursor glow */
-.cp-glow {
-  position: fixed; top: 0; left: 0; width: 460px; height: 460px;
-  background: radial-gradient(circle, rgba(108, 137, 110, 0.22), transparent 70%);
-  border-radius: 50%; pointer-events: none; z-index: 1;
-  transform: translate(-50%, -50%);
-  transition: opacity .3s ease; opacity: 0;
-}
-
 /* ---------- header ---------- */
+/* Fixed rather than position: sticky, so no page wrapper's overflow can unpin
+   it. Pages already leave room for it at the top. */
 .cp-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: 20px 0;
-  transition: padding .4s cubic-bezier(.4,0,.2,1), background .4s, border-color .4s;
+  padding: 8px 0;
+  background: #FFFFFF;
   border-bottom: 1px solid transparent;
+  transition: border-color .3s;
   font-family: var(--cp-font-body);
 }
-.cp-header.cp-scrolled {
-  padding: 13px 0;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--cp-border);
+.cp-header.cp-scrolled { border-bottom-color: var(--cp-border); }
+.cp-nav { display: flex; align-items: center; gap: 20px; }
+.cp-nav-logo { flex-shrink: 0; }
+.cp-nav-pill {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 5px; border-radius: 100px;
+  background: #FFFFFF; border: 1px solid var(--cp-border);
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.18);
 }
-.cp-nav { display: flex; align-items: center; justify-content: space-between; }
 .cp-nav-logo { display: flex; align-items: center; gap: 9px; }
 .cp-nav-logo img { height: 26px; width: auto; display: block; }
 .cp-logotype { font-size: 16.5px; font-weight: 600; color: var(--cp-text); }
 .cp-logotype em { font-style: normal; color: var(--cp-sage-bright); }
-.cp-nav-links { display: flex; gap: 8px; align-items: center; }
+.cp-nav-links { flex: 1; display: flex; justify-content: space-evenly; align-items: center; white-space: nowrap; }
 .cp-nav-links a {
   font-size: 14.5px; font-weight: 500; color: var(--cp-text-2);
-  padding: 8px 14px; border-radius: 8px;
+  padding: 7px 14px; border-radius: 8px;
   transition: color .2s, background .2s;
 }
 .cp-nav-links a:hover { color: var(--cp-text); background: var(--cp-surface); }
-.cp-nav-right { display: flex; align-items: center; gap: 20px; }
+.cp-nav-right { display: flex; align-items: center; gap: 8px; }
+.cp-nav-right .cp-btn { padding: 6px 18px; border-radius: 100px; }
+.cp-nav a:focus-visible, .cp-nav button:focus-visible, .cp-marquee-control button:focus-visible {
+  outline: 2px solid var(--cp-text); outline-offset: 2px;
+}
 
 /* ---------- buttons ---------- */
 .cp-btn {
@@ -344,20 +331,6 @@
   position: relative; min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
   padding: 150px 0 90px;
-}
-.cp-hero-grid {
-  position: absolute; inset: -128px; opacity: .6; z-index: 0;
-  background-image:
-    linear-gradient(rgba(20, 23, 26, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 23, 26, 0.08) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 20%, #000, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 60% 20%, #000, transparent 75%);
-  animation: cpGridDrift 14s linear infinite;
-}
-@keyframes cpGridDrift {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 128px 128px, 128px 128px; }
 }
 .cp-hero-inner { position: relative; z-index: 2; max-width: 760px; }
 .cp-eyebrow {
@@ -403,12 +376,17 @@
 .cp-marquee { overflow: hidden; position: relative; width: 100%;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.cp-marquee-track { display: flex; gap: 64px; width: max-content; animation: cpScroll 22s linear infinite; }
-.cp-marquee-track span { font-family: var(--cp-font-display); font-weight: 600; font-size: 19px; color: var(--cp-text-3); white-space: nowrap; }
-@keyframes cpScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.cp-marquee-track { display: flex; width: max-content; }
+/* The trailing gap belongs to the group, so one group's width is one period. */
+.cp-marquee-group { display: flex; flex-shrink: 0; gap: 64px; padding-right: 64px; }
+.cp-marquee-group li { font-family: var(--cp-font-display); font-weight: 600; font-size: 19px; color: var(--cp-text-3); white-space: nowrap; }
+.cp-marquee-control { display: flex; justify-content: center; margin-top: 18px; }
+.cp-marquee-control .cp-btn { padding: 9px 20px; font-size: 13px; min-width: 84px; justify-content: center; }
 
 /* ---------- generic section ---------- */
 .cp-section { padding: 110px 0; position: relative; z-index: 2; }
+/* Clears the fixed header when a nav link jumps to a section. */
+.cp-section[id] { scroll-margin-top: 40px; }
 .cp-section-tag { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--cp-sage-bright); margin-bottom: 16px; display: block; }
 .cp-section-head { max-width: 640px; margin-bottom: 60px; }
 .cp-section-head h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--cp-text); }
@@ -543,7 +521,6 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
-  .cp-nav-links { display: none; }
   .cp-problem-grid, .cp-steps, .cp-who-grid { grid-template-columns: 1fr; }
   .cp-line-seg { display: none; }
   .cp-why-grid { grid-template-columns: 1fr; }
@@ -556,12 +533,17 @@
 
 /* Respect reduced-motion: kill the ambient/decorative motion outright. */
 @media (prefers-reduced-motion: reduce) {
-  .cp-hero-grid, .cp-marquee-track, .cp-eyebrow .cp-dot { animation: none; }
+  .cp-eyebrow .cp-dot, .cp-step-num.cp-bounce { animation: none; }
+  .cp-header, .cp-line-seg, .cp-step-num { transition: none; }
   .cp-eyebrow, .cp-hero-h1, .cp-hero-sub, .cp-hero-ctas, .cp-hero-stats {
     animation: none; opacity: 1; transform: none;
   }
   .cp-reveal { transition: none; opacity: 1; transform: none; }
-  .cp-glow { display: none; }
+  /* Until the visitor presses Play, every processor name is on screen at once. */
+  .cp-marquee:not([data-play]) { -webkit-mask-image: none; mask-image: none; }
+  .cp-marquee:not([data-play]) .cp-marquee-track { flex-wrap: wrap; justify-content: center; width: auto; transform: none !important; }
+  .cp-marquee:not([data-play]) .cp-marquee-group { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: 14px 40px; padding: 0 20px; }
+  .cp-marquee:not([data-play]) .cp-marquee-group[aria-hidden] { display: none; }
 }
 
 /* ---------- latest insights strip ----------
@@ -605,11 +587,20 @@
    in @layer utilities) and the buttons never hide. Keep header visibility
    rules here, in the same layer as the thing they are overriding. */
 .cp-nav-menu { display: none; }
-@media (max-width: 900px) {
-  .cp-nav-cta-ghost { display: none; }
+.cp-nav-menu-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 14px; border-radius: 100px;
+  font-size: 14.5px; font-weight: 600; color: var(--cp-text);
+  transition: background .2s;
+}
+.cp-nav-menu-btn:hover { background: var(--cp-surface); }
+@media (max-width: 960px) {
+  .cp-nav { gap: 14px; }
+  .cp-nav-links { display: none; }
   .cp-nav-menu { display: block; }
-  .cp-nav-right { gap: 12px; }
 }
 @media (max-width: 560px) {
-  .cp-nav-cta-primary { display: none; }
+  .cp-nav-right { display: none; }
+  .cp-nav-menu { flex: 1; }
+  .cp-nav-menu-btn { width: 100%; justify-content: space-between; gap: 8px; padding: 7px 10px; }
 }

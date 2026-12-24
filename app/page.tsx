@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
 import Index from '@/views/Index'
 
-const TITLE = 'Find the Right Payment Processor for Your US Business | ChosePayments'
-const DESCRIPTION = 'Switching, comparing or rejected? Find the right payment processor for your business. We compare 50+ US processors and negotiate your rates. Free.'
+const TITLE = 'Find the Right Payment Processor | ChosePayments'
+const DESCRIPTION = 'Compare 50+ US payment processors based on what you sell and how much you process. Get a shortlist and help negotiating rates, free.'
+
+// Social share text, kept separate from the search title and description.
+const OG_TITLE = 'Find the Right Payment Processor for Your US Business | ChosePayments'
+const OG_DESCRIPTION = 'Switching, comparing or rejected? Find the right payment processor for your business. We compare 50+ US processors and negotiate your rates. Free.'
 
 export const metadata: Metadata = {
   // Hardcoded in full: the root layout's title.template does not apply to the
@@ -23,8 +27,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: ['/og-default.png'],
-    title: TITLE,
-    description: DESCRIPTION,
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
     type: 'website',
     url: 'https://chosepayments.com',
   },

@@ -2,9 +2,9 @@
 import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CpAmbient from "@/components/home/CpAmbient";
 import CpHero from "@/components/home/CpHero";
 import { useCpReveal } from "@/components/home/useCpReveal";
+import { useHashScroll } from "@/components/home/useHashScroll";
 import { useCanonical } from "@/hooks/useCanonical";
 
 // Below-fold sections stay lazy, as before.
@@ -20,11 +20,11 @@ const CpFinalCta = lazy(() => import("@/components/home/CpFinalCta"));
 const Index = () => {
   useCanonical();
   useCpReveal();
+  useHashScroll();
 
 
   return (
     <div className="cp-page min-h-screen">
-      <CpAmbient />
       <Header />
       <main>
         <CpHero />

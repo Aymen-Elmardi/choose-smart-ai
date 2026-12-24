@@ -2,10 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from 'next/link';
-
-const PROCESSORS = [
-  "Stripe", "Square", "PayPal", "Authorize.Net", "Clover", "Adyen", "Payline", "QuantumPay",
-];
+import CpProcessorStrip from "@/components/home/CpProcessorStrip";
 
 type Stat = { value: number; prefix?: string; suffix?: string; label: string };
 
@@ -68,7 +65,6 @@ const CpHero = () => {
 
   return (
     <section className="cp-hero">
-      <div className="cp-hero-grid" aria-hidden="true" />
       <div className="cp-wrap cp-hero-inner">
         <div className="cp-eyebrow">
           <span className="cp-dot" aria-hidden="true" /> Independent payment advisory for US businesses
@@ -79,15 +75,14 @@ const CpHero = () => {
         </h1>
 
         <p className="cp-hero-sub">
-          Switching, comparing, or just rejected? We match you with the processor built for your
-          business type, your volume and your risk profile. Free, and we negotiate your rates for you.
+          We compare 50+ US processors and shortlist the ones that fit what you sell and how much you
+          process. We’ll help negotiate your rates for free.
         </p>
 
         <div className="cp-hero-ctas">
           <Link href="/assessment" className="cp-btn cp-btn-primary">
             Find my processor <span className="cp-arrow" aria-hidden="true">→</span>
           </Link>
-          <Link href="/contact" className="cp-btn cp-btn-ghost">Write to us</Link>
           <p className="cp-stat-label w-full -mt-2">5 questions. About 30 seconds.</p>
         </div>
 
@@ -109,16 +104,7 @@ const CpHero = () => {
         </div>
       </div>
 
-      <div className="cp-logo-strip">
-        <p className="cp-stat-label text-center mb-5">We compare processors including</p>
-        <div className="cp-marquee">
-          <div className="cp-marquee-track" aria-hidden="true">
-            {[...PROCESSORS, ...PROCESSORS].map((name, i) => (
-              <span key={`${name}-${i}`}>{name}</span>
-            ))}
-          </div>
-        </div>
-      </div>
+      <CpProcessorStrip />
     </section>
   );
 };
