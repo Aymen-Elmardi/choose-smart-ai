@@ -108,18 +108,6 @@ const articleSchema = {
     "paypal money on hold, paypal holding money, how long can paypal hold funds, paypal reserve, paypal account limited",
 };
 
-const sources = [
-  ["PayPal User Agreement (US), last updated November 4, 2026", "https://www.paypal.com/us/legalhub/paypal/useragreement-full"],
-  ["PayPal: Why is your PayPal money on hold? A guide for merchants", "https://www.paypal.com/us/brc/article/funds-availability"],
-  ["PayPal Help: How can I release my payment(s) on hold?", "https://www.paypal.com/us/cshelp/article/how-can-i-release-my-payments-on-hold-help129"],
-  ["PayPal Help: New PayPal account, payments on hold", "https://www.paypal.com/us/cshelp/article/new-paypal-account-%E2%80%93-payments-on-hold-and-accessing-your-money-quicker-help848"],
-  ["PayPal: The why and what of account reserves", "https://www.paypal.com/us/brc/article/account-reserves"],
-  ["PayPal Help: What are reserves?", "https://www.paypal.com/us/cshelp/article/what-are-reserves-help393"],
-  ["PayPal Help: How do I remove a limitation from my account?", "https://www.paypal.com/us/cshelp/article/how-do-i-remove-a-limitation-from-my-account-help535"],
-  ["PayPal Help: How long will it take to lift my account limitation?", "https://www.paypal.com/us/cshelp/article/how-long-will-it-take-to-lift-my-paypal-account-limitation-help531"],
-  ["PayPal Help: Dispute filing timeframes", "https://www.paypal.com/us/cshelp/article/dispute-filing-timeframes-help1173"],
-];
-
 const link = "text-primary hover:underline";
 const h2 = "text-2xl font-semibold text-foreground mt-10 mb-4";
 const h3 = "text-lg font-semibold text-foreground mt-6 mb-2";
@@ -132,11 +120,11 @@ const anchor = "scroll-mt-28";
 const ctaTitle = "font-semibold tracking-tight text-foreground [font-family:var(--cp-font-display)]";
 const ctaButton = "cp-cta-btn w-full sm:w-auto !px-4 sm:!px-8 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
-// IDs of the sections the jump links point to. Keep them stable.
-const jumpLinks = [
-  ["How to release a PayPal payment on hold", "release"],
-  ["How long does PayPal hold money?", "duration"],
+// Table of contents, in page order. Keep the section IDs stable.
+const contents = [
   ["Why is my PayPal money on hold?", "reasons"],
+  ["How long does PayPal hold money?", "duration"],
+  ["How to release a PayPal payment on hold", "release"],
   ["My business keeps getting payment holds", "merchant-options"],
 ];
 
@@ -160,16 +148,27 @@ const Figure = ({ name, alt, width, height }: { name: string; alt: string; width
 // The CTAs below are plain links: the site-wide listener (CtaTracking) sends one
 // cta_click per click, with data-placement as the placement.
 const RecurringHoldsCta = () => (
-  <aside aria-label="Payment options for businesses" className="rounded-lg border border-border bg-card p-5 md:p-6">
-    <p className={`${ctaTitle} text-xl mb-2`}>Does this keep happening to your business?</p>
-    <p className="mb-5">
-      If PayPal regularly holds your sales revenue, explore payment processors that fit what you sell, your processing volume and your risk profile.
-    </p>
-    <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-      <Link href="/assessment" data-cta="assessment" data-placement="after_release_steps" className={ctaButton}>
+  <aside
+    aria-label="Payment options for businesses"
+    className="flex flex-col items-start gap-4 rounded-2xl border border-[color:var(--cp-border)] bg-[color:var(--cp-surface)] p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:px-6"
+  >
+    <div className="text-[15px] leading-relaxed text-[color:var(--cp-text-2)]">
+      <p className={`${ctaTitle} text-lg leading-snug mb-1`}>Does this keep happening to your business?</p>
+      <p>
+        If PayPal regularly holds your sales revenue, explore payment processors that fit what you sell, your processing volume and your risk profile.
+      </p>
+    </div>
+    <div className="shrink-0 md:text-center">
+      <Link
+        href="/assessment"
+        data-cta="assessment"
+        data-placement="after_release_steps"
+        className="cp-btn cp-btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        style={{ padding: "10px 18px" }}
+      >
         Compare my payment options
       </Link>
-      <p className="text-sm">Free for US businesses.</p>
+      <p className="mt-2 text-[13px] text-[color:var(--cp-text-2)]">Free for US businesses.</p>
     </div>
   </aside>
 );
@@ -284,10 +283,10 @@ const PayPalMoneyOnHold = () => {
         <p>
           <strong className={strong}>Quick answer:</strong> PayPal usually holds a payment for up to 21 days. For eligible payments, adding tracking can release it about 24 hours after delivery is confirmed. Disputed payments can be held until resolved, for up to 180 days. Reserves and account limitations follow their own rules, covered below.
         </p>
-        <nav aria-label="Jump to what you need" className="border-l-2 border-border pl-4 text-base">
-          <p className="font-semibold text-foreground mb-2">Jump to what you need</p>
-          <ul className="grid gap-x-6 gap-y-2 md:grid-cols-2">
-            {jumpLinks.map(([text, id]) => (
+        <nav aria-labelledby="contents-title" className="border-l-2 border-border pl-4 text-base">
+          <p id="contents-title" className="font-semibold text-foreground mb-2">Table of contents</p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            {contents.map(([text, id]) => (
               <li key={id}>
                 <a href={`#${id}`} className={link}>{text}</a>
               </li>
@@ -514,18 +513,6 @@ const PayPalMoneyOnHold = () => {
             </div>
           ))}
         </div>
-
-        <h2 className={h2}>Sources and references</h2>
-        <ul className="list-disc pl-6 space-y-2">
-          {sources.map(([text, href]) => (
-            <li key={href}>
-              <a href={href} target="_blank" rel="noopener" className={link}>{text}</a>
-            </li>
-          ))}
-        </ul>
-        <p>
-          <em>Last checked against PayPal&apos;s US pages on December 24, 2026.</em>
-        </p>
       </div>
     </InsightsArticleLayout>
   );
