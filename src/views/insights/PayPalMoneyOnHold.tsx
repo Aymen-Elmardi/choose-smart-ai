@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link';
+import { Check } from "lucide-react";
 import InsightsArticleLayout from "@/components/InsightsArticleLayout";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -14,6 +15,8 @@ const DESCRIPTION =
   "PayPal holding your money? Learn why holds, reserves and limitations happen, how long PayPal can hold funds, and how US sellers get money released.";
 // Go-live date. Update here and in the byline if the page ships later.
 const PUBLISHED = "2026-11-25";
+// Date of the last content update (schema only). Update if it ships later.
+const MODIFIED = "2026-12-24";
 const IMG = "/insights/paypal-money-on-hold";
 const COVER = `${IMG}-cover.jpg`;
 
@@ -29,9 +32,34 @@ const faqs = [
       "Most payment holds last up to 21 days. Disputed payments can be held until resolved, up to 180 days. PayPal can also hold funds up to 180 days after restricted activity.",
   },
   {
+    question: "What time does PayPal release funds on the release date?",
+    answer:
+      "Check the held payment in your PayPal account for its estimated release date and any outstanding requirements. PayPal's published release guidance does not specify a universal release hour. If the date has passed, check for disputes, verification requests or other account restrictions, then contact PayPal about the payment if it remains unavailable.",
+  },
+  {
+    question: "Why is my PayPal money still on hold after 21 days?",
+    answer:
+      "A standard payment hold can end earlier than 21 days, but some holds last longer because of disputes, risk reviews, account restrictions or other requirements. Reserves may also follow a separate release schedule. Check the affected transaction and your account notifications, then contact PayPal if the reason or next step is unclear.",
+  },
+  {
     question: "How do I get PayPal to release my money?",
     answer:
       "Log in and select Know your options under your balance. Add tracking for shipped items, or mark services as Completed. Finish identity checks and resolve any open disputes.",
+  },
+  {
+    question: "Can I get PayPal money off hold instantly?",
+    answer:
+      "There is no guaranteed way to release money on PayPal instantly. For an eligible physical order, shipment tracking may help release the payment about a day after confirmed delivery. For eligible services or digital goods, the money may become available seven days after you mark the order completed. Check the hold details in your account for the steps available to you.",
+  },
+  {
+    question: "How do I get PayPal money off hold without a tracking number?",
+    answer:
+      "For a completed service or digital product, you may be able to update the order status instead of adding a tracking number. For a physical order without eligible tracking, you may need to wait for the normal hold period. Check the transaction for available options and contact PayPal if you need help with the hold.",
+  },
+  {
+    question: "How long does PayPal hold money for goods and services?",
+    answer:
+      "Standard holds can last up to 21 days. Eligible physical orders may be released sooner once delivery is verified. Eligible completed services or digital products may be released after seven days. The timeline depends on the reason PayPal held the payment.",
   },
   {
     question: "Can PayPal keep my money forever?",
@@ -74,7 +102,7 @@ const articleSchema = {
     logo: { "@type": "ImageObject", url: `${BASE_URL}/logo-mark.png` },
   },
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: MODIFIED,
   mainEntityOfPage: { "@type": "WebPage", "@id": `${BASE_URL}${PATH}` },
   keywords:
     "paypal money on hold, paypal holding money, how long can paypal hold funds, paypal reserve, paypal account limited",
@@ -98,6 +126,19 @@ const h3 = "text-lg font-semibold text-foreground mt-6 mb-2";
 const th = "text-left p-3 font-semibold text-foreground";
 const td = "p-3 align-top";
 const strong = "text-foreground";
+// Keeps a jump-link target clear of the fixed site header.
+const anchor = "scroll-mt-28";
+// Styled like the headings, but not a heading, so the article outline stays as it was.
+const ctaTitle = "font-semibold tracking-tight text-foreground [font-family:var(--cp-font-display)]";
+const ctaButton = "cp-cta-btn w-full sm:w-auto !px-4 sm:!px-8 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+// IDs of the sections the jump links point to. Keep them stable.
+const jumpLinks = [
+  ["How to release a PayPal payment on hold", "release"],
+  ["How long does PayPal hold money?", "duration"],
+  ["Why is my PayPal money on hold?", "reasons"],
+  ["My business keeps getting payment holds", "merchant-options"],
+];
 
 // WebP on the page, PNG as fallback. Width and height are set per image so
 // the layout doesn't shift while it loads.
@@ -116,6 +157,77 @@ const Figure = ({ name, alt, width, height }: { name: string; alt: string; width
   </picture>
 );
 
+// The CTAs below are plain links: the site-wide listener (CtaTracking) sends one
+// cta_click per click, with data-placement as the placement.
+const RecurringHoldsCta = () => (
+  <aside aria-label="Payment options for businesses" className="rounded-lg border border-border bg-card p-5 md:p-6">
+    <p className={`${ctaTitle} text-xl mb-2`}>Does this keep happening to your business?</p>
+    <p className="mb-5">
+      If PayPal regularly holds your sales revenue, explore payment processors that fit what you sell, your processing volume and your risk profile.
+    </p>
+    <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+      <Link href="/assessment" data-cta="assessment" data-placement="after_release_steps" className={ctaButton}>
+        Compare my payment options
+      </Link>
+      <p className="text-sm">Free for US businesses.</p>
+    </div>
+  </aside>
+);
+
+const MerchantOptionsCta = () => (
+  <aside
+    id="merchant-options"
+    aria-label="Find a payment processor"
+    className={`${anchor} rounded-lg border border-border bg-muted p-5 md:p-8`}
+  >
+    <p className={`${ctaTitle} text-2xl mb-3`}>Keep your next payout moving</p>
+    <p className="mb-6">
+      If PayPal holds are disrupting your business, we can help you compare processors that accept your business type, with clear payout terms and reserve requirements.
+    </p>
+    <div className="grid gap-6 md:grid-cols-2 md:gap-8 md:items-center">
+      <div>
+        <ul className="space-y-2 mb-6">
+          {[
+            "Find a provider suited to your business",
+            "Compare payout and reserve terms before switching",
+            "Explore a backup processor for future sales",
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <Check className="h-4 w-4 mt-1.5 shrink-0 text-primary" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <Link href="/assessment" data-cta="assessment" data-placement="merchant_options" className={ctaButton}>
+          Find my payment processor
+        </Link>
+      </div>
+      <img
+        src="/insights/paypal-backup-payment-processor.webp"
+        srcSet="/insights/paypal-backup-payment-processor-640.webp 640w, /insights/paypal-backup-payment-processor.webp 1200w"
+        sizes="(min-width: 768px) 320px, calc(100vw - 88px)"
+        alt="Illustration of two payment processing routes for a merchant, with one temporarily blocked."
+        width={1200}
+        height={675}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto rounded-lg"
+      />
+    </div>
+    <div className="mt-6 pt-5 border-t border-border">
+      <p>
+        Already dealing with recurring holds, a reserve or an account restriction?{" "}
+        <Link href="/contact" data-cta="write" data-placement="merchant_options" className={`${link} font-medium`}>
+          Talk to us about your options
+        </Link>
+      </p>
+      <p className="mt-3 text-sm">
+        Free for US businesses. We can help you with future payment processing. For funds currently on hold, contact PayPal directly.
+      </p>
+    </div>
+  </aside>
+);
+
 const PayPalMoneyOnHold = () => {
   return (
     <InsightsArticleLayout
@@ -125,7 +237,7 @@ const PayPalMoneyOnHold = () => {
       cluster="crisis"
       currentSlug={SLUG}
       publishedTime={PUBLISHED}
-      modifiedTime={PUBLISHED}
+      modifiedTime={MODIFIED}
       showArticleSchema={false}
       showInlineCTA={false}
       breadcrumbSchemaItems={[
@@ -166,10 +278,20 @@ const PayPalMoneyOnHold = () => {
           This guide is for US business sellers. It covers why PayPal is holding your money and how long it can last. It also shows what to do today to get it released.
         </p>
         <p>
-          <strong className={strong}>Quick answer:</strong> PayPal usually holds a payment for up to 21 days. Adding tracking can release it about 24 hours after delivery is confirmed. Disputed payments can be held until resolved, for up to 180 days. Reserves and account limitations follow their own rules, covered below.
+          <strong className={strong}>Quick answer:</strong> PayPal usually holds a payment for up to 21 days. For eligible payments, adding tracking can release it about 24 hours after delivery is confirmed. Disputed payments can be held until resolved, for up to 180 days. Reserves and account limitations follow their own rules, covered below.
         </p>
+        <nav aria-label="Jump to what you need" className="border-l-2 border-border pl-4 text-base">
+          <p className="font-semibold text-foreground mb-2">Jump to what you need</p>
+          <ul className="grid gap-x-6 gap-y-2 md:grid-cols-2">
+            {jumpLinks.map(([text, id]) => (
+              <li key={id}>
+                <a href={`#${id}`} className={link}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <h2 className={h2}>Why is PayPal holding my money?</h2>
+        <h2 id="reasons" className={`${h2} ${anchor}`}>Why is PayPal holding my money?</h2>
         <p>
           PayPal holds money when it sees more risk than usual. It wants funds on hand in case a buyer asks for a refund. PayPal reviews account age, sales activity, past disputes and customer satisfaction.
         </p>
@@ -182,6 +304,9 @@ const PayPalMoneyOnHold = () => {
           <li><strong className={strong}>You sell higher-risk items.</strong> PayPal names tickets, gift cards, electronics, computers and travel packages.</li>
           <li><strong className={strong}>Your identity checks are not finished.</strong> PayPal can hold payments until verification is complete.</li>
         </ul>
+        <p>
+          Even if a buyer has paid you in full, PayPal may show the payment as received while keeping the money unavailable in your balance. Check the transaction details to see whether it&apos;s a standard payment hold, a reserve or an account restriction.
+        </p>
         <p>
           A hold is not a judgment on your business. It is an automated risk decision. That matters, because you can usually change the inputs.
         </p>
@@ -231,7 +356,7 @@ const PayPalMoneyOnHold = () => {
 
         <h3 className={h3}>Payment hold</h3>
         <p>
-          A payment hold affects specific payments, not your whole account. The money is still yours. You just can&apos;t withdraw it until PayPal is sure the buyer got their order.
+          A payment hold affects specific payments, not your whole account. The money is still yours. The funds remain unavailable until PayPal lifts the hold.
         </p>
 
         <h3 className={h3}>Reserve</h3>
@@ -256,8 +381,10 @@ const PayPalMoneyOnHold = () => {
           PayPal says limitations can follow suspected fraud or a high dispute rate. Breaking its Acceptable Use Policy can trigger one too. Some are placed for regulatory reasons.
         </p>
 
-        <h2 className={h2}>How long can PayPal hold funds?</h2>
-        <p>It depends on which tool PayPal is using. Here are the timelines from PayPal&apos;s own terms and help pages.</p>
+        <h2 id="duration" className={`${h2} ${anchor}`}>How long can PayPal hold funds?</h2>
+        <p>
+          A standard PayPal payment hold usually lasts up to 21 days, but eligible orders may be released sooner. Disputes, reserves and account restrictions can follow different timelines. Here are the timelines from PayPal&apos;s US terms and help pages.
+        </p>
         <ul className="list-disc pl-6 space-y-2">
           <li><strong className={strong}>Payment holds:</strong> usually up to 21 days from the date you received the payment.</li>
           <li><strong className={strong}>Holds while a payment is disputed:</strong> until the dispute is resolved, but no longer than 180 days.</li>
@@ -271,7 +398,10 @@ const PayPalMoneyOnHold = () => {
         </p>
         <p>Court orders and other legal processes can stretch some holds past 180 days. That is rare for ordinary sellers.</p>
 
-        <h2 className={h2}>How to get a PayPal hold released faster</h2>
+        <h2 id="release" className={`${h2} ${anchor}`}>How to get a PayPal hold released faster</h2>
+        <p>
+          To release a PayPal payment on hold, first check the reason for the hold. If PayPal allows an early release, you can submit shipping information for a delivered product or update the status of a completed service.
+        </p>
         <p>
           Start by finding the reason. Log in and select <strong className={strong}>Know your options</strong> under your PayPal balance. PayPal also sends an email that explains the hold.
         </p>
@@ -280,17 +410,31 @@ const PayPalMoneyOnHold = () => {
           name="release"
           width={1600}
           height={1100}
-          alt="How to release a PayPal payment hold: physical goods with tracking release about 24 hours after delivery, services marked Completed release 7 days later, and orders without tracking usually wait up to 21 days."
+          alt="How to release a PayPal payment hold: for eligible payments, physical goods with tracking release about 24 hours after delivery, services marked Completed release 7 days later, and orders without tracking usually wait up to 21 days."
         />
         <ol className="list-decimal pl-6 space-y-2">
-          <li><strong className={strong}>Add tracking for physical goods.</strong> Use one of PayPal&apos;s approved carriers. PayPal releases the hold about 24 hours after delivery is confirmed.</li>
-          <li><strong className={strong}>Print your shipping label through PayPal.</strong> PayPal tracks the package and releases the hold the same way.</li>
-          <li><strong className={strong}>Mark services and digital goods as Completed.</strong> PayPal releases the hold 7 days after you update the order status.</li>
+          <li><strong className={strong}>Add tracking for physical goods.</strong> Use one of PayPal&apos;s approved carriers. PayPal releases the hold on eligible payments about 24 hours after delivery is confirmed.</li>
+          <li><strong className={strong}>Print your shipping label through PayPal.</strong> PayPal tracks the package and releases the hold on eligible payments the same way.</li>
+          <li><strong className={strong}>Mark services and digital goods as Completed.</strong> PayPal releases the hold on eligible payments 7 days after you update the order status.</li>
           <li><strong className={strong}>Finish identity verification.</strong> Holds tied to verification stay until every step is done.</li>
           <li><strong className={strong}>Resolve open disputes quickly.</strong> Reply in the Resolution Center and offer a fair fix early.</li>
         </ol>
         <p>PayPal notes that some holds still run the full 21 days. That can happen after an unusual change in your selling pattern.</p>
         <p>Without tracking, expect the full hold, usually up to 21 days. It can run longer if the buyer challenges the payment.</p>
+
+        <h3 className={h3}>Where to update a payment on hold in PayPal</h3>
+        <ol className="list-decimal pl-6 space-y-2">
+          <li>Open your PayPal account and go to <strong className={strong}>Activity</strong>.</li>
+          <li>Select the held transaction and look for <strong className={strong}>Get your money</strong>, if available.</li>
+          <li>If you sold a physical product, enter the shipment details or purchase a shipping label. If you delivered a service or digital product, update the order status to <strong className={strong}>Completed</strong>.</li>
+          <li>Submit the update and check the transaction for further instructions.</li>
+        </ol>
+        <p>If the option is missing, check your account notifications and Resolution Center for the next step.</p>
+        <p>
+          <a href="https://www.paypal.com/us/cshelp/article/how-can-i-release-my-payments-on-hold-help129" target="_blank" rel="noopener" className={link}>See PayPal&apos;s official instructions for releasing a payment</a>.
+        </p>
+
+        <RecurringHoldsCta />
 
         <h2 className={h2}>What to do if your PayPal account is limited</h2>
         <p>A limitation is more serious than a hold. Work through it in this order.</p>
@@ -324,7 +468,7 @@ const PayPalMoneyOnHold = () => {
         <ul className="list-disc pl-6 space-y-2">
           <li><strong className={strong}>Describe items accurately.</strong> Use clear photos and honest descriptions.</li>
           <li><strong className={strong}>State your shipping times clearly.</strong> Then ship on time, every time.</li>
-          <li><strong className={strong}>Upload tracking for every order.</strong> It is the fastest way to release held payments.</li>
+          <li><strong className={strong}>Upload tracking for shipped orders.</strong> It may help eligible payments become available sooner.</li>
           <li><strong className={strong}>Publish a clear return policy.</strong> Buyers who can return easily rarely file disputes.</li>
           <li><strong className={strong}>Answer buyers fast.</strong> Solve problems before they turn into disputes.</li>
           <li><strong className={strong}>Keep complaints low.</strong> PayPal suggests keeping them below 1% of your sales.</li>
@@ -337,7 +481,7 @@ const PayPalMoneyOnHold = () => {
         <h2 className={h2}>When PayPal is the wrong fit for your business</h2>
         <p>Sometimes the holds are not a one-off. They keep coming back because of what you sell or how you grow.</p>
         <p>
-          PayPal works well for many sellers. It is built for broad, low-risk volume. If you sell higher-risk products, holds may never fully stop. The same applies if your sales swing hard month to month.
+          PayPal works well for many merchants. Depending on what you sell, your transaction history and how quickly your sales grow, you may find that repeated holds or reserves make cash flow harder to manage.
         </p>
         <p>These are signs it is time to look beyond PayPal:</p>
         <ul className="list-disc pl-6 space-y-2">
@@ -347,18 +491,15 @@ const PayPalMoneyOnHold = () => {
           <li>You are planning a big launch or seasonal spike.</li>
         </ul>
         <p>
-          You don&apos;t have to leave PayPal. Many businesses keep it at checkout and add a second processor. That way, one hold never stops all your income. Our{" "}
+          You can keep PayPal at checkout and add a second payment processor for future transactions. Diversifying your payment options can reduce your reliance on one provider if it restricts payouts. Our{" "}
           <Link href="/insights/comparisons/stripe-vs-paypal" className={link}>Stripe vs PayPal comparison</Link> is a good place to start.
         </p>
         <p>
           Some providers check your risk before you go live. They agree the terms up front, so there are fewer surprises later. Our{" "}
           <Link href="/high-risk-ecommerce-payment-processing" className={link}>high-risk merchant account guide</Link> explains how that works.
         </p>
-        <p>
-          If you want a shortcut,{" "}
-          <Link href="/assessment" className={link}>find a processor that won&apos;t hold your payouts</Link>. It takes five quick questions. Already stuck with money on hold?{" "}
-          <Link href="/contact" className={link}>Write to us</Link> and we&apos;ll tell you your options.
-        </p>
+
+        <MerchantOptionsCta />
 
         <h2 className={h2}>Frequently asked questions</h2>
         <div>
@@ -379,7 +520,7 @@ const PayPalMoneyOnHold = () => {
           ))}
         </ul>
         <p>
-          <em>Last checked against PayPal&apos;s US pages on November 25, 2026.</em>
+          <em>Last checked against PayPal&apos;s US pages on December 24, 2026.</em>
         </p>
       </div>
     </InsightsArticleLayout>
