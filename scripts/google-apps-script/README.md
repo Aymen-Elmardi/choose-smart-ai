@@ -7,7 +7,8 @@ opens (tested 26 Nov 2026). So the site can only track `booking_open`.
 
 `booking-confirmed.gs` closes the gap from the calendar side. It runs every 10
 minutes in the calendar owner's Google account, finds new events whose title
-starts with `Free 15-minute payments call`, and sends one `booking_confirmed`
+starts with the schedule's name (`Quick 30 minute payments call`, or the old
+`Free 15-minute payments call`), and sends one `booking_confirmed`
 event per booking to GA4 (`G-L6LB24F1J8`) through the Measurement Protocol.
 
 **What GA gets:** `booking_confirmed` with these parameters:
@@ -50,8 +51,9 @@ events.
 
 ## Notes
 
-- **Renamed the appointment schedule?** Update `BOOKING_TITLE_PREFIX` in the
-  script.
+- **Renamed the appointment schedule?** Add the new name to
+  `BOOKING_TITLE_PREFIXES` in the script, here and in the copy running at
+  script.google.com. Otherwise new bookings are silently missed.
 - **Cancellations:** a cancelled booking is not reversed in GA.
 - **Failed sends:** if GA rejects a send, the booking is retried on the next
   run. The run log is in the script editor under Executions.

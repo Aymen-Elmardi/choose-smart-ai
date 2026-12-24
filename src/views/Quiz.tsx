@@ -54,20 +54,20 @@ const Quiz = () => {
   // results email uses this for dollar amounts.
   const market: Market = "US";
 
-  // Track whether assessment_start has already been pushed
+  // assessment_start is sent once, on the first answer: opening the page is
+  // already counted by assessment_question_view with question_number 1.
   const assessmentStartFired = useRef(false);
+  const trackStart = () => {
+    if (assessmentStartFired.current) return;
+    assessmentStartFired.current = true;
+    trackEvent("assessment_start");
+  };
 
   // Initialize session tracking and mark quiz start when component mounts
   useEffect(() => {
     initializeSessionTracking();
     window.scrollTo(0, 0);
     markQuizStart();
-
-    // Send assessment_start once
-    if (!assessmentStartFired.current) {
-      assessmentStartFired.current = true;
-      trackEvent("assessment_start");
-    }
   }, []);
 
   // Update SEO metadata
@@ -100,6 +100,7 @@ const Quiz = () => {
     multiSelect?: boolean,
     maxSelect?: number
   ) => {
+    trackStart();
     let updatedAnswers = { ...answers };
 
     // Handle sales channel with explicit flag mapping
@@ -195,6 +196,7 @@ const Quiz = () => {
   };
 
   const handleDropdownSelect = (questionId: string, value: string) => {
+    trackStart();
     const updatedAnswers = pruneAnswers({ ...answers, [questionId]: value });
     // Recompute derived segmentation (industry dropdown drives high-risk routing)
     updatedAnswers.segment = deriveSegment(updatedAnswers);
@@ -297,6 +299,7 @@ const Quiz = () => {
       return;
     }
     setWebsiteError("");
+    trackStart();
     const businessWebsite = value ? normalizeWebsite(value) : "";
     setAnswers((prev) => ({ ...prev, businessWebsite }));
     trackEvent("assessment_website", { provided: !!businessWebsite });

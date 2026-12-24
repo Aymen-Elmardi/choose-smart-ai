@@ -79,9 +79,17 @@ export interface LeadContact {
   notes: string;
 }
 
+/** Where the visitor came from, as recorded by src/lib/leadAttribution.ts. */
+export interface LeadAttribution {
+  source: string;
+  landingPage: string;
+  referrer: string;
+}
+
 export interface AssessmentContext {
   intent: LeadIntent;
   contact: LeadContact;
+  attribution: LeadAttribution;
   /** False when this request skipped the results email (already sent). */
   resultsEmailed: boolean;
   /** May be empty: the email-only form does not ask for a name. */
@@ -458,6 +466,9 @@ export const buildLeadEmail = (ctx: AssessmentContext): { subject: string; html:
   <div class="meta-section">
     <h2 style="margin-top: 0;">4. Meta</h2>
     <table>
+      ${row("Traffic source", ctx.attribution.source || "Unknown")}
+      ${row("Landing page", ctx.attribution.landingPage || "Unknown")}
+      ${answerRow("Referrer", ctx.attribution.referrer)}
       ${row("Submission Timestamp", ctx.submittedAt)}
       ${row("Lead ID (assessment_leads)", ctx.leadId || "not stored")}
       ${row("Client IP", ctx.ip)}

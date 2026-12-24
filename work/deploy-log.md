@@ -2,6 +2,24 @@
 
 ## Site files
 
+### Lead tracking gaps: lead source, assessment events, booking script (prepared and merged 2026-12-24)
+
+DEPLOY lead-tracking-gaps | 2026-12-24 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+None. No page text or URLs changed, apart from a new error message on /recommendation.
+What changed:
+- Assessment and contact leads carry the traffic source, landing page and referrer (src/lib/leadAttribution.ts). Both lead emails show them; assessment leads also store them in assessment_leads.answers.attribution. Contact leads store the landing page and previous page as before, and the source and referrer are in the email only.
+- Contact form: a second message in the same visit keeps its landing page, and a landing URL over 500 characters no longer blocks the form.
+- /recommendation: a failed submit (email form or onboarding form) shows an error and keeps the form, instead of the thank-you screen.
+- submit-assessment returns 502 when the lead was neither stored nor emailed to the lead inbox, so assessment_complete is not counted.
+- assessment_start fires on the first answer (or skipping the website step), not on page load. Counts drop from this date.
+- booking-confirmed.gs matches "Quick 30 minute payments call" as well as the old 15-minute title.
+- Checked before merge: tsc, eslint, next build and deno check pass; both forms run in a browser against a mock backend with GA blocked; both functions run with a mocked database and Resend.
+Order: deploy submit-assessment and send-contact-email first, then merge. The new functions accept the old site's requests.
+Owner actions after merge:
+- Install or update the booking script (scripts/google-apps-script/README.md); star booking_confirmed in GA4 and unstar booking_open once bookings arrive.
+- Set the GA4 Internal Traffic filter to Active after checking the IP rule.
+
 ### Menu drawer above the header (prepared and merged 2026-12-21)
 
 DEPLOY menu-drawer-above-header | 2026-12-21 | commit: see the PR merge commit
