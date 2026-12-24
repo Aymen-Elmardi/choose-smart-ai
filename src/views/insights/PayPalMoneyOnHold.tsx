@@ -258,7 +258,11 @@ const PayPalMoneyOnHold = () => {
       {/* WebP on the page, JPEG as fallback and for og:image. The cover is the
           largest element on load (LCP), so it is fetched first. */}
       <picture>
-        <source srcSet={`${IMG}-cover.webp`} type="image/webp" />
+        <source
+          srcSet={`${IMG}-cover-768.webp 768w, ${IMG}-cover-1080.webp 1080w, ${IMG}-cover.webp 1672w`}
+          sizes="(min-width: 864px) 792px, calc(100vw - 34px)"
+          type="image/webp"
+        />
         <img
           src={COVER}
           alt="PayPal money on hold? Here is how to release it fast."
