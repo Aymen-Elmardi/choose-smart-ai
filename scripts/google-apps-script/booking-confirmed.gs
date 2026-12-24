@@ -24,9 +24,14 @@
 
 const MEASUREMENT_ID = "G-L6LB24F1J8"; // chosepayments.com web stream (app/layout.tsx)
 
-// Calendar events whose title starts with this are bookings of the free call.
-// Google titles them "<schedule name> (<visitor name>)".
-const BOOKING_TITLE_PREFIX = "Free 15-minute payments call";
+// Calendar events whose title starts with one of these are bookings of the free
+// call. Google titles them "<schedule name> (<visitor name>)". When the
+// appointment schedule is renamed, add the new name here and keep the old ones:
+// calls booked before the rename keep their old title.
+const BOOKING_TITLE_PREFIXES = [
+  "Quick 30 minute payments call",
+  "Free 15-minute payments call",
+];
 
 // How far ahead to look for booked calls. Bookings are usually for the next
 // few weeks; this only needs to cover the schedule's booking window.
@@ -126,10 +131,15 @@ function findNewBookings(calendar, now, since, sent) {
   const from = new Date(now.getTime() - DAY_MS);
   const to = new Date(now.getTime() + LOOKAHEAD_DAYS * DAY_MS);
   return calendar.getEvents(from, to).filter((e) => {
-    if (!String(e.getTitle()).startsWith(BOOKING_TITLE_PREFIX)) return false;
+    if (!isBookingTitle(e.getTitle())) return false;
     if (sent[e.getId()]) return false;
     return e.getDateCreated().getTime() >= since;
   });
+}
+
+function isBookingTitle(title) {
+  const t = String(title).trim().toLowerCase();
+  return BOOKING_TITLE_PREFIXES.some((prefix) => t.startsWith(prefix.toLowerCase()));
 }
 
 function buildPayload(booking, now) {

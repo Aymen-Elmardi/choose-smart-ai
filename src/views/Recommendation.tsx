@@ -15,6 +15,7 @@ import { SEGMENT_LABELS } from "@/lib/quiz/quizSegment";
 import { initializeSessionTracking } from "@/lib/sessionTracking";
 import { trackEvent, trackFormError } from "@/lib/analytics";
 import { BOOKING_URL } from "@/lib/booking";
+import { getLeadAttribution } from "@/lib/leadAttribution";
 
 // The page shows the name of the top match (from quiz-recommendation's preview
 // mode) and nothing else about the result. The full
@@ -148,6 +149,13 @@ const LOADER_STEP_MS = 900;
 
 type Stage = "form" | "sent";
 
+const SubmitError = ({ className }: { className?: string }) => (
+  <p role="alert" className={cn("text-sm text-destructive", className)}>
+    Something went wrong and your details were not sent. Please try again, or email us at{" "}
+    <a href="mailto:hello@chosepayments.com" className="underline">hello@chosepayments.com</a>.
+  </p>
+);
+
 const Recommendation = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -170,12 +178,14 @@ const Recommendation = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailErr, setEmailErr] = useState<string | undefined>();
   const [touched, setTouched] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
 
   // "Find and onboard me" request
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [onboardingSent, setOnboardingSent] = useState(false);
   const [onbSubmitting, setOnbSubmitting] = useState(false);
   const [onbTouched, setOnbTouched] = useState(false);
+  const [onbFailed, setOnbFailed] = useState(false);
   const [onbName, setOnbName] = useState("");
   const [onbEmail, setOnbEmail] = useState("");
   const [onbPhone, setOnbPhone] = useState("");
@@ -249,7 +259,7 @@ const Recommendation = () => {
 
   const submit = async (body: Record<string, unknown>) => {
     const { data, error } = await supabase.functions.invoke("submit-assessment", {
-      body: { market, answers, ...body, _honeypot: honeypot },
+      body: { market, answers, attribution: getLeadAttribution(), ...body, _honeypot: honeypot },
     });
     if (error || !data?.success) throw error ?? new Error(data?.error ?? "submit-assessment failed");
   };
@@ -264,6 +274,7 @@ const Recommendation = () => {
     if (err) return;
 
     setIsSubmitting(true);
+    setSubmitFailed(false);
     trackEvent("advisory_form_submit");
 
     try {
@@ -279,17 +290,17 @@ const Recommendation = () => {
         // leads, not people who answered the questions and left.
         trackEvent("assessment_complete", { segment: answers.segment, market });
       }
-    } catch (err) {
-      // The visitor sees the thank-you screen regardless; failures are logged
-      // server-side and here.
-      console.error("Assessment submission failed:", err);
-      trackFormError("assessment", err);
-    } finally {
-      setIsSubmitting(false);
       setStage("sent");
       // Prefill the onboarding offer on the thank-you screen.
       setOnbEmail((prev) => prev || email.trim());
       window.scrollTo(0, 0);
+    } catch (err) {
+      // Stay on the form so the visitor can try again.
+      console.error("Assessment submission failed:", err);
+      trackFormError("assessment", err);
+      setSubmitFailed(true);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -306,6 +317,7 @@ const Recommendation = () => {
 
     const afterResults = stage === "sent";
     setOnbSubmitting(true);
+    setOnbFailed(false);
     trackEvent("onboarding_request_submit", { segment: answers.segment, after_results: afterResults });
     try {
       await submit({
@@ -329,15 +341,16 @@ const Recommendation = () => {
       if (!honeypot && !afterResults) {
         trackEvent("assessment_complete", { segment: answers.segment, market });
       }
-    } catch (err) {
-      console.error("Onboarding request failed:", err);
-      trackFormError("assessment", err);
-    } finally {
-      setOnbSubmitting(false);
       setOnboardingSent(true);
       if (!afterResults) setEmail(onbEmail.trim());
       setStage("sent");
       window.scrollTo(0, 0);
+    } catch (err) {
+      console.error("Onboarding request failed:", err);
+      trackFormError("assessment", err);
+      setOnbFailed(true);
+    } finally {
+      setOnbSubmitting(false);
     }
   };
 
@@ -510,6 +523,7 @@ const Recommendation = () => {
                     />
                   </div>
                   <div className="pt-2">
+                    {onbFailed && <SubmitError className="mb-3" />}
                     <Button type="submit" variant="hero" size="lg" disabled={onbSubmitting}>
                       {onbSubmitting ? (
                         <>
@@ -674,6 +688,7 @@ const Recommendation = () => {
                           {emailErr && (
                             <p id="email-error" className="text-sm text-destructive">{emailErr}</p>
                           )}
+                          {submitFailed && <SubmitError />}
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="currentProcessor" className="text-sm font-medium text-foreground">

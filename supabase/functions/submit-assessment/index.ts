@@ -3,9 +3,11 @@
 // calculated. It is stored with the lead, emailed to the
 // visitor and sent to hello@ — and never returned to the browser.
 //
-// After validation and rate limiting, the response is always { success: true }.
-// A failed insert or email send is logged (and recorded on the lead row where
-// there is one) but not reported to the caller.
+// After validation and rate limiting, the response is { success: true } as long
+// as we have the lead somewhere: the assessment_leads row or the email to the
+// lead inbox. Any other failed insert or send is only logged (and recorded on
+// the lead row where there is one). With no copy at all the caller gets a 502,
+// so the visitor can try again and GA does not count a lead.
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import {
@@ -18,7 +20,7 @@ import { getRecommendations, validateQuizAnswers } from "../_shared/recommendati
 import type { RecommendationResult } from "../_shared/recommendationEngine.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { buildLeadEmail, buildResultsEmail } from "./emails.ts";
-import type { AssessmentContext, LeadContact, LeadIntent, RawAnswers } from "./emails.ts";
+import type { AssessmentContext, LeadAttribution, LeadContact, LeadIntent, RawAnswers } from "./emails.ts";
 import { toSegment } from "./results.ts";
 import { LEAD_INBOX, LEAD_REPLY_TO } from "../_shared/leadInbox.ts";
 
@@ -89,6 +91,15 @@ const readContact = (value: unknown): LeadContact => {
     phone: sanitizeString(c.phone, 40),
     businessName: sanitizeString(c.businessName, 150),
     notes: sanitizeString(c.notes, 1000),
+  };
+};
+
+const readAttribution = (value: unknown): LeadAttribution => {
+  const a = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  return {
+    source: sanitizeString(a.source, 500),
+    landingPage: sanitizeString(a.landingPage, 500),
+    referrer: sanitizeString(a.referrer, 500),
   };
 };
 
@@ -186,6 +197,7 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const raw = readRawAnswers(body.raw);
     const contact = readContact(body.contact);
+    const attribution = readAttribution(body.attribution);
     const market = sanitizeString(body.market, 10) === "US" ? "US" : "UK";
     const segment = toSegment(answers.segment);
 
@@ -207,7 +219,7 @@ const handler = async (req: Request): Promise<Response> => {
         market,
         segment,
         recommended_provider: recommendation?.bestMatch.name ?? null,
-        answers: { engine: answers, raw, intent, contact },
+        answers: { engine: answers, raw, intent, contact, attribution },
         recommendation,
         ip,
       })
@@ -222,6 +234,7 @@ const handler = async (req: Request): Promise<Response> => {
     const ctx: AssessmentContext = {
       intent,
       contact,
+      attribution,
       resultsEmailed: sendResults,
       fullName,
       firstName: fullName.split(/\s+/)[0] || "there",
@@ -264,6 +277,8 @@ const handler = async (req: Request): Promise<Response> => {
         .update({ results_email_status: resultsStatus, lead_email_status: leadStatus })
         .eq("id", leadId);
       if (updateError) console.error("[submit-assessment] failed to record email status:", updateError);
+    } else if (leadStatus === "failed") {
+      return errorResponse("Could not save your details. Please try again.", 502);
     }
 
     return successResponse();

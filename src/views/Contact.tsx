@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -20,10 +20,6 @@ const contactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address").max(255, "Email must be less than 255 characters"),
   businessName: z.string().trim().max(200, "Business name must be less than 200 characters").optional(),
   message: z.string().trim().min(10, "Message must be at least 10 characters").max(2000, "Message must be less than 2000 characters"),
-  // Hidden: where the visitor started and what they were reading before
-  // /contact, so the notification email says which article the lead came from.
-  landingPage: z.string().max(500).optional(),
-  previousPage: z.string().max(500).optional(),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -41,20 +37,14 @@ const Contact = () => {
       email: "",
       businessName: "",
       message: "",
-      landingPage: "",
-      previousPage: "",
     },
   });
 
-  // sessionStorage only exists in the browser, so fill these after mount.
-  useEffect(() => {
-    const { landingPage, previousPage } = getLeadAttribution();
-    form.setValue("landingPage", landingPage);
-    form.setValue("previousPage", previousPage);
-  }, [form]);
-
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
+    // Where the visitor came from and what they were reading before /contact.
+    // Read on every submit, so a second message carries it too.
+    const { landingPage, previousPage, referrer, source } = getLeadAttribution();
     
     try {
       const { error } = await supabase.functions.invoke("send-contact-email", {
@@ -63,8 +53,10 @@ const Contact = () => {
           email: data.email,
           businessName: data.businessName || "Not provided",
           message: data.message,
-          landingPage: data.landingPage || "",
-          previousPage: data.previousPage || "",
+          landingPage,
+          previousPage,
+          referrer,
+          source,
         },
       });
 
@@ -73,7 +65,7 @@ const Contact = () => {
       // previous_page, not page_path: on cta_click page_path is the page the
       // click happened on, and one GA dimension can't mean both.
       trackEvent("contact_submit", {
-        previous_page: data.previousPage || "(direct)",
+        previous_page: previousPage || "(direct)",
         form_id: "contact",
       });
 
@@ -135,8 +127,6 @@ const Contact = () => {
             <div className="bg-card border border-border rounded-lg p-6 md:p-8">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <input type="hidden" {...form.register("landingPage")} />
-                  <input type="hidden" {...form.register("previousPage")} />
                   <FormField
                     control={form.control}
                     name="name"

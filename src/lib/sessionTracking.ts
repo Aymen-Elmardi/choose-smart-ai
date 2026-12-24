@@ -17,17 +17,13 @@ export const STORAGE_KEYS = {
 
 /**
  * Initialize session tracking on first page load.
- * Sets up first visit timestamp, landing page URL, UTM params, and error listener.
+ * Sets up first visit timestamp, UTM params, and error listener. The landing
+ * page is recorded with the referrer by recordPageView (leadAttribution.ts).
  */
 export const initializeSessionTracking = () => {
   // First visit timestamp
   if (!sessionStorage.getItem(STORAGE_KEYS.FIRST_VISIT)) {
     sessionStorage.setItem(STORAGE_KEYS.FIRST_VISIT, new Date().toISOString());
-  }
-
-  // Landing page URL (only set on first page)
-  if (!sessionStorage.getItem(STORAGE_KEYS.LANDING_PAGE)) {
-    sessionStorage.setItem(STORAGE_KEYS.LANDING_PAGE, window.location.href.split("#")[0]);
   }
 
   // Store UTM params if present
