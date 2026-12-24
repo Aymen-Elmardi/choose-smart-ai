@@ -2,6 +2,20 @@
 
 ## Site files
 
+### PayPal money on hold refresh, Phase 1 (prepared and merged 2026-12-24)
+
+DEPLOY paypal-hold-refresh | 2026-12-24 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/insights/paypal-money-on-hold
+What changed:
+- /insights/paypal-money-on-hold (same URL): Phase 1 of chosepayments-paypal-hold-optimization.md. Jump links under the quick answer, direct answers in the reasons, duration and release sections, PayPal release steps, five new FAQs (page and FAQPage schema), narrower "eligible payments" wording.
+- Two CTAs: after the release steps (/assessment) and at the end of the wrong-fit section (/assessment, /contact), which replaces the old sales paragraph. They use the existing cta_click event with placement after_release_steps or merchant_options.
+- New section IDs: reasons, duration, release, merchant-options. The jump links depend on them.
+- New image: paypal-backup-payment-processor.webp, plus a 640px version for phones.
+- Unchanged: title, meta description, canonical, H1, all H2s and their order, author, publish date, existing images and links. dateModified is 2026-12-24.
+- PayPal claims rechecked against its US help pages and User Agreement on 2026-12-24.
+- Checked before merge: tsc, eslint and next build pass; built page diffed against the live page; jump links, CTA events and mobile layout tested in a browser; no em or en dashes in the new text.
+
 ### Lead tracking gaps: lead source, assessment events, booking script (prepared and merged 2026-12-24)
 
 DEPLOY lead-tracking-gaps | 2026-12-24 | commit: see the PR merge commit
