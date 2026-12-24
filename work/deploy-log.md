@@ -2,6 +2,19 @@
 
 ## Site files
 
+### Homepage and navigation updates (prepared and merged 2026-12-24)
+
+DEPLOY homepage-nav-updates | 2026-12-24 | commit: see the PR merge commit
+URLs to request indexing (full https URLs, one per line):
+https://chosepayments.com/
+What changed:
+- / title, meta description, hero subtext and the three "Where are you right now?" cards, from ChosePayments-homepage-brief.md. H1, canonical, structured data and social share text unchanged. The hero has one CTA (/assessment).
+- / background is solid white: gradient, noise, cursor glow and hero grid removed.
+- Processor strip: exact-width loop, Pause/Play button, hover pause, names readable under reduced motion.
+- Header on all pages: links and actions in a pill beside the logo, opaque white row. "How it works" and "Find my processor" removed from the nav; the actions are Write to us (/contact) and Book a call.
+- Nav links to /#why and /#use-cases now reach their section from other pages.
+- Checked before merge: tsc, eslint and next build pass; 380 browser checks in Chrome at 320 to 2560 px; every other built page is unchanged outside the header. Safari, Firefox and physical phones not tested.
+
 ### PayPal money on hold: smaller cover for phones (prepared and merged 2026-12-24)
 
 DEPLOY paypal-cover-mobile | 2026-12-24 | commit: see the PR merge commit

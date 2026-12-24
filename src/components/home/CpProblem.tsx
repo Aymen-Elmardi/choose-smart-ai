@@ -5,25 +5,25 @@ import { AlertTriangle, Receipt, Puzzle } from "lucide-react";
 
 const PATHS = [
   {
-    Icon: Receipt,
-    title: "I'm switching processors",
-    body: "Fees crept up and you're not sure why. Send us your last processing statement and we'll show you what you're really paying, what's negotiable, and whether switching saves you money.",
-    linkText: "Check my statement for free",
-    href: "/statement-review",
+    Icon: AlertTriangle,
+    title: "My payments are stuck",
+    body: "Funds held, account closed, or application declined? Tell us what happened and we’ll help you work out your next step.",
+    linkText: "Write to us",
+    href: "/contact",
   },
   {
     Icon: Puzzle,
-    title: "I'm comparing payment processors",
-    body: "Stripe, Square, PayPal, Authorize.net or a merchant account? We compare real costs for your volume and order size, not the headline rate on a pricing page.",
-    linkText: "Compare my options",
+    title: "I’m setting up payments",
+    body: "Launching a store, adding subscriptions, building a marketplace, or expanding into the US? We’ll help you find a processor that fits your setup.",
+    linkText: "Find my processor",
     href: "/assessment",
   },
   {
-    Icon: AlertTriangle,
-    title: "I've been frozen or rejected",
-    body: "A hold, a reserve or a rejection usually means a mismatch, not a bad business. We match you with processors that approve your business type and understand how it works.",
-    linkText: "Find a processor that says yes",
-    href: "/assessment",
+    Icon: Receipt,
+    title: "I think I’m overpaying",
+    body: "Review your processing statement to see what you’re actually paying and where you might save.",
+    linkText: "Check my statement for free",
+    href: "/statement-review",
   },
 ];
 
